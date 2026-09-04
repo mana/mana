@@ -120,6 +120,7 @@ public:
         bool chooseDefault = false;
         bool noOpenGL = false;
         bool exitWithError = false;
+        bool validate = false;
         std::string username;
         std::string password;
         std::string character;

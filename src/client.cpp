@@ -458,7 +458,7 @@ Client::Client(const Options &options):
 
             if (!mOptions.loadMap.empty())
                 offlineHandler->setMap(mOptions.loadMap);
-            else if (!loadedState)
+            else if (!loadedState && !mOptions.validate)
             {
                 errorMessage = _("No saved offline state found. "
                                  "Use --load-map to specify a map.");
@@ -520,6 +520,16 @@ int Client::exec()
     }
 
     Net::unload();
+
+    if (mOptions.validate)
+    {
+        if (const int errors = Log::errorCount())
+        {
+            Log::info("Validation failed with {} errors", errors);
+            return 1;
+        }
+        Log::info("Validation completed without errors");
+    }
 
     return 0;
 }
@@ -845,7 +855,9 @@ void Client::update()
 
                 mDesktop->reloadWallpaper();
 
-                mState = State::GetCharacters;
+                // In validate mode we're done once the data is loaded
+                mState = mOptions.validate ? State::Exit
+                                           : State::GetCharacters;
                 break;
 
             case State::GetCharacters:
@@ -1053,6 +1065,11 @@ void Client::update()
             case State::Error:
                 Log::info("State: ERROR");
                 Log::error("{}", errorMessage);
+                if (mOptions.validate)
+                {
+                    mState = State::Exit;
+                    break;
+                }
                 showErrorDialog(errorMessage, State::ChooseServer);
                 Net::getGameHandler()->disconnect();
                 break;

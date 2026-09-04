@@ -127,7 +127,7 @@ bool ResourceManager::addToSearchPath(const std::string &path, bool append)
 {
     if (!FS::addToSearchPath(path, append))
     {
-        Log::error("Couldn't add search path: {} ({})", path, FS::getLastError());
+        Log::warn("Couldn't add search path: {} ({})", path, FS::getLastError());
         return false;
     }
     Log::info("Added search path: {}", path);

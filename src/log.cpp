@@ -29,6 +29,7 @@
 
 static std::ofstream logFile;
 static bool logToStandardOut = true;
+static int loggedErrors = 0;
 
 static const char *getLogPriorityPrefix(SDL_LogPriority priority)
 {
@@ -46,6 +47,9 @@ static const char *getLogPriorityPrefix(SDL_LogPriority priority)
 
 static void logOutputFunction(void *userdata, int category, SDL_LogPriority priority, const char *message)
 {
+    if (priority >= SDL_LOG_PRIORITY_ERROR)
+        ++loggedErrors;
+
     // Get the current system time
     timeval tv;
     gettimeofday(&tv, nullptr);
@@ -106,6 +110,11 @@ static SDL_LogPriority toSdlPriority(Log::Priority priority)
         return SDL_LOG_PRIORITY_ERROR;
     }
     return SDL_LOG_PRIORITY_INFO;
+}
+
+int Log::errorCount()
+{
+    return loggedErrors;
 }
 
 void Log::message(Priority priority, const std::string &text)

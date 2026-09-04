@@ -43,11 +43,11 @@ namespace XML
         auto *context = static_cast<XMLContext*>(ctx);
 
         if (context)
-            Log::info("Error in XML file '{}' on line {}",
-                      context->file, error->line);
+            Log::error("Error in XML file '{}' on line {}",
+                       context->file, error->line);
         else
-            Log::info("Error in unknown XML file on line {}",
-                      error->line);
+            Log::error("Error in unknown XML file on line {}",
+                       error->line);
 
         if (error->message)
             Log::info("{}", error->message);
@@ -77,7 +77,7 @@ namespace XML
             SDL_free(data);
 
             if (!mDoc)
-                Log::info("Error parsing XML file {}", filename);
+                Log::error("Error parsing XML file {}", filename);
         }
         else
         {

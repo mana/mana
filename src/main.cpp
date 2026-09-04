@@ -70,6 +70,7 @@ static void printHelp()
         << _("     --no-opengl      : Disable OpenGL for this session") << endl
 #endif
         << _("  -M --load-map       : Load map offline (e.g. 001-1)") << endl
+        << _("     --validate       : Check the game data for errors, then exit") << endl
         ;
 }
 
@@ -102,6 +103,7 @@ static void parseOptions(int argc, char *argv[], Client::Options &options)
         { "server-type",    required_argument, nullptr, 'y' },
         { "log-file",       required_argument, nullptr, 'l' },
         { "load-map",       required_argument, nullptr, 'M' },
+        { "validate",       no_argument,       nullptr, 'V' },
         { nullptr }
     };
 
@@ -181,7 +183,19 @@ static void parseOptions(int argc, char *argv[], Client::Options &options)
                 options.loadMap = optarg;
                 options.serverType = ServerType::Offline;
                 break;
+            case 'V':
+                options.validate = true;
+                break;
         }
+    }
+
+    if (options.validate)
+    {
+        options.serverType = ServerType::Offline;
+
+        // Log to stdout so that any errors are readily visible
+        if (options.logFile.empty())
+            options.logFile = "-";
     }
 
     // when there are still options left use the last
@@ -214,6 +228,10 @@ int main(int argc, char *argv[])
 
     if (options.printHelp || options.printVersion || options.exitWithError)
         return options.exitWithError ? 1 : 0;
+
+    // Validation runs headless, unless a video driver is set explicitly
+    if (options.validate)
+        SDL_setenv("SDL_VIDEODRIVER", "dummy", 0);
 
     initInternationalization();
 

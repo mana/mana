@@ -168,9 +168,10 @@ namespace SettingsManager
                     {
                         Log::warn("Circular include loop detecting while including {} from {}", includeFile, filename);
                     }
-                    else
+                    else if (!loadFile(includeFile))
                     {
-                        loadFile(includeFile);
+                        Log::error("Failed to load {} included from {}",
+                                   includeFile, filename);
                     }
                 }
                 else

@@ -92,7 +92,12 @@ namespace Log
     }
 
     /**
-     * Logs an error and quits. The error will be printed to standard error
+     * Returns the number of error messages logged so far.
+     */
+    int errorCount();
+
+    /**
+     * Log an error and quit. The error will be printed to standard error
      * and shown in a simple message box.
      */
     [[noreturn]] void critical(const std::string &text);
