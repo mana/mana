@@ -8,605 +8,621 @@ msgstr ""
 "Project-Id-Version: mana\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-26 15:06+0200\n"
-"PO-Revision-Date: 2024-10-22 11:12+0000\n"
-"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
-"Language-Team: Indonesian <https://hosted.weblate.org/projects/mana/mana/id/"
-">\n"
+"PO-Revision-Date: 2026-09-10 23:51+0000\n"
+"Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
+"Language-Team: Indonesian <https://hosted.weblate.org/projects/mana/mana/id/>"
+"\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.8-rc\n"
+"X-Generator: Weblate 2026.9.1\n"
 "X-Launchpad-Export-Date: 2010-03-05 19:28+0000\n"
 
 #: ../src/main.cpp:48
 msgid "              to the mana client."
-msgstr ""
+msgstr "              ke klien mana."
 
 #: ../src/main.cpp:47
 msgid "              used to set custom parameters"
-msgstr ""
+msgstr "              digunakan untuk menetapkan parameter kustom"
 
 #: ../src/main.cpp:66
 msgid "     --chat-log-dir   : Chat log dir to use"
-msgstr ""
+msgstr "     --chat-log-dir   : Direktori log chat yang digunakan"
 
 #: ../src/main.cpp:65
 msgid "     --localdata-dir  : Directory to use as local data directory"
 msgstr ""
+"     --localdata-dir  : Direktori yang digunakan sebagai direktori data lokal"
 
 #: ../src/main.cpp:70
 msgid "     --no-opengl      : Disable OpenGL for this session"
-msgstr ""
+msgstr "     --no-opengl      : Nonaktifkan OpenGL untuk sesi ini"
 
 #: ../src/main.cpp:67
 msgid "     --screenshot-dir : Directory to store screenshots"
-msgstr ""
+msgstr "     --screenshot-dir : Direktori untuk menyimpan tangkapan layar"
 
 #: ../src/main.cpp:60
 msgid "     --update-host    : Use this update host"
-msgstr ""
+msgstr "     --update-host    : Gunakan host pembaruan ini"
 
 #: ../src/main.cpp:53
 msgid "  -C --config-dir     : Configuration directory to use"
-msgstr ""
+msgstr "  -C --config-dir     : Direktori konfigurasi yang digunakan"
 
 #: ../src/main.cpp:61
 msgid "  -D --default        : Choose default character server and character"
-msgstr ""
+msgstr "  -D --default        : Pilih server karakter dan karakter default"
 
 #: ../src/main.cpp:72
 msgid "  -M --load-map       : Load map offline (e.g. 001-1)"
-msgstr ""
+msgstr "  -M --load-map       : Muat peta secara offline (misalnya 001-1)"
 
 #: ../src/main.cpp:55
 msgid "  -P --password       : Login with this password"
-msgstr ""
+msgstr "  -P --password       : Masuk menggunakan kata sandi ini"
 
 #: ../src/main.cpp:54
 msgid "  -U --username       : Login with this username"
-msgstr ""
+msgstr "  -U --username       : Masuk menggunakan nama pengguna ini"
 
 #: ../src/main.cpp:56
 msgid "  -c --character      : Login with this character"
-msgstr ""
+msgstr "  -c --character      : Masuk menggunakan karakter ini"
 
 #: ../src/main.cpp:64
 msgid ""
 "  -d --data           : Directory to load game data from (disables updates)"
 msgstr ""
+"  -d --data           : Direktori untuk memuat data game (menonaktifkan "
+"pembaruan)"
 
 #: ../src/main.cpp:52
 msgid "  -h --help           : Display this help"
-msgstr ""
+msgstr "  -h --help           : Tampilkan bantuan ini"
 
 #: ../src/main.cpp:68
 msgid "  -l --log-file       : Log file path, or '-' for stdout"
-msgstr ""
+msgstr "  -l --log-file       : Jalur file log, atau '-' untuk stdout"
 
 #: ../src/main.cpp:58
 msgid "  -p --port           : Login server port"
-msgstr ""
+msgstr "  -p --port           : Port server login"
 
 #: ../src/main.cpp:57
 msgid "  -s --server         : Login server name or IP"
-msgstr ""
+msgstr "  -s --server         : Nama atau IP server login"
 
 #: ../src/main.cpp:63
 msgid "  -u --skip-update    : Skip the update downloads"
-msgstr ""
+msgstr "  -u --skip-update    : Lewati unduhan pembaruan"
 
 #: ../src/main.cpp:51
 msgid "  -v --version        : Display the version"
-msgstr ""
+msgstr "  -v --version        : Tampilkan versi"
 
 #: ../src/main.cpp:59
 msgid "  -y --server-type    : Login server type"
-msgstr ""
+msgstr "  -y --server-type    : Jenis server login"
 
 #: ../src/net/offlinehandler.cpp:157 ../src/net/tmwa/generalhandler.cpp:218
 #, no-c-format
 msgid "% Accuracy"
-msgstr ""
+msgstr "% Akurasi"
 
 #: ../src/net/offlinehandler.cpp:161 ../src/net/tmwa/generalhandler.cpp:222
 #, no-c-format
 msgid "% Critical"
-msgstr ""
+msgstr "% Kritis"
 
 #: ../src/net/offlinehandler.cpp:159 ../src/net/tmwa/generalhandler.cpp:220
 #, no-c-format
 msgid "% Evade"
-msgstr ""
+msgstr "% Hindar"
 
 #: ../src/gui/debugwindow.cpp:60
 #, c++-format
 msgid "{} FPS"
-msgstr ""
+msgstr "{} FPS"
 
 #: ../src/gui/debugwindow.cpp:55
 #, c++-format
 msgid "{} FPS (OpenGL)"
-msgstr ""
+msgstr "{} FPS (OpenGL)"
 
 #: ../src/gui/setup_interface.cpp:160
 #, c++-format
 msgid "{} tile"
 msgid_plural "{} tiles"
-msgstr[0] ""
+msgstr[0] "{} ubin"
 
 #: ../src/gui/setup_video.cpp:178
 #, c++-format
 msgid "{}x"
-msgstr ""
+msgstr "{}x"
 
 #: ../src/client.cpp:1223 ../src/client.cpp:1234
 #, c++-format
 msgid "{} doesn't exist and can't be created! Exiting."
-msgstr ""
+msgstr "{} tidak ada dan tidak dapat dibuat! Keluar."
 
 #: ../src/net/manaserv/chathandler.cpp:314
 #, c++-format
 msgid "{} entered the channel."
-msgstr ""
+msgstr "{} memasuki saluran."
 
 #: ../src/gui/socialwindow.cpp:672
 #, c++-format
 msgid "{} has invited you to join the {} party."
-msgstr ""
+msgstr "{} mengundang Anda untuk bergabung dengan party {}."
 
 #: ../src/gui/socialwindow.cpp:629
 #, c++-format
 msgid "{} has invited you to join the guild {}."
-msgstr ""
+msgstr "{} mengundang Anda untuk bergabung dengan guild {}."
 
 #: ../src/gui/socialwindow.cpp:667
 #, c++-format
 msgid "{} has invited you to join their party."
-msgstr ""
+msgstr "{} mengundang Anda untuk bergabung dengan party-nya."
 
 #: ../src/net/manaserv/chathandler.cpp:345
 #, c++-format
 msgid "{} has kicked {}."
-msgstr ""
+msgstr "{} telah mengeluarkan {}."
 
 #: ../src/net/tmwa/partyhandler.cpp:231
 #, c++-format
 msgid "{} has left your party."
-msgstr ""
+msgstr "{} telah meninggalkan party Anda."
 
 #: ../src/net/manaserv/chathandler.cpp:335
 #, c++-format
 msgid "{} has set mode {} on user {}."
-msgstr ""
+msgstr "{} telah menetapkan mode {} pada pengguna {}."
 
 #: ../src/net/tmwa/partyhandler.cpp:119
 #, c++-format
 msgid "{} is already a member of a party."
-msgstr ""
+msgstr "{} sudah menjadi anggota party."
 
 #: ../src/net/manaserv/partyhandler.cpp:160
 #, c++-format
 msgid "{} is already in a party."
-msgstr ""
+msgstr "{} sudah berada dalam party."
 
 #: ../src/net/tmwa/partyhandler.cpp:353
 #, c++-format
 msgid "{} is not in your party!"
-msgstr ""
+msgstr "{} tidak berada dalam party Anda!"
 
 #: ../src/net/tmwa/partyhandler.cpp:127
 #, c++-format
 msgid "{} is now a member of your party."
-msgstr ""
+msgstr "{} kini menjadi anggota party Anda."
 
 #: ../src/net/manaserv/partyhandler.cpp:129
 #, c++-format
 msgid "{} joined the party on invitation from {}."
-msgstr ""
+msgstr "{} bergabung dengan party atas undangan dari {}."
 
 #: ../src/net/manaserv/partyhandler.cpp:127
 #, c++-format
 msgid "{} joined the party."
-msgstr ""
+msgstr "{} bergabung dengan party."
 
 #: ../src/net/manaserv/chathandler.cpp:319
 #, c++-format
 msgid "{} left the channel."
-msgstr ""
+msgstr "{} meninggalkan saluran."
 
 #: ../src/net/tmwa/partyhandler.cpp:123
 #, c++-format
 msgid "{} refused your invitation."
-msgstr ""
+msgstr "{} menolak undangan Anda."
 
 #: ../src/net/manaserv/partyhandler.cpp:151
 #, c++-format
 msgid "{} rejected your invite."
-msgstr ""
+msgstr "{} menolak undangan Anda."
 
 #: ../src/net/manaserv/tradehandler.cpp:116
 #: ../src/net/tmwa/tradehandler.cpp:105
 #, c++-format
 msgid "{} wants to trade with you, do you accept?"
-msgstr ""
+msgstr "{} ingin berdagang dengan Anda, apakah Anda menerima?"
 
 #: ../src/gui/widgets/chattab.cpp:187
 #, c++-format
 msgid "{} whispers: {}"
-msgstr ""
+msgstr "{} berbisik: {}"
 
 #: ../src/gui/charselectdialog.cpp:408
 msgid "(empty)"
-msgstr ""
+msgstr "(kosong)"
 
 #: ../src/localplayer.cpp:1108
 #, c++-format
 msgid "*AFK*: {}"
-msgstr ""
+msgstr "*AFK*: {}"
 
 #: ../src/gui/buydialog.cpp:73 ../src/gui/itemamountwindow.cpp:126
 #: ../src/gui/npcdialog.cpp:126 ../src/gui/selldialog.cpp:75
 #: ../src/gui/statuswindow.cpp:467
 msgid "+"
-msgstr ""
+msgstr "+"
 
 #: ../src/gui/buydialog.cpp:76 ../src/gui/itemamountwindow.cpp:125
 #: ../src/gui/npcdialog.cpp:127 ../src/gui/selldialog.cpp:76
 #: ../src/gui/statuswindow.cpp:477
 msgid "-"
-msgstr ""
+msgstr "-"
 
 #: ../src/commandhandler.cpp:158
 msgid "-- Help --"
-msgstr ""
+msgstr "-- Bantuan --"
 
 #: ../src/commandhandler.cpp:177
 msgid "/away > Tell the other whispering players you're away from keyboard."
 msgstr ""
+"/away > Beri tahu pemain lain yang mengirimi Anda pesan bisik bahwa Anda "
+"sedang jauh dari keyboard."
 
 #: ../src/commandhandler.cpp:168
 msgid "/clear > Clears this window"
-msgstr ""
+msgstr "/clear > Bersihkan jendela ini"
 
 #: ../src/gui/widgets/whispertab.cpp:73
 msgid "/close > Close the whisper tab"
-msgstr ""
+msgstr "/close > Tutup tab pesan bisik"
 
 #: ../src/commandhandler.cpp:186
 msgid "/createparty > Create a new party"
-msgstr ""
+msgstr "/createparty > Buat party baru"
 
 #: ../src/net/tmwa/gui/partytab.cpp:56
 msgid "/exp > Show/change party experience sharing options"
-msgstr ""
+msgstr "/exp > Tampilkan/ubah opsi berbagi pengalaman party"
 
 #: ../src/commandhandler.cpp:159
 msgid "/help > Display this help"
-msgstr ""
+msgstr "/help > Tampilkan bantuan ini"
 
 #: ../src/net/tmwa/gui/guildtab.cpp:53 ../src/net/tmwa/gui/partytab.cpp:51
 msgid "/help > Display this help."
-msgstr ""
+msgstr "/help > Tampilkan bantuan ini."
 
 #: ../src/gui/widgets/whispertab.cpp:71
 msgid "/ignore > Ignore the other player"
-msgstr ""
+msgstr "/ignore > Abaikan pemain lain"
 
 #: ../src/commandhandler.cpp:180
 msgid "/ignore > ignore a player"
-msgstr ""
+msgstr "/ignore > Abaikan seorang pemain"
 
 #: ../src/net/tmwa/gui/guildtab.cpp:54
 msgid "/invite > Invite a player to your guild"
-msgstr ""
+msgstr "/invite > Undang pemain ke guild Anda"
 
 #: ../src/net/tmwa/gui/partytab.cpp:52
 msgid "/invite > Invite a player to your party"
-msgstr ""
+msgstr "/invite > Undang pemain ke party Anda"
 
 #: ../src/net/tmwa/gui/partytab.cpp:55
 msgid "/item > Show/change party item sharing options"
-msgstr ""
+msgstr "/item > Tampilkan/ubah opsi berbagi item party"
 
 #: ../src/commandhandler.cpp:184
 msgid "/join > Join or create a channel"
-msgstr ""
+msgstr "/join > Bergabung atau buat saluran"
 
 #: ../src/gui/widgets/channeltab.cpp:52
 msgid "/kick > Kick a user from the channel"
-msgstr ""
+msgstr "/kick > Keluarkan pengguna dari saluran"
 
 #: ../src/net/tmwa/gui/guildtab.cpp:56
 msgid "/kick > Kick someone from the guild you are in"
-msgstr ""
+msgstr "/kick > Keluarkan seseorang dari guild tempat Anda berada"
 
 #: ../src/net/tmwa/gui/partytab.cpp:54
 msgid "/kick > Kick someone from the party you are in"
-msgstr ""
+msgstr "/kick > Keluarkan seseorang dari party tempat Anda berada"
 
 #: ../src/net/tmwa/gui/guildtab.cpp:55
 msgid "/leave > Leave the guild you are in"
-msgstr ""
+msgstr "/leave > Tinggalkan guild tempat Anda berada"
 
 #: ../src/net/tmwa/gui/partytab.cpp:53
 msgid "/leave > Leave the party you are in"
-msgstr ""
+msgstr "/leave > Tinggalkan party tempat Anda berada"
 
 #: ../src/commandhandler.cpp:183
 msgid "/list > Display all public channels"
-msgstr ""
+msgstr "/list > Tampilkan semua saluran publik"
 
 #: ../src/commandhandler.cpp:166
 msgid "/me > Tell something about yourself"
-msgstr ""
+msgstr "/me > Ceritakan sesuatu tentang diri Anda"
 
 #: ../src/commandhandler.cpp:170
 msgid "/msg > Send a private message to a user"
-msgstr ""
+msgstr "/msg > Kirim pesan pribadi kepada pengguna"
 
 #: ../src/gui/widgets/channeltab.cpp:51
 msgid "/op > Make a user a channel operator"
-msgstr ""
+msgstr "/op > Jadikan pengguna sebagai operator saluran"
 
 #: ../src/commandhandler.cpp:187
 msgid "/party > Invite a user to party"
-msgstr ""
+msgstr "/party > Undang pengguna ke party"
 
 #: ../src/commandhandler.cpp:193
 msgid "/present > Get list of players present (sent to chat log, if logging)"
 msgstr ""
+"/present > Dapatkan daftar pemain yang hadir (dikirim ke log chat jika "
+"pencatatan aktif)"
 
 #: ../src/commandhandler.cpp:175
 msgid "/q > Alias of query"
-msgstr ""
+msgstr "/q > Alias untuk query"
 
 #: ../src/commandhandler.cpp:173
 msgid "/query > Makes a tab for private messages with another user"
-msgstr ""
+msgstr "/query > Buat tab untuk pesan pribadi dengan pengguna lain"
 
 #: ../src/gui/widgets/channeltab.cpp:50
 msgid "/quit > Leave a channel"
-msgstr ""
+msgstr "/quit > Tinggalkan saluran"
 
 #: ../src/commandhandler.cpp:189
 msgid "/record > Start recording the chat to an external file"
-msgstr ""
+msgstr "/record > Mulai merekam chat ke file eksternal"
 
 #: ../src/commandhandler.cpp:191
 msgid "/toggle > Determine whether <return> toggles the chat log"
-msgstr ""
+msgstr "/toggle > Tentukan apakah <return> mengalihkan log chat"
 
 #: ../src/gui/widgets/channeltab.cpp:49
 msgid "/topic > Set the topic of the current channel"
-msgstr ""
+msgstr "/topic > Atur topik saluran saat ini"
 
 #: ../src/gui/widgets/whispertab.cpp:72
 msgid "/unignore > Stop ignoring the other player"
-msgstr ""
+msgstr "/unignore > Berhenti mengabaikan pemain lain"
 
 #: ../src/commandhandler.cpp:181
 msgid "/unignore > stop ignoring a player"
-msgstr ""
+msgstr "/unignore > Berhenti mengabaikan seorang pemain"
 
 #: ../src/gui/widgets/channeltab.cpp:48
 msgid "/users > Lists the users in the current channel"
-msgstr ""
+msgstr "/users > Tampilkan daftar pengguna di saluran saat ini"
 
 #: ../src/commandhandler.cpp:172
 msgid "/w > Alias of msg"
-msgstr ""
+msgstr "/w > Alias untuk msg"
 
 #: ../src/commandhandler.cpp:161
 msgid "/where > Display map name"
-msgstr ""
+msgstr "/where > Tampilkan nama peta"
 
 #: ../src/commandhandler.cpp:171
 msgid "/whisper > Alias of msg"
-msgstr ""
+msgstr "/whisper > Alias untuk msg"
 
 #: ../src/commandhandler.cpp:164
 msgid "/who > Display number of online users"
-msgstr ""
+msgstr "/who > Tampilkan jumlah pengguna online"
 
 #: ../src/gui/outfitwindow.cpp:81
 msgid "<"
-msgstr ""
+msgstr "<"
 
 #: ../src/net/tmwa/gui/partytab.cpp:89
 msgid ""
 "<policy> can be one of \"1\", \"yes\", \"true\" to enable experience "
 "sharing, or \"0\", \"no\", \"false\" to disable experience sharing."
 msgstr ""
+"<policy> dapat berupa \"1\", \"yes\", atau \"true\" untuk mengaktifkan "
+"berbagi pengalaman, atau \"0\", \"no\", atau \"false\" untuk menonaktifkan "
+"berbagi pengalaman."
 
 #: ../src/net/tmwa/gui/partytab.cpp:79
 msgid ""
 "<policy> can be one of \"1\", \"yes\", \"true\" to enable item sharing, or "
 "\"0\", \"no\", \"false\" to disable item sharing."
 msgstr ""
+"<policy> dapat berupa \"1\", \"yes\", atau \"true\" untuk mengaktifkan "
+"berbagi item, atau \"0\", \"no\", atau \"false\" untuk menonaktifkan berbagi "
+"item."
 
 #: ../src/commandhandler.cpp:295
 msgid ""
 "<state> can be one of \"1\", \"yes\", \"true\" to turn the toggle on, or "
 "\"0\", \"no\", \"false\" to turn the toggle off."
 msgstr ""
+"<state> dapat berupa \"1\", \"yes\", atau \"true\" untuk mengaktifkan "
+"toggle, atau \"0\", \"no\", atau \"false\" untuk menonaktifkan toggle."
 
 #: ../src/gui/outfitwindow.cpp:82
 msgid ">"
-msgstr ""
+msgstr ">"
 
 #: ../src/gui/setup_interface.cpp:140 ../src/gui/setup_players.cpp:194
 msgid "???"
-msgstr ""
+msgstr "???"
 
 #: ../src/gui/abilitieswindow.cpp:69 ../src/gui/windowmenu.cpp:74
 msgid "Abilities"
-msgstr ""
+msgstr "Kemampuan"
 
 #: ../src/gui/socialwindow.cpp:634
 msgid "Accept Guild Invite"
-msgstr ""
+msgstr "Terima Undangan Guild"
 
 #: ../src/gui/socialwindow.cpp:680
 msgid "Accept Party Invite"
-msgstr ""
+msgstr "Terima Undangan Party"
 
 #: ../src/gui/socialwindow.cpp:526
 msgid "Accepted guild invite"
-msgstr ""
+msgstr "Undangan guild diterima"
 
 #: ../src/gui/socialwindow.cpp:507
 #, c++-format
 msgid "Accepted party invite from {}."
-msgstr ""
+msgstr "Undangan party dari {} diterima."
 
 #: ../src/game.cpp:694
 msgid "Accepting incoming trade requests"
-msgstr ""
+msgstr "Menerima permintaan perdagangan masuk"
 
 #: ../src/net/manaserv/tradehandler.cpp:95
 msgid "Accepting incoming trade requests."
-msgstr ""
+msgstr "Menerima permintaan perdagangan masuk."
 
 #: ../src/net/tmwa/charserverhandler.cpp:103
 msgid "Access denied. Most likely, there are too many players on this server."
 msgstr ""
+"Akses ditolak. Kemungkinan besar, terdapat terlalu banyak pemain di server "
+"ini."
 
 #: ../src/gui/charselectdialog.cpp:126
 msgid "Account and Character Management"
-msgstr ""
+msgstr "Manajemen Akun dan Karakter"
 
 #: ../src/net/manaserv/loginhandler.cpp:283
 msgid "Account banned"
-msgstr ""
+msgstr "Akun diblokir"
 
 #: ../src/net/manaserv/loginhandler.cpp:98
 msgid "Account banned."
-msgstr ""
+msgstr "Akun diblokir."
 
 #: ../src/net/tmwa/loginhandler.cpp:164
 msgid "Account expired."
-msgstr ""
+msgstr "Akun telah kedaluwarsa."
 
 #: ../src/net/manaserv/loginhandler.cpp:129
 #: ../src/net/manaserv/loginhandler.cpp:160
 msgid "Account not connected. Please login first."
-msgstr ""
+msgstr "Akun tidak terhubung. Harap masuk terlebih dahulu."
 
 #: ../src/net/tmwa/loginhandler.cpp:89
 msgid "Account was not found. Please re-login."
-msgstr ""
+msgstr "Akun tidak ditemukan. Harap masuk kembali."
 
 #: ../src/gui/changeemaildialog.cpp:49 ../src/gui/changepassworddialog.cpp:52
 #, c++-format
 msgid "Account: {}"
-msgstr ""
+msgstr "Akun: {}"
 
 #: ../src/resources/itemdb.cpp:426
 #, c++-format
 msgid "Accuracy {}"
-msgstr ""
+msgstr "Akurasi {}"
 
 #: ../src/gui/inventorywindow.cpp:56 ../src/gui/inventorywindow.cpp:117
 #: ../src/gui/popupmenu.cpp:265
 msgid "Activate"
-msgstr ""
+msgstr "Aktifkan"
 
 #: ../src/gui/tradewindow.cpp:72
 msgid "Add"
-msgstr "Tambah"
+msgstr "Tambahkan"
 
 #: ../src/gui/npcdialog.cpp:135
 msgid "Add Item"
-msgstr ""
+msgstr "Tambahkan Item"
 
 #: ../src/net/offlinehandler.cpp:487
 msgid "Add an item to the inventory"
-msgstr ""
+msgstr "Tambahkan item ke inventaris"
 
 #: ../src/gui/serverdialog.cpp:172
-#, fuzzy
 msgid "Add custom Server..."
-msgstr "Server:"
+msgstr "Tambahkan Server kustom..."
 
 #: ../src/gui/popupmenu.cpp:192 ../src/gui/socialwindow.cpp:143
 msgid "Add name to chat"
-msgstr ""
+msgstr "Tambahkan nama ke chat"
 
 #: ../src/gui/popupmenu.cpp:212 ../src/gui/popupmenu.cpp:287
 msgid "Add to chat"
-msgstr ""
+msgstr "Tambahkan ke chat"
 
 #: ../src/gui/customserverdialog.cpp:54
 msgid "Address:"
-msgstr ""
+msgstr "Alamat:"
 
 #: ../src/net/offlinehandler.cpp:145 ../src/net/tmwa/generalhandler.cpp:204
 #: ../src/resources/attributes.cpp:171
 msgid "Agility"
-msgstr ""
+msgstr "Kelincahan"
 
 #: ../src/resources/attributes.cpp:177
 #, c++-format
 msgid "Agility {:+.1f}"
-msgstr ""
+msgstr "Kelincahan {:+.1f}"
 
 #: ../src/resources/itemdb.cpp:438
 #, c++-format
 msgid "Agility {}"
-msgstr ""
+msgstr "Kelincahan {}"
 
 #: ../src/net/tmwa/charserverhandler.cpp:280
 msgid "Agility:"
-msgstr ""
+msgstr "Kelincahan:"
 
 #: ../src/gui/tradewindow.cpp:51
 msgid "Agree trade"
-msgstr ""
+msgstr "Setujui perdagangan"
 
 #: ../src/gui/tradewindow.cpp:52
 msgid "Agreed. Waiting..."
-msgstr ""
+msgstr "Disetujui. Menunggu..."
 
 #: ../src/gui/itemamountwindow.cpp:129
 msgid "All"
-msgstr ""
+msgstr "Semua"
 
 #: ../src/gui/setup_players.cpp:211
 msgid "Allow trading"
-msgstr ""
+msgstr "Izinkan perdagangan"
 
 #: ../src/gui/setup_players.cpp:213
 msgid "Allow whispers"
-msgstr ""
+msgstr "Izinkan pesan bisik"
 
 #: ../src/net/manaserv/loginhandler.cpp:95
 #: ../src/net/manaserv/loginhandler.cpp:280
 msgid "Already logged in."
-msgstr ""
+msgstr "Sudah masuk."
 
 #: ../src/gui/recorder.cpp:89
 msgid "Already recording."
-msgstr ""
+msgstr "Sudah merekam."
 
 #: ../src/gui/setup_video.cpp:248
 msgid "Ambient FX:"
-msgstr ""
+msgstr "Efek ambient:"
 
 #: ../src/net/tmwa/inventoryhandler.h:84
 msgid "Ammo"
-msgstr ""
+msgstr "Amunisi"
 
 #: ../src/net/tmwa/partyhandler.cpp:284
 #, c++-format
 msgid "An unknown member tried to say: {}"
-msgstr ""
+msgstr "Anggota tidak dikenal mencoba mengatakan: {}"
 
 #: ../src/net/manaserv/beinghandler.cpp:367
 #: ../src/net/tmwa/playerhandler.cpp:97
 msgid "Annihilated."
-msgstr ""
+msgstr "Dimusnahkan."
 
 #: ../src/gui/setup.cpp:54
 msgid "Apply"
@@ -614,7 +630,7 @@ msgstr "Terapkan"
 
 #: ../src/gui/setup_video.cpp:397
 msgid "Applying change to OpenGL requires restart."
-msgstr "Mendaftar perubahan ke OpenGL membutuhkan memulai dari awal"
+msgstr "Penerapan perubahan pada OpenGL memerlukan mulai ulang."
 
 #: ../src/gui/setup_video.cpp:389
 msgid ""
@@ -623,125 +639,129 @@ msgid ""
 "In case OpenGL messes up your game graphics, restart the game with the "
 "command line option \"--no-opengl\"."
 msgstr ""
+"Penerapan perubahan pada OpenGL memerlukan mulai ulang.\n"
+"\n"
+"Jika OpenGL membuat grafis game bermasalah, mulai ulang game dengan opsi "
+"baris perintah \"--no-opengl\"."
 
 #: ../src/gui/charselectdialog.cpp:68
 msgid "Are you sure you want to delete this character?"
-msgstr "Apakah anda bersungguh-sungguh ingin menghapus karakter ini?"
+msgstr "Apakah Anda yakin ingin menghapus karakter ini?"
 
 #: ../src/gui/socialwindow.cpp:230
-#, fuzzy, c++-format
+#, c++-format
 msgid "Are you sure you want to leave guild {}?"
-msgstr "Apakah anda bersungguh-sungguh ingin menghapus karakter ini?"
+msgstr "Apakah Anda yakin ingin meninggalkan guild {}?"
 
 #: ../src/gui/socialwindow.cpp:297
-#, fuzzy, c++-format
+#, c++-format
 msgid "Are you sure you want to leave party {}?"
-msgstr "Apakah anda bersungguh-sungguh ingin menghapus karakter ini?"
+msgstr "Apakah Anda yakin ingin meninggalkan party {}?"
 
 #: ../src/net/tmwa/inventoryhandler.h:66
 msgid "Arms"
-msgstr ""
+msgstr "Lengan"
 
 #: ../src/gui/setup_keyboard.cpp:89
 msgid "Assign"
-msgstr ""
+msgstr "Tetapkan"
 
 #: ../src/net/manaserv/charhandler.cpp:173
 #, c++-format
 msgid "At least one stat is out of the permitted range: ({} - {})."
 msgstr ""
+"Setidaknya satu statistik berada di luar rentang yang diizinkan: ({} - {})."
 
 #: ../src/keyboardconfig.cpp:44 ../src/net/offlinehandler.cpp:152
 #: ../src/net/tmwa/generalhandler.cpp:211
 msgid "Attack"
-msgstr ""
+msgstr "Serangan"
 
 #: ../src/gui/popupmenu.cpp:128 ../src/gui/popupmenu.cpp:181
 #: ../src/resources/itemdb.cpp:423
-#, fuzzy, c++-format
+#, c++-format
 msgid "Attack {}"
-msgstr "Serangan {:+}"
+msgstr "Serangan {}"
 
 #: ../src/resources/itemdb.cpp:429
-#, fuzzy, c++-format
+#, c++-format
 msgid "Attack range {}"
-msgstr "Serangan {:+}"
+msgstr "Jangkauan serangan {}"
 
 #: ../src/resources/itemdb.cpp:428
-#, fuzzy, c++-format
+#, c++-format
 msgid "Attack speed {}"
-msgstr "Serangan {:+}"
+msgstr "Kecepatan serangan {}"
 
 #: ../src/gui/chatwindow.cpp:315
 msgid "Attendance written to record log."
-msgstr ""
+msgstr "Kehadiran dicatat dalam log rekaman."
 
 #: ../src/gui/setup_audio.cpp:49
 msgid "Audio"
-msgstr "Suara"
+msgstr "Audio"
 
 #: ../src/net/tmwa/generalhandler.cpp:110
 msgid "Authentication failed."
-msgstr ""
+msgstr "Autentikasi gagal."
 
 #: ../src/gui/setup_video.cpp:176
 #, c++-format
 msgid "Auto ({}x)"
-msgstr ""
+msgstr "Otomatis ({}x)"
 
 #: ../src/net/offlinehandler.cpp:485
 msgid "Available commands:"
-msgstr ""
+msgstr "Perintah yang tersedia:"
 
 #: ../src/localplayer.cpp:1139
 msgid "Away"
-msgstr ""
+msgstr "Jauh"
 
 #: ../src/gui/popupmenu.cpp:85
 #, c++-format
 msgid "Befriend {}"
-msgstr ""
+msgstr "Tambahkan {} sebagai teman"
 
 #: ../src/resources/userpalette.cpp:64
 msgid "Being"
-msgstr ""
+msgstr "Makhluk"
 
 #: ../src/gui/debugwindow.cpp:141
 msgid "Being Ids"
-msgstr ""
+msgstr "ID makhluk"
 
 #: ../src/gui/debugwindow.cpp:137
-#, fuzzy
 msgid "Being collision radius"
-msgstr "Radius gulungan"
+msgstr "Radius tabrakan makhluk"
 
 #: ../src/gui/debugwindow.cpp:139
 msgid "Being path"
-msgstr ""
+msgstr "Jalur makhluk"
 
 #: ../src/gui/debugwindow.cpp:138
 msgid "Being positions"
-msgstr ""
+msgstr "Posisi makhluk"
 
 #: ../src/net/tmwa/playerhandler.cpp:109
 msgid "Bereft of life, you rest in peace."
-msgstr ""
+msgstr "Tak bernyawa, Anda beristirahat dengan damai."
 
 #: ../src/playerrelations.cpp:222
 msgid "Blink name"
-msgstr ""
+msgstr "Nama berkedip"
 
 #: ../src/gui/setup_colors.cpp:139
 msgid "Blue:"
-msgstr ""
+msgstr "Biru:"
 
 #: ../src/gui/setup_interface.cpp:153
 msgid "Bubbles with names"
-msgstr ""
+msgstr "Gelembung dengan nama"
 
 #: ../src/gui/setup_interface.cpp:152
 msgid "Bubbles, no names"
-msgstr ""
+msgstr "Gelembung tanpa nama"
 
 #: ../src/gui/buydialog.cpp:48 ../src/gui/buydialog.cpp:77
 #: ../src/gui/buyselldialog.cpp:44
@@ -768,205 +788,199 @@ msgid ""
 "Cannot create a whisper tab for nick \"{}\"! It either already exists, or is "
 "you."
 msgstr ""
+"Tidak dapat membuat tab pesan bisik untuk nama panggilan \"{}\"! Tab "
+"tersebut sudah ada atau itu adalah Anda sendiri."
 
 #: ../src/gui/socialwindow.cpp:691
 msgid "Cannot create party. You are already in a party."
-msgstr ""
+msgstr "Tidak dapat membuat party. Anda sudah berada dalam party."
 
 #: ../src/net/offlinehandler.cpp:184
 msgid "Cannot equip this item."
-msgstr ""
+msgstr "Tidak dapat mengenakan item ini."
 
 #: ../src/net/tmwa/playerhandler.cpp:360
 msgid "Cannot raise skill!"
-msgstr ""
+msgstr "Tidak dapat menaikkan skill!"
 
 #: ../src/net/offlinehandler.cpp:312
 #, c++-format
 msgid "Cannot send a private message to {} in offline mode."
-msgstr ""
+msgstr "Tidak dapat mengirim pesan pribadi kepada {} dalam mode offline."
 
 #: ../src/gui/widgets/whispertab.cpp:52
 msgid "Cannot send empty chat!"
-msgstr ""
+msgstr "Tidak dapat mengirim chat kosong!"
 
 #: ../src/commandhandler.cpp:387
 msgid "Cannot send empty whispers!"
-msgstr ""
+msgstr "Tidak dapat mengirim pesan bisik kosong!"
 
 #: ../src/net/tmwa/abilityhandler.cpp:156
 msgid "Cannot shout!"
-msgstr ""
+msgstr "Tidak dapat berteriak!"
 
 #: ../src/net/tmwa/charserverhandler.cpp:107
 msgid "Cannot use this ID."
-msgstr ""
+msgstr "Tidak dapat menggunakan ID ini."
 
 #: ../src/gui/tradewindow.cpp:102
 msgid "Change"
 msgstr "Ubah"
 
 #: ../src/gui/charselectdialog.cpp:149
-#, fuzzy
 msgid "Change Email"
-msgstr "Ubah"
+msgstr "Ubah Email"
 
 #: ../src/gui/changeemaildialog.cpp:45 ../src/gui/changeemaildialog.cpp:54
 msgid "Change Email Address"
-msgstr ""
+msgstr "Ubah Alamat Email"
 
 #: ../src/gui/worldselectdialog.cpp:73
-#, fuzzy
 msgid "Change Login"
-msgstr "Ubah"
+msgstr "Ubah Login"
 
 #: ../src/gui/changepassworddialog.cpp:47
 #: ../src/gui/changepassworddialog.cpp:56 ../src/gui/charselectdialog.cpp:134
 msgid "Change Password"
-msgstr ""
+msgstr "Ubah Kata Sandi"
 
 #: ../src/gui/logindialog.cpp:55
-#, fuzzy
 msgid "Change Server"
-msgstr "Ubah"
+msgstr "Ubah Server"
 
 #: ../src/net/offlinehandler.cpp:491
-#, fuzzy
 msgid "Change map"
-msgstr "Ubah"
+msgstr "Ubah peta"
 
 #: ../src/net/offlinehandler.cpp:454
-#, fuzzy, c++-format
+#, c++-format
 msgid "Changed map to {}."
-msgstr "Ubah"
+msgstr "Peta diubah menjadi {}."
 
 #: ../src/gui/setup_video.cpp:511
 msgid "Changes will take effect on map change."
-msgstr ""
+msgstr "Perubahan akan berlaku saat peta berganti."
 
 #: ../src/gui/setup_interface.cpp:325
 msgid "Changing Language, Theme or Font Size"
-msgstr ""
+msgstr "Mengubah Bahasa, Tema, atau Ukuran Font"
 
 #: ../src/client.cpp:886
-#, fuzzy
 msgid "Changing game servers"
-msgstr "Ubah"
+msgstr "Mengubah server game"
 
 #: ../src/gui/setup_video.cpp:388
-#, fuzzy
 msgid "Changing to OpenGL"
-msgstr "Mengubah OpenGL"
+msgstr "Beralih ke OpenGL"
 
 #: ../src/gui/widgets/channeltab.cpp:83
 msgid "Channel operators can kick and op other users from the channel."
 msgstr ""
+"Operator saluran dapat mengeluarkan pengguna lain dari saluran dan "
+"menjadikan mereka operator."
 
 #: ../src/net/tmwa/chathandler.cpp:330 ../src/net/tmwa/chathandler.cpp:336
 #: ../src/net/tmwa/chathandler.cpp:341 ../src/net/tmwa/chathandler.cpp:346
 #: ../src/net/tmwa/chathandler.cpp:351 ../src/net/tmwa/chathandler.cpp:356
 #: ../src/net/tmwa/chathandler.cpp:361 ../src/net/tmwa/chathandler.cpp:366
 msgid "Channels are not supported!"
-msgstr ""
+msgstr "Kanal tidak didukung!"
 
 #: ../src/net/tmwa/charserverhandler.cpp:146
 msgid "Character deleted."
-msgstr ""
+msgstr "Karakter dihapus."
 
 #: ../src/gui/statuswindow.cpp:214 ../src/gui/statuswindow.cpp:251
-#, fuzzy, c++-format
+#, c++-format
 msgid "Character points: {}"
-msgstr "Stats Karakter OK"
+msgstr "Poin karakter: {}"
 
 #: ../src/gui/charcreatedialog.cpp:274
 msgid "Character stats OK"
-msgstr "Stats Karakter OK"
+msgstr "Statistik karakter valid"
 
 #: ../src/net/manaserv/charhandler.cpp:155
 msgid "Character's name already exists."
-msgstr ""
+msgstr "Nama karakter sudah ada."
 
 #: ../src/net/manaserv/charhandler.cpp:167
-#, fuzzy
 msgid "Character's stats are too high."
-msgstr "Stats Karakter OK"
+msgstr "Statistik karakter terlalu tinggi."
 
 #: ../src/net/manaserv/charhandler.cpp:170
-#, fuzzy
 msgid "Character's stats are too low."
-msgstr "Stats Karakter OK"
+msgstr "Statistik karakter terlalu rendah."
 
 #: ../src/gui/chatwindow.cpp:89
 msgid "Chat"
-msgstr ""
+msgstr "Chat"
 
 #: ../src/keyboardconfig.cpp:76
 msgid "Chat Window"
-msgstr ""
+msgstr "Jendela Chat"
 
 #: ../src/net/tmwa/abilityhandler.cpp:150
 msgid "Chat creating failed!"
-msgstr ""
+msgstr "Gagal membuat chat!"
 
 #: ../src/gui/charselectdialog.cpp:399
 msgid "Choose"
-msgstr ""
+msgstr "Pilih"
 
 #: ../src/gui/worldselectdialog.cpp:74
 msgid "Choose World"
-msgstr ""
+msgstr "Pilih Dunia"
 
 #: ../src/gui/serverdialog.cpp:153
 msgid "Choose Your Server"
-msgstr ""
+msgstr "Pilih Server Anda"
 
 #: ../src/gui/socialwindow.cpp:613
 msgid "Choose your guild's name."
-msgstr ""
+msgstr "Pilih nama guild Anda."
 
 #: ../src/gui/socialwindow.cpp:697
 msgid "Choose your party's name."
-msgstr ""
+msgstr "Pilih nama party Anda."
 
 #: ../src/gui/npcdialog.cpp:137
 msgid "Clear log"
-msgstr ""
+msgstr "Hapus log"
 
 #: ../src/net/manaserv/loginhandler.cpp:244
 msgid ""
 "Client registration is not allowed. Please contact server administration."
-msgstr ""
+msgstr "Pendaftaran klien tidak diizinkan. Harap hubungi administrasi server."
 
 #: ../src/net/tmwa/loginhandler.cpp:174
 msgid "Client too old."
-msgstr ""
+msgstr "Klien terlalu lama."
 
 #: ../src/net/manaserv/loginhandler.cpp:274
 #: ../src/net/manaserv/loginhandler.cpp:311
 msgid "Client version is too old."
-msgstr ""
+msgstr "Versi klien terlalu lama."
 
 #: ../src/gui/helpwindow.cpp:52 ../src/gui/npcdialog.cpp:62
 msgid "Close"
-msgstr ""
+msgstr "Tutup"
 
 #: ../src/gui/debugwindow.cpp:136
 msgid "Collision tiles"
-msgstr ""
+msgstr "Ubin tabrakan"
 
 #: ../src/gui/setup_colors.cpp:48
 msgid "Colors"
-msgstr ""
+msgstr "Warna"
 
 #: ../src/commandhandler.cpp:260
-#, fuzzy
 msgid "Command: /away"
-msgstr "Perintah: /clear"
+msgstr "Perintah: /away"
 
 #: ../src/commandhandler.cpp:257
-#, fuzzy
 msgid "Command: /away <afk reason>"
-msgstr "Perintah: /clear"
+msgstr "Perintah: /away <alasan afk>"
 
 #: ../src/commandhandler.cpp:214
 msgid "Command: /clear"
@@ -974,20 +988,19 @@ msgstr "Perintah: /clear"
 
 #: ../src/gui/widgets/whispertab.cpp:83
 msgid "Command: /close"
-msgstr ""
+msgstr "Perintah: /close"
 
 #: ../src/commandhandler.cpp:265
-#, fuzzy
 msgid "Command: /createparty <name>"
-msgstr "Perintah: /clear"
+msgstr "Perintah: /createparty <nama>"
 
 #: ../src/net/tmwa/gui/partytab.cpp:92
 msgid "Command: /exp"
-msgstr ""
+msgstr "Perintah: /exp"
 
 #: ../src/net/tmwa/gui/partytab.cpp:87
 msgid "Command: /exp <policy>"
-msgstr ""
+msgstr "Perintah: /exp <kebijakan>"
 
 #: ../src/commandhandler.cpp:202
 msgid "Command: /help"
@@ -995,139 +1008,136 @@ msgstr "Perintah: /help"
 
 #: ../src/commandhandler.cpp:205
 msgid "Command: /help <command>"
-msgstr ""
+msgstr "Perintah: /help <perintah>"
 
 #: ../src/gui/widgets/whispertab.cpp:88
-#, fuzzy
 msgid "Command: /ignore"
-msgstr "Perintah: /help"
+msgstr "Perintah: /ignore"
 
 #: ../src/commandhandler.cpp:219
-#, fuzzy
 msgid "Command: /ignore <player>"
-msgstr "Perintah: /announce <pesan>"
+msgstr "Perintah: /ignore <pemain>"
 
 #: ../src/net/tmwa/gui/guildtab.cpp:65 ../src/net/tmwa/gui/partytab.cpp:65
 msgid "Command: /invite <nick>"
-msgstr ""
+msgstr "Perintah: /invite <nick>"
 
 #: ../src/net/tmwa/gui/partytab.cpp:82
 msgid "Command: /item"
-msgstr ""
+msgstr "Perintah: /item"
 
 #: ../src/net/tmwa/gui/partytab.cpp:77
 msgid "Command: /item <policy>"
-msgstr ""
+msgstr "Perintah: /item <kebijakan>"
 
 #: ../src/commandhandler.cpp:225
 msgid "Command: /join <channel>"
-msgstr ""
+msgstr "Perintah: /join <saluran>"
 
 #: ../src/gui/widgets/channeltab.cpp:88
 msgid "Command: /kick <nick>"
-msgstr ""
+msgstr "Perintah: /kick <nick>"
 
 #: ../src/net/tmwa/gui/guildtab.cpp:72 ../src/net/tmwa/gui/partytab.cpp:72
 msgid "Command: /leave"
-msgstr ""
+msgstr "Perintah: /leave"
 
 #: ../src/commandhandler.cpp:231
 msgid "Command: /list"
-msgstr ""
+msgstr "Perintah: /list"
 
 #: ../src/commandhandler.cpp:236
 msgid "Command: /me <message>"
-msgstr ""
+msgstr "Perintah: /me <pesan>"
 
 #: ../src/commandhandler.cpp:241
 msgid "Command: /msg <nick> <message>"
-msgstr ""
+msgstr "Perintah: /msg <nick> <pesan>"
 
 #: ../src/gui/widgets/channeltab.cpp:79
 msgid "Command: /op <nick>"
-msgstr ""
+msgstr "Perintah: /op <nick>"
 
 #: ../src/commandhandler.cpp:270
 msgid "Command: /party <nick>"
-msgstr ""
+msgstr "Perintah: /party <nick>"
 
 #: ../src/commandhandler.cpp:277
 msgid "Command: /present"
-msgstr ""
+msgstr "Perintah: /present"
 
 #: ../src/commandhandler.cpp:251
 msgid "Command: /q <nick>"
-msgstr ""
+msgstr "Perintah: /q <nick>"
 
 #: ../src/commandhandler.cpp:250
 msgid "Command: /query <nick>"
-msgstr ""
+msgstr "Perintah: /query <nick>"
 
 #: ../src/gui/widgets/channeltab.cpp:72
 msgid "Command: /quit"
-msgstr ""
+msgstr "Perintah: /quit"
 
 #: ../src/commandhandler.cpp:287
 msgid "Command: /record"
-msgstr ""
+msgstr "Perintah: /record"
 
 #: ../src/commandhandler.cpp:284
 msgid "Command: /record <filename>"
-msgstr ""
+msgstr "Perintah: /record <nama_file>"
 
 #: ../src/commandhandler.cpp:298
 msgid "Command: /toggle"
-msgstr ""
+msgstr "Perintah: /toggle"
 
 #: ../src/commandhandler.cpp:292
 msgid "Command: /toggle <state>"
-msgstr ""
+msgstr "Perintah: /toggle <status>"
 
 #: ../src/gui/widgets/channeltab.cpp:67
 msgid "Command: /topic <message>"
-msgstr ""
+msgstr "Perintah: /topic <pesan>"
 
 #: ../src/commandhandler.cpp:303 ../src/gui/widgets/whispertab.cpp:94
-#, fuzzy
 msgid "Command: /unignore <player>"
-msgstr "Perintah: /announce <pesan>"
+msgstr "Perintah: /unignore <pemain>"
 
 #: ../src/gui/widgets/channeltab.cpp:62
 msgid "Command: /users"
-msgstr ""
+msgstr "Perintah: /users"
 
 #: ../src/commandhandler.cpp:243
 msgid "Command: /w <nick> <message>"
-msgstr ""
+msgstr "Perintah: /w <nick> <pesan>"
 
 #: ../src/commandhandler.cpp:309
 msgid "Command: /where"
-msgstr ""
+msgstr "Perintah: /where"
 
 #: ../src/commandhandler.cpp:242
 msgid "Command: /whisper <nick> <message>"
-msgstr ""
+msgstr "Perintah: /whisper <nick> <pesan>"
 
 #: ../src/commandhandler.cpp:314
 msgid "Command: /who"
-msgstr ""
+msgstr "Perintah: /who"
 
 #: ../src/gui/updaterwindow.cpp:375
 msgid "Completed"
-msgstr ""
+msgstr "Selesai"
 
 #: ../src/playerrelations.cpp:192
 msgid "Completely ignore"
-msgstr ""
+msgstr "Abaikan sepenuhnya"
 
 #: ../src/gui/popupmenu.cpp:99
 #, c++-format
 msgid "Completely ignore {}"
-msgstr ""
+msgstr "Abaikan {} sepenuhnya"
 
 #: ../src/gui/charselectdialog.cpp:67
 msgid "Confirm Character Delete"
-msgstr ""
+msgstr "Konfirmasi Penghapusan Karakter"
 
 #: ../src/gui/register.cpp:67
 msgid "Confirm:"
@@ -1135,7 +1145,7 @@ msgstr "Konfirmasi:"
 
 #: ../src/gui/tradewindow.cpp:50
 msgid "Confirmed. Waiting..."
-msgstr ""
+msgstr "Dikonfirmasi. Menunggu..."
 
 #: ../src/keyboardconfig.cpp:196
 #, c++-format
@@ -1143,62 +1153,62 @@ msgid ""
 "Conflict \"{}\" and \"{}\" keys. Resolve them, or gameplay may result in "
 "strange behaviour."
 msgstr ""
+"Konflik tombol \"{}\" dan \"{}\". Selesaikan konflik tersebut, atau "
+"permainan dapat menghasilkan perilaku yang tidak semestinya."
 
 #: ../src/gui/serverdialog.cpp:171
-#, fuzzy
 msgid "Connect"
-msgstr "Menyambung..."
+msgstr "Hubungkan"
 
 #: ../src/client.cpp:718
-#, fuzzy
 msgid "Connecting to server"
-msgstr "Menyambung..."
+msgstr "Menghubungkan ke server"
 
 #: ../src/client.cpp:876
 msgid "Connecting to the game server"
-msgstr ""
+msgstr "Menghubungkan ke server game"
 
 #: ../src/gui/updaterwindow.cpp:102
 msgid "Connecting..."
-msgstr "Menyambung…"
+msgstr "Menghubungkan..."
 
 #: ../src/net/tmwa/network.cpp:539
 msgid "Connection to server terminated. "
-msgstr ""
+msgstr "Koneksi ke server terputus. "
 
 #: ../src/gui/questswindow.cpp:282
 #, c++-format
 msgid "Coordinates: {} ({}, {})"
-msgstr ""
+msgstr "Koordinat: {} ({}, {})"
 
 #: ../src/keyboardconfig.cpp:84
 msgid "Copy Outfit"
-msgstr ""
+msgstr "Salin Tampilan Karakter"
 
 #: ../src/gui/statuswindow.cpp:259
 #, c++-format
 msgid "Correction points: {}"
-msgstr ""
+msgstr "Poin koreksi: {}"
 
 #: ../src/game.cpp:902
 msgid "Could Not Load Map"
-msgstr ""
+msgstr "Tidak Dapat Memuat Peta"
 
 #: ../src/net/tmwa/partyhandler.cpp:82
 msgid "Could not create party."
-msgstr ""
+msgstr "Tidak dapat membuat party."
 
 #: ../src/net/tmwa/abilityhandler.cpp:153
 msgid "Could not join party!"
-msgstr ""
+msgstr "Tidak dapat bergabung dengan party!"
 
 #: ../src/net/tmwa/abilityhandler.cpp:207
 msgid "Could not steal anything..."
-msgstr ""
+msgstr "Tidak dapat mencuri apa pun..."
 
 #: ../src/game.cpp:294
 msgid "Could not take screenshot!"
-msgstr ""
+msgstr "Tidak dapat mengambil tangkapan layar!"
 
 #: ../src/gui/charcreatedialog.cpp:73 ../src/gui/charselectdialog.cpp:406
 #: ../src/gui/socialwindow.cpp:383
@@ -1211,98 +1221,94 @@ msgstr "Buat Karakter"
 
 #: ../src/gui/socialwindow.cpp:543
 msgid "Create Guild"
-msgstr ""
+msgstr "Buat Guild"
 
 #: ../src/gui/socialwindow.cpp:544 ../src/gui/socialwindow.cpp:690
-#, fuzzy
 msgid "Create Party"
-msgstr "Buat Karakter"
+msgstr "Buat Party"
 
 #: ../src/gui/socialwindow.cpp:574
 #, c++-format
 msgid "Creating guild called {}."
-msgstr ""
+msgstr "Membuat guild bernama {}."
 
 #: ../src/gui/socialwindow.cpp:566
 msgid "Creating guild failed, please choose a shorter name."
-msgstr ""
+msgstr "Gagal membuat guild, harap pilih nama yang lebih pendek."
 
 #: ../src/gui/socialwindow.cpp:598
 #, c++-format
 msgid "Creating party called {}."
-msgstr ""
+msgstr "Membuat party bernama {}."
 
 #: ../src/gui/socialwindow.cpp:590
 msgid "Creating party failed, please choose a shorter name."
-msgstr ""
+msgstr "Gagal membuat party, harap pilih nama yang lebih pendek."
 
 #: ../src/resources/userpalette.cpp:80
 msgid "Critical Hit"
-msgstr ""
+msgstr "Serangan Kritis"
 
 #: ../src/resources/itemdb.cpp:425
 #, c++-format
 msgid "Critical chance {}"
-msgstr ""
+msgstr "Peluang kritis {}"
 
 #: ../src/resources/itemdb.cpp:432
 #, c++-format
 msgid "Critical defense {}"
-msgstr ""
+msgstr "Pertahanan kritis {}"
 
 #: ../src/gui/debugwindow.cpp:97
 #, c++-format
 msgid "Cursor: ({}, {})"
-msgstr ""
+msgstr "Kursor: ({}, {})"
 
 #: ../src/gui/setup_video.cpp:102
-#, fuzzy
 msgid "Custom"
-msgstr "Server:"
+msgstr "Kustom"
 
 #: ../src/gui/customserverdialog.cpp:47
-#, fuzzy
 msgid "Custom Server"
-msgstr "Server:"
+msgstr "Server Kustom"
 
 #: ../src/gui/setup_video.cpp:231
 msgid "Custom cursor"
-msgstr ""
+msgstr "Kursor kustom"
 
 #: ../src/gui/setup_video.cpp:396
 msgid "Deactivating OpenGL"
-msgstr ""
+msgstr "Menonaktifkan OpenGL"
 
 #: ../src/gui/debugwindow.cpp:232
 msgid "Debug"
-msgstr ""
+msgstr "Debug"
 
 #: ../src/keyboardconfig.cpp:79
 msgid "Debug Window"
-msgstr ""
+msgstr "Jendela Debug"
 
 #: ../src/gui/setup_keyboard.cpp:97
 msgid "Default"
-msgstr ""
+msgstr "Default"
 
 #: ../src/gui/setup_interface.cpp:90
 #, c++-format
 msgid "Default ({})"
-msgstr ""
+msgstr "Default ({})"
 
 #: ../src/net/offlinehandler.cpp:153 ../src/net/tmwa/generalhandler.cpp:212
-#, fuzzy
 msgid "Defense"
-msgstr "Pertahanan %+d"
+msgstr "Pertahanan"
 
 #: ../src/resources/itemdb.cpp:430
-#, fuzzy, c++-format
+#, c++-format
 msgid "Defense {}"
-msgstr "Pertahanan {:+}"
+msgstr "Pertahanan {}"
 
 #: ../src/gui/setup_colors.cpp:94
 msgid "Delay:"
-msgstr ""
+msgstr "Penundaan:"
 
 #: ../src/gui/charselectdialog.cpp:357 ../src/gui/serverdialog.cpp:174
 #: ../src/gui/setup_players.cpp:215
@@ -1310,98 +1316,95 @@ msgid "Delete"
 msgstr "Hapus"
 
 #: ../src/gui/customserverdialog.cpp:59
-#, fuzzy
 msgid "Description:"
-msgstr "Deskripsi: %s"
+msgstr "Deskripsi:"
 
 #: ../src/net/offlinehandler.cpp:149 ../src/net/tmwa/generalhandler.cpp:208
 #: ../src/resources/attributes.cpp:183
 msgid "Dexterity"
-msgstr ""
+msgstr "Ketangkasan"
 
 #: ../src/resources/attributes.cpp:189
-#, fuzzy, c++-format
+#, c++-format
 msgid "Dexterity {:+.1f}"
-msgstr "Ketangkasan"
+msgstr "Ketangkasan {:+.1f}"
 
 #: ../src/resources/itemdb.cpp:441
-#, fuzzy, c++-format
+#, c++-format
 msgid "Dexterity {}"
-msgstr "Ketangkasan"
+msgstr "Ketangkasan {}"
 
 #: ../src/net/tmwa/charserverhandler.cpp:283
 msgid "Dexterity:"
-msgstr "Ketangkasan"
+msgstr "Ketangkasan:"
 
 #: ../src/gui/inventorywindow.cpp:57
 msgid "Dig"
-msgstr ""
+msgstr "Menggali"
 
 #: ../src/gui/setup_video.cpp:243
 msgid "Disable transparency (Low CPU mode)"
-msgstr ""
+msgstr "Nonaktifkan transparansi (mode CPU rendah)"
 
 #: ../src/gui/popupmenu.cpp:90
 #, c++-format
 msgid "Disregard {}"
-msgstr ""
+msgstr "Abaikan {}"
 
 #: ../src/gui/setup_players.cpp:62
 msgid "Disregarded"
-msgstr ""
+msgstr "Diabaikan"
 
 #: ../src/net/manaserv/beinghandler.cpp:365
 #: ../src/net/tmwa/playerhandler.cpp:93
 msgid "Do you want your possessions identified?"
-msgstr ""
+msgstr "Apakah Anda ingin identitas barang milik Anda diketahui?"
 
 #: ../src/gui/updaterwindow.cpp:255
 msgid "Download canceled"
-msgstr ""
+msgstr "Pengunduhan dibatalkan"
 
 #: ../src/gui/setup_audio.cpp:44
 msgid "Download music"
-msgstr ""
+msgstr "Unduh musik"
 
 #: ../src/gui/serverdialog.cpp:358
 #, c++-format
 msgid "Downloading server list...{:2.0f}%"
-msgstr ""
+msgstr "Mengunduh daftar server...{:2.0f}%"
 
 #: ../src/gui/inventorywindow.cpp:58
 msgid "Drink"
-msgstr ""
+msgstr "Minum"
 
 #: ../src/gui/inventorywindow.cpp:343 ../src/gui/popupmenu.cpp:271
 msgid "Drop"
-msgstr "Jatuh"
+msgstr "Jatuhkan"
 
 #: ../src/gui/inventorywindow.cpp:118 ../src/gui/inventorywindow.cpp:343
 #: ../src/gui/popupmenu.cpp:271
-#, fuzzy
 msgid "Drop..."
-msgstr "Jatuh"
+msgstr "Jatuh..."
 
 #: ../src/net/tmwa/generalhandler.cpp:126
 msgid "Duplicated login."
-msgstr ""
+msgstr "Login ganda."
 
 #: ../src/gui/inventorywindow.cpp:59
 msgid "Eat"
-msgstr ""
+msgstr "Makan"
 
 #: ../src/client.cpp:978
-#, fuzzy
 msgid "Email Change"
-msgstr "Ubah"
+msgstr "Ubah Email"
 
 #: ../src/net/manaserv/loginhandler.cpp:320
 msgid "Email address already exists."
-msgstr ""
+msgstr "Alamat email sudah ada."
 
 #: ../src/client.cpp:979
 msgid "Email changed successfully!"
-msgstr ""
+msgstr "Email berhasil diubah!"
 
 #: ../src/gui/register.cpp:98
 msgid "Email:"
@@ -1415,23 +1418,23 @@ msgstr "Email:"
 #: ../src/keyboardconfig.cpp:95 ../src/keyboardconfig.cpp:96
 #, c++-format
 msgid "Emote Shortcut {}"
-msgstr ""
+msgstr "Pintasan Emote {}"
 
 #: ../src/keyboardconfig.cpp:81
 msgid "Emote Shortcut Window"
-msgstr ""
+msgstr "Jendela Pintasan Emote"
 
 #: ../src/net/tmwa/abilityhandler.cpp:144
 msgid "Emote failed!"
-msgstr ""
+msgstr "Emote gagal!"
 
 #: ../src/net/tmwa/network.cpp:289
 msgid "Empty address given to Network::connect()!"
-msgstr ""
+msgstr "Alamat kosong diberikan ke Network::connect()!"
 
 #: ../src/gui/setup_players.cpp:218
 msgid "Enable Chat log"
-msgstr ""
+msgstr "Aktifkan log chat"
 
 #: ../src/gui/setup_joystick.cpp:38
 msgid "Enable joystick"
@@ -1439,29 +1442,29 @@ msgstr "Membolehkan joistik"
 
 #: ../src/keyboardconfig.cpp:56
 msgid "Enable/Disable Trading"
-msgstr ""
+msgstr "Aktifkan/Nonaktifkan Perdagangan"
 
 #: ../src/net/manaserv/chathandler.cpp:229
 msgid "End of channel list."
-msgstr ""
+msgstr "Akhir daftar saluran."
 
 #: ../src/gui/changepassworddialog.cpp:110
 msgid "Enter the old password first."
-msgstr ""
+msgstr "Masukkan kata sandi lama terlebih dahulu."
 
 #: ../src/client.cpp:772
 msgid "Entering game world"
-msgstr ""
+msgstr "Memasuki dunia permainan"
 
 #: ../src/gui/inventorywindow.cpp:103 ../src/gui/inventorywindow.cpp:116
 #: ../src/gui/inventorywindow.cpp:334 ../src/gui/outfitwindow.cpp:86
 #: ../src/gui/popupmenu.cpp:260
 msgid "Equip"
-msgstr ""
+msgstr "Kenakan"
 
 #: ../src/net/tmwa/playerhandler.cpp:498
 msgid "Equip arrows first."
-msgstr ""
+msgstr "Kenakan panah terlebih dahulu."
 
 #: ../src/gui/equipmentwindow.cpp:51 ../src/gui/windowmenu.cpp:64
 msgid "Equipment"
@@ -1469,7 +1472,7 @@ msgstr "Perlengkapan"
 
 #: ../src/keyboardconfig.cpp:72
 msgid "Equipment Window"
-msgstr ""
+msgstr "Jendela Perlengkapan"
 
 #: ../src/client.cpp:1065 ../src/gui/changeemaildialog.cpp:156
 #: ../src/gui/changepassworddialog.cpp:149 ../src/gui/charcreatedialog.cpp:203
@@ -1485,7 +1488,7 @@ msgstr "Kesalahan"
 
 #: ../src/net/manaserv/guildhandler.cpp:85
 msgid "Error creating guild."
-msgstr ""
+msgstr "Kesalahan saat membuat guild."
 
 #: ../src/client.cpp:1313
 #, c++-format
@@ -1493,6 +1496,8 @@ msgid ""
 "Error creating updates directory!\n"
 "({})"
 msgstr ""
+"Kesalahan saat membuat direktori pembaruan!\n"
+"({})"
 
 #: ../src/client.cpp:1321
 #, c++-format
@@ -1500,392 +1505,394 @@ msgid ""
 "Error creating updates directory!\n"
 "({}/{})"
 msgstr ""
+"Kesalahan saat membuat direktori pembaruan!\n"
+"({}/{})"
 
 #: ../src/net/manaserv/chathandler.cpp:211
 msgid "Error joining channel."
-msgstr ""
+msgstr "Kesalahan saat bergabung dengan saluran."
 
 #: ../src/gui/serverdialog.cpp:367
 msgid "Error retrieving server list!"
-msgstr ""
+msgstr "Kesalahan saat mengambil daftar server!"
 
 #: ../src/gui/updaterwindow.cpp:286
 msgid "Error while downloading"
-msgstr ""
+msgstr "Kesalahan saat mengunduh"
 
 #: ../src/game.cpp:903
 #, c++-format
 msgid "Error while loading {}"
-msgstr ""
+msgstr "Kesalahan saat memuat {}"
 
 #: ../src/resources/itemdb.cpp:427
 #, c++-format
 msgid "Evade {}"
-msgstr ""
+msgstr "Hindari {}"
 
 #: ../src/resources/userpalette.cpp:76
 msgid "Exp Notification"
-msgstr ""
+msgstr "Notifikasi EXP"
 
 #: ../src/gui/statuswindow.cpp:125
 msgid "Exp:"
-msgstr ""
+msgstr "EXP:"
 
 #: ../src/net/tmwa/gui/partytab.cpp:160 ../src/net/tmwa/partyhandler.cpp:175
 msgid "Experience sharing disabled."
-msgstr ""
+msgstr "Berbagi pengalaman dinonaktifkan."
 
 #: ../src/net/tmwa/gui/partytab.cpp:157 ../src/net/tmwa/partyhandler.cpp:169
 msgid "Experience sharing enabled."
-msgstr ""
+msgstr "Berbagi pengalaman diaktifkan."
 
 #: ../src/net/tmwa/gui/partytab.cpp:163 ../src/net/tmwa/partyhandler.cpp:181
 msgid "Experience sharing not possible."
-msgstr ""
+msgstr "Berbagi pengalaman tidak dapat dilakukan."
 
 #: ../src/net/tmwa/gui/partytab.cpp:166
 msgid "Experience sharing unknown."
-msgstr ""
+msgstr "Status berbagi pengalaman tidak diketahui."
 
 #: ../src/gui/setup_video.cpp:233
-#, fuzzy
 msgid "FPS limit:"
-msgstr "Batas FPS"
+msgstr "Batas FPS:"
 
 #: ../src/net/tmwa/tradehandler.cpp:213
 msgid "Failed adding item for unknown reason."
-msgstr ""
+msgstr "Gagal menambahkan item karena alasan yang tidak diketahui."
 
 #: ../src/net/tmwa/tradehandler.cpp:204
 msgid "Failed adding item. Trade partner has no free slot."
-msgstr ""
+msgstr "Gagal menambahkan item. Mitra dagang tidak memiliki slot kosong."
 
 #: ../src/net/tmwa/tradehandler.cpp:199
 msgid "Failed adding item. Trade partner is over weighted."
-msgstr ""
+msgstr "Gagal menambahkan item. Mitra dagang kelebihan beban."
 
 #: ../src/net/tmwa/tradehandler.cpp:209
 msgid "Failed adding item. You can't trade this item."
-msgstr ""
+msgstr "Gagal menambahkan item. Anda tidak dapat memperdagangkan item ini."
 
 #: ../src/gui/tradewindow.cpp:257 ../src/gui/widgets/itemcontainer.cpp:430
 msgid "Failed adding item. You cannot overlap one kind of item on the window."
 msgstr ""
+"Gagal menambahkan item. Anda tidak dapat menumpuk satu jenis item pada "
+"jendela."
 
 #: ../src/gui/setup_video.cpp:377
 msgid "Failed to change video mode."
-msgstr ""
+msgstr "Gagal mengubah mode video."
 
 #: ../src/net/tmwa/charserverhandler.cpp:133
 msgid "Failed to create character. Most likely the name is already taken."
 msgstr ""
+"Gagal membuat karakter. Kemungkinan besar nama tersebut sudah digunakan."
 
 #: ../src/net/tmwa/charserverhandler.cpp:151
 msgid "Failed to delete character."
-msgstr ""
+msgstr "Gagal menghapus karakter."
 
 #: ../src/client.cpp:1217
 msgid ""
 "Failed to determine the directory for storing settings and downloads! "
 "Exiting."
 msgstr ""
+"Gagal menentukan direktori untuk menyimpan pengaturan dan unduhan! Keluar."
 
 #: ../src/net/manaserv/guildhandler.cpp:220
 msgid "Failed to promote member."
-msgstr ""
+msgstr "Gagal mempromosikan anggota."
 
 #: ../src/gui/npcpostdialog.cpp:99
 msgid "Failed to send as sender or letter invalid."
-msgstr ""
+msgstr "Gagal mengirim karena pengirim atau surat tidak valid."
 
 #: ../src/gui/recorder.cpp:105
 msgid "Failed to start recording."
-msgstr ""
+msgstr "Gagal memulai perekaman."
 
 #: ../src/net/tmwa/inventoryhandler.cpp:265
 msgid "Failed to use item."
-msgstr ""
+msgstr "Gagal menggunakan item."
 
 #: ../src/client.cpp:999
 msgid "Farewell, come back any time..."
-msgstr ""
+msgstr "Selamat tinggal, datanglah kembali kapan saja..."
 
 #: ../src/net/tmwa/inventoryhandler.h:72
 msgid "Feet"
-msgstr ""
+msgstr "Kaki"
 
 #: ../src/gui/charcreatedialog.cpp:76 ../src/gui/register.cpp:89
 msgid "Female"
-msgstr ""
+msgstr "Perempuan"
 
 #: ../src/gui/recorder.cpp:80
 msgid "Finishing recording."
-msgstr ""
+msgstr "Menyelesaikan perekaman."
 
 #: ../src/gui/setup_interface.cpp:201
 msgid "Font size:"
-msgstr ""
+msgstr "Ukuran font:"
 
 #: ../src/commandhandler.cpp:198
 msgid "For more information, type /help <command>."
-msgstr ""
+msgstr "Untuk informasi lebih lanjut, ketik /help <command>."
 
 #: ../src/gui/setup_players.cpp:61
 msgid "Friend"
-msgstr ""
+msgstr "Teman"
 
 #: ../src/gui/setup_video.cpp:222
-#, fuzzy
 msgid "Fullscreen"
 msgstr "Layar penuh"
 
 #: ../src/resources/userpalette.cpp:67
-#, fuzzy
 msgid "GM Names"
-msgstr "Nama: %s"
+msgstr "Nama GM"
 
 #: ../src/gui/debugwindow.cpp:142
 msgid "GUI debug"
-msgstr ""
+msgstr "Debug GUI"
 
 #: ../src/gui/setup_interface.cpp:199
 msgid "GUI opacity"
-msgstr ""
+msgstr "Opasitas GUI"
 
 #: ../src/net/tmwa/gamehandler.cpp:89
-#, fuzzy
 msgid "Game"
-msgstr "Nama:"
+msgstr "Game"
 
 #: ../src/net/manaserv/beinghandler.cpp:359
 #: ../src/net/tmwa/playerhandler.cpp:85
 msgid "Game Over!"
-msgstr ""
+msgstr "Permainan Berakhir!"
 
 #: ../src/game.cpp:169
 msgid "General"
-msgstr ""
+msgstr "Umum"
 
 #: ../src/gui/widgets/chattab.cpp:161
 #, c++-format
 msgid "Global announcement from {}:"
-msgstr ""
+msgstr "Pengumuman global dari {}:"
 
 #: ../src/gui/widgets/chattab.cpp:155
 msgid "Global announcement:"
-msgstr ""
+msgstr "Pengumuman global:"
 
 #: ../src/net/tmwa/generalhandler.cpp:188
 msgid "Got disconnected from server!"
-msgstr ""
+msgstr "Terputus dari server!"
 
 #: ../src/gui/setup_colors.cpp:124
 msgid "Green:"
-msgstr ""
+msgstr "Hijau:"
 
 #: ../src/gui/debugwindow.cpp:135
 msgid "Grid"
-msgstr ""
+msgstr "Grid"
 
 #: ../src/net/tmwa/gui/guildtab.cpp:41
 msgid "Guild"
-msgstr ""
+msgstr "Guild"
 
 #: ../src/gui/socialwindow.cpp:205
 #, c++-format
 msgid "Guild {} quit requested."
-msgstr ""
+msgstr "Permintaan keluar dari guild {}."
 
 #: ../src/resources/userpalette.cpp:71
 msgid "Guild Members"
-msgstr ""
+msgstr "Anggota Guild"
 
 #: ../src/gui/socialwindow.cpp:612
 msgid "Guild Name"
-msgstr ""
+msgstr "Nama Guild"
 
 #: ../src/net/manaserv/guildhandler.cpp:80
 msgid "Guild created."
-msgstr ""
+msgstr "Guild berhasil dibuat."
 
 #: ../src/net/tmwa/guildhandler.cpp:58
 msgid "Guild creation isn't supported."
-msgstr ""
+msgstr "Pembuatan guild tidak didukung."
 
 #: ../src/net/tmwa/gui/guildtab.cpp:81
 msgid "Guild name is missing."
-msgstr ""
+msgstr "Nama guild belum diisi."
 
 #: ../src/resources/itemdb.cpp:433
-#, fuzzy, c++-format
+#, c++-format
 msgid "HP {}"
-msgstr "HP {:+}"
+msgstr "HP {}"
 
 #: ../src/gui/statuswindow.cpp:120
 msgid "HP:"
-msgstr ""
+msgstr "HP:"
 
 #: ../src/gui/charcreatedialog.cpp:121
-#, fuzzy
 msgid "Hair color:"
-msgstr "Warna Rambut:"
+msgstr "Warna rambut:"
 
 #: ../src/gui/charcreatedialog.cpp:138
-#, fuzzy
 msgid "Hair style:"
-msgstr "Gaya Rambut:"
+msgstr "Gaya rambut:"
 
 #: ../src/net/tmwa/inventoryhandler.h:80
 msgid "Hand 1/2"
-msgstr ""
+msgstr "Tangan 1/2"
 
 #: ../src/net/tmwa/inventoryhandler.h:82
 msgid "Hand 2/2"
-msgstr ""
+msgstr "Tangan 2/2"
 
 #: ../src/net/tmwa/inventoryhandler.h:68
 msgid "Head"
-msgstr ""
+msgstr "Kepala"
 
 #: ../src/gui/helpwindow.cpp:39
 msgid "Help"
-msgstr ""
+msgstr "Bantuan"
 
 #: ../src/keyboardconfig.cpp:69
 msgid "Help Window"
-msgstr ""
+msgstr "Jendela Bantuan"
 
 #: ../src/keyboardconfig.cpp:53
 msgid "Hide Windows"
-msgstr ""
+msgstr "Sembunyikan Jendela"
 
 #: ../src/gui/questswindow.cpp:143
 msgid "Hide completed"
-msgstr ""
+msgstr "Sembunyikan yang selesai"
 
 #: ../src/net/tmwa/abilityhandler.cpp:195
 msgid "Huh? What's that?"
-msgstr ""
+msgstr "Hah? Apa itu?"
 
 #: ../src/localplayer.cpp:1081
 msgid "I am away from keyboard"
-msgstr ""
+msgstr "Saya sedang jauh dari keyboard"
 
 #: ../src/net/manaserv/beinghandler.cpp:364
 #: ../src/net/tmwa/playerhandler.cpp:91
 msgid "I guess this did not run too well."
-msgstr ""
+msgstr "Sepertinya ini tidak berjalan dengan baik."
 
 #: ../src/commandhandler.cpp:227
 msgid "If <channel> doesn't exist, it's created."
-msgstr ""
+msgstr "Jika <channel> belum ada, saluran akan dibuat."
 
 #: ../src/commandhandler.cpp:245 ../src/commandhandler.cpp:272
 #: ../src/gui/widgets/channeltab.cpp:81 ../src/gui/widgets/channeltab.cpp:90
 #: ../src/net/tmwa/gui/guildtab.cpp:67 ../src/net/tmwa/gui/partytab.cpp:67
 msgid "If the <nick> has spaces in it, enclose it in double quotes (\")."
-msgstr ""
+msgstr "Jika <nick> mengandung spasi, apit dengan tanda kutip ganda (\")."
 
 #: ../src/net/tmwa/playerhandler.cpp:110
 msgid "If you weren't so animated, you'd be pushing up the daisies."
-msgstr ""
+msgstr "Kalau kamu tidak begitu lincah, kamu sudah mati."
 
 #: ../src/gui/widgets/channeltab.cpp:74
 msgid "If you're the last person in the channel, it will be deleted."
 msgstr ""
+"Jika Anda adalah orang terakhir di saluran, saluran tersebut akan dihapus."
 
 #: ../src/gui/popupmenu.cpp:92
 #, c++-format
 msgid "Ignore {}"
-msgstr ""
+msgstr "Abaikan {}"
 
 #: ../src/keyboardconfig.cpp:104
 msgid "Ignore input 1"
-msgstr ""
+msgstr "Abaikan input 1"
 
 #: ../src/keyboardconfig.cpp:105
 msgid "Ignore input 2"
-msgstr ""
+msgstr "Abaikan input 2"
 
 #: ../src/gui/setup_players.cpp:63
 msgid "Ignored"
-msgstr ""
+msgstr "Diabaikan"
 
 #: ../src/game.cpp:689
 msgid "Ignoring incoming trade requests"
-msgstr ""
+msgstr "Mengabaikan permintaan perdagangan masuk"
 
 #: ../src/net/manaserv/tradehandler.cpp:97
 msgid "Ignoring incoming trade requests."
-msgstr ""
+msgstr "Mengabaikan permintaan perdagangan masuk."
 
 #: ../src/gui/debugwindow.cpp:248 ../src/net/manaserv/charhandler.cpp:222
 #: ../src/net/tmwa/charserverhandler.cpp:146
 msgid "Info"
-msgstr ""
+msgstr "Informasi"
 
 #: ../src/net/tmwa/playerhandler.cpp:86
 msgid "Insert coin to continue."
-msgstr ""
+msgstr "Masukkan koin untuk melanjutkan."
 
 #: ../src/net/tmwa/abilityhandler.cpp:168
 msgid "Insufficient HP!"
-msgstr ""
+msgstr "HP tidak cukup!"
 
 #: ../src/net/tmwa/abilityhandler.cpp:171
 msgid "Insufficient SP!"
-msgstr ""
+msgstr "SP tidak cukup!"
 
 #: ../src/net/offlinehandler.cpp:147 ../src/net/tmwa/generalhandler.cpp:206
 #: ../src/resources/attributes.cpp:207
 msgid "Intelligence"
-msgstr ""
+msgstr "Kecerdasan"
 
 #: ../src/resources/attributes.cpp:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Intelligence {:+.1f}"
-msgstr "Kecerdasan"
+msgstr "Kecerdasan {:+.1f}"
 
 #: ../src/resources/itemdb.cpp:440
-#, fuzzy, c++-format
+#, c++-format
 msgid "Intelligence {}"
-msgstr "Kecerdasan"
+msgstr "Kecerdasan {}"
 
 #: ../src/net/tmwa/charserverhandler.cpp:282
 msgid "Intelligence:"
-msgstr "Kecerdasan"
+msgstr "Kecerdasan:"
 
 #: ../src/gui/setup_interface.cpp:189
 msgid "Interface"
-msgstr ""
+msgstr "Antarmuka"
 
 #: ../src/net/manaserv/charhandler.cpp:277
 msgid "Invalid character slot selected."
-msgstr ""
+msgstr "Slot karakter yang dipilih tidak valid."
 
 #: ../src/net/manaserv/charhandler.cpp:164
 msgid "Invalid gender."
-msgstr ""
+msgstr "Jenis kelamin tidak valid."
 
 #: ../src/net/manaserv/charhandler.cpp:161
 msgid "Invalid hair color."
-msgstr ""
+msgstr "Warna rambut tidak valid."
 
 #: ../src/net/manaserv/charhandler.cpp:158
 msgid "Invalid hairstyle."
-msgstr ""
+msgstr "Gaya rambut tidak valid."
 
 #: ../src/net/manaserv/charhandler.cpp:152
 msgid "Invalid name."
-msgstr ""
+msgstr "Nama tidak valid."
 
 #: ../src/main.cpp:176
 msgid "Invalid server type, expected one of: tmwathena, manaserv, offline"
 msgstr ""
+"Jenis server tidak valid, harus salah satu dari: tmwathena, manaserv, offline"
 
 #: ../src/net/manaserv/charhandler.cpp:179
 msgid "Invalid slot number."
-msgstr ""
+msgstr "Nomor slot tidak valid."
 
 #: ../src/gui/inventorywindow.cpp:71 ../src/gui/windowmenu.cpp:61
 msgid "Inventory"
@@ -1893,57 +1900,56 @@ msgstr "Inventaris"
 
 #: ../src/keyboardconfig.cpp:71
 msgid "Inventory Window"
-msgstr ""
+msgstr "Jendela Inventaris"
 
 #: ../src/localplayer.cpp:909 ../src/net/offlinehandler.cpp:370
-#, fuzzy
 msgid "Inventory is full."
-msgstr "Inventaris"
+msgstr "Inventaris penuh."
 
 #: ../src/gui/socialwindow.cpp:384
 msgid "Invite"
-msgstr ""
+msgstr "Undang"
 
 #: ../src/gui/popupmenu.cpp:144 ../src/gui/socialwindow.cpp:110
 #, c++-format
 msgid "Invite {} to join your guild"
-msgstr ""
+msgstr "Undang {} untuk bergabung dengan guild Anda"
 
 #: ../src/gui/popupmenu.cpp:152 ../src/gui/socialwindow.cpp:122
 #, c++-format
 msgid "Invite {} to join your party"
-msgstr ""
+msgstr "Undang {} untuk bergabung dengan party Anda"
 
 #: ../src/net/manaserv/guildhandler.cpp:108
 msgid "Invite failed."
-msgstr ""
+msgstr "Undangan gagal."
 
 #: ../src/net/manaserv/guildhandler.cpp:96
 msgid "Invite sent."
-msgstr ""
+msgstr "Undangan terkirim."
 
 #: ../src/net/manaserv/guildhandler.cpp:104
 msgid "Invited player can't join another guild."
-msgstr ""
+msgstr "Pemain yang diundang tidak dapat bergabung dengan guild lain."
 
 #: ../src/net/manaserv/guildhandler.cpp:100
 msgid "Invited player is already in that guild."
-msgstr ""
+msgstr "Pemain yang diundang sudah berada di guild tersebut."
 
 #: ../src/gui/socialwindow.cpp:192
 #, c++-format
 msgid "Invited user {} to guild {}."
-msgstr ""
+msgstr "Pengguna {} diundang ke guild {}."
 
 #: ../src/gui/socialwindow.cpp:261 ../src/net/tmwa/partyhandler.cpp:315
 #, c++-format
 msgid "Invited user {} to party."
-msgstr ""
+msgstr "Pengguna {} diundang ke party."
 
 #: ../src/net/tmwa/partyhandler.cpp:320
 #, c++-format
 msgid "Inviting failed, because you can't see a player called {}."
-msgstr ""
+msgstr "Gagal mengundang karena Anda tidak dapat melihat pemain bernama {}."
 
 #: ../src/keyboardconfig.cpp:57 ../src/keyboardconfig.cpp:58
 #: ../src/keyboardconfig.cpp:59 ../src/keyboardconfig.cpp:60
@@ -1953,159 +1959,160 @@ msgstr ""
 #: ../src/keyboardconfig.cpp:67 ../src/keyboardconfig.cpp:68
 #, c++-format
 msgid "Item Shortcut {}"
-msgstr ""
+msgstr "Pintasan Item {}"
 
 #: ../src/keyboardconfig.cpp:77
 msgid "Item Shortcut Window"
-msgstr ""
+msgstr "Jendela Pintasan Item"
 
 #: ../src/localplayer.cpp:912
 msgid "Item belongs to someone else."
-msgstr ""
+msgstr "Item milik orang lain."
 
 #: ../src/localplayer.cpp:908
 msgid "Item is too far away"
-msgstr ""
+msgstr "Item terlalu jauh"
 
 #: ../src/localplayer.cpp:907
 msgid "Item is too heavy."
-msgstr ""
+msgstr "Item terlalu berat."
 
 #: ../src/net/tmwa/gui/partytab.cpp:127 ../src/net/tmwa/partyhandler.cpp:199
 msgid "Item sharing disabled."
-msgstr ""
+msgstr "Berbagi item dinonaktifkan."
 
 #: ../src/net/tmwa/gui/partytab.cpp:124 ../src/net/tmwa/partyhandler.cpp:193
 msgid "Item sharing enabled."
-msgstr ""
+msgstr "Berbagi item diaktifkan."
 
 #: ../src/net/tmwa/gui/partytab.cpp:130 ../src/net/tmwa/partyhandler.cpp:205
 msgid "Item sharing not possible."
-msgstr ""
+msgstr "Berbagi item tidak dapat dilakukan."
 
 #: ../src/net/tmwa/gui/partytab.cpp:133
 msgid "Item sharing unknown."
-msgstr ""
+msgstr "Status berbagi item tidak diketahui."
 
 #: ../src/gui/statuswindow.cpp:162
 msgid "Job:"
-msgstr ""
+msgstr "Pekerjaan:"
 
 #: ../src/gui/statuswindow.cpp:161 ../src/gui/statuswindow.cpp:279
 #, c++-format
 msgid "Job: {}"
-msgstr ""
+msgstr "Pekerjaan: {}"
 
 #: ../src/net/manaserv/partyhandler.cpp:98
 msgid ""
 "Joining party failed, because the invitation has timed out on the server."
 msgstr ""
+"Gagal bergabung dengan party karena undangan telah kedaluwarsa di server."
 
 #: ../src/net/manaserv/partyhandler.cpp:102
 msgid "Joining party failed, because the inviter has left the game."
-msgstr ""
+msgstr "Gagal bergabung dengan party karena pengundang telah keluar dari game."
 
 #: ../src/gui/setup_joystick.cpp:40
 msgid "Joystick"
-msgstr ""
+msgstr "Joystick"
 
 #: ../src/net/offlinehandler.cpp:400
 #, c++-format
 msgid "Jumped to {}, {}."
-msgstr ""
+msgstr "Melompat ke {}, {}."
 
 #: ../src/gui/setup_keyboard.cpp:123
 msgid "Key Conflict(s) Detected."
-msgstr ""
+msgstr "Konflik Tombol Terdeteksi."
 
 #: ../src/gui/setup_keyboard.cpp:79
 msgid "Keyboard"
-msgstr ""
+msgstr "Keyboard"
 
 #: ../src/gui/socialwindow.cpp:134
 #, c++-format
 msgid "Kick {} from party"
-msgstr ""
+msgstr "Keluarkan {} dari party"
 
 #: ../src/net/tmwa/adminhandler.cpp:63
 msgid "Kick failed!"
-msgstr ""
+msgstr "Gagal mengeluarkan!"
 
 #: ../src/gui/popupmenu.cpp:161
 msgid "Kick player"
-msgstr ""
+msgstr "Keluarkan pemain"
 
 #: ../src/net/tmwa/adminhandler.cpp:65
 msgid "Kick succeeded!"
-msgstr ""
+msgstr "Berhasil mengeluarkan!"
 
 #: ../src/net/offlinehandler.cpp:494
 msgid "Kill yourself"
-msgstr ""
+msgstr "Bunuh diri"
 
 #: ../src/gui/setup_interface.cpp:326
 msgid "Language, theme and font size changes will apply after restart."
 msgstr ""
+"Perubahan bahasa, tema, dan ukuran font akan diterapkan setelah mulai ulang."
 
 #: ../src/gui/setup_interface.cpp:286
 msgid "Language:"
-msgstr ""
+msgstr "Bahasa:"
 
 #: ../src/gui/setup_interface.cpp:126
 msgid "Large"
-msgstr ""
+msgstr "Besar"
 
 #: ../src/gui/socialwindow.cpp:385
 msgid "Leave"
-msgstr ""
+msgstr "Keluar"
 
 #: ../src/gui/socialwindow.cpp:229
 msgid "Leave Guild?"
-msgstr ""
+msgstr "Keluar dari Guild?"
 
 #: ../src/gui/socialwindow.cpp:296
 msgid "Leave Party?"
-msgstr ""
+msgstr "Keluar dari Party?"
 
 #: ../src/net/tmwa/inventoryhandler.h:70
 msgid "Legs"
-msgstr ""
+msgstr "Kaki"
 
 #: ../src/gui/charselectdialog.cpp:426
-#, fuzzy, c++-format
+#, c++-format
 msgid "Level {}"
-msgstr "Tingkatan: {}"
+msgstr "Level {}"
 
 #: ../src/gui/beingpopup.cpp:97 ../src/gui/statuswindow.cpp:116
 #: ../src/gui/statuswindow.cpp:218 ../src/gui/statuswindow.cpp:266
 #, c++-format
 msgid "Level: {}"
-msgstr "Tingkatan: {}"
+msgstr "Level: {}"
 
 #: ../src/net/manaserv/chathandler.cpp:217
 msgid "Listing channels."
-msgstr ""
+msgstr "Menampilkan daftar saluran."
 
 #: ../src/resources/userpalette.cpp:84
 msgid "Local Player Critical Hit"
-msgstr ""
+msgstr "Pemain Lokal Melakukan Serangan Kritis"
 
 #: ../src/resources/userpalette.cpp:82
 msgid "Local Player Hits Monster"
-msgstr ""
+msgstr "Pemain Lokal Mengenai Monster"
 
 #: ../src/resources/userpalette.cpp:86
 msgid "Local Player Miss"
-msgstr ""
+msgstr "Serangan Pemain Lokal Meleset"
 
 #: ../src/gui/setup_interface.cpp:176
 msgid "Log NPC dialogue"
-msgstr ""
+msgstr "Catat dialog NPC"
 
 #: ../src/client.cpp:744
-#, fuzzy
 msgid "Logging in"
-msgstr "Login"
+msgstr "Masuk"
 
 #: ../src/gui/logindialog.cpp:44 ../src/gui/logindialog.cpp:56
 msgid "Login"
@@ -2113,207 +2120,205 @@ msgstr "Login"
 
 #: ../src/net/manaserv/loginhandler.cpp:286
 msgid "Login attempt too soon after previous attempt."
-msgstr ""
+msgstr "Percobaan login terlalu cepat setelah percobaan sebelumnya."
 
 #: ../src/gui/charselectdialog.cpp:133
 msgid "Logout"
-msgstr ""
+msgstr "Keluar akun"
 
 #: ../src/net/manaserv/beinghandler.cpp:368
 #: ../src/net/tmwa/playerhandler.cpp:99
 msgid "Looks like you got your head handed to you."
-msgstr ""
+msgstr "Sepertinya Anda kalah telak."
 
 #: ../src/net/offlinehandler.cpp:150 ../src/net/tmwa/generalhandler.cpp:209
 msgid "Luck"
-msgstr ""
+msgstr "Keberuntungan"
 
 #: ../src/resources/itemdb.cpp:442
-#, fuzzy, c++-format
+#, c++-format
 msgid "Luck {}"
-msgstr "Serangan {:+}"
+msgstr "Keberuntungan {}"
 
 #: ../src/net/tmwa/charserverhandler.cpp:284
 msgid "Luck:"
-msgstr ""
+msgstr "Keberuntungan:"
 
 #: ../src/gui/skilldialog.cpp:493
-#, fuzzy, c++-format
+#, c++-format
 msgid "Lvl: {}"
-msgstr "Tingkatan: {}"
+msgstr "Lvl: {}"
 
 #: ../src/gui/skilldialog.cpp:482
-#, fuzzy, c++-format
+#, c++-format
 msgid "Lvl: {} ({:+})"
-msgstr "Tingkatan: {}"
+msgstr "Lvl: {} ({:+})"
 
 #: ../src/net/offlinehandler.cpp:154 ../src/net/tmwa/generalhandler.cpp:213
-#, fuzzy
 msgid "M.Attack"
-msgstr "Serangan %+d"
+msgstr "Serangan Sihir"
 
 #: ../src/resources/itemdb.cpp:424
-#, fuzzy, c++-format
+#, c++-format
 msgid "M.Attack {}"
-msgstr "Serangan {:+}"
+msgstr "Serangan Sihir {}"
 
 #: ../src/net/offlinehandler.cpp:155 ../src/net/tmwa/generalhandler.cpp:214
-#, fuzzy
 msgid "M.Defense"
-msgstr "Pertahanan %+d"
+msgstr "Pertahanan Sihir"
 
 #: ../src/resources/itemdb.cpp:431
-#, fuzzy, c++-format
+#, c++-format
 msgid "M.Defense {}"
-msgstr "Pertahanan {:+}"
+msgstr "Pertahanan Sihir {}"
 
 #: ../src/resources/itemdb.cpp:435
-#, fuzzy, c++-format
+#, c++-format
 msgid "MP {}"
-msgstr "MP {:+}"
+msgstr "MP {}"
 
 #: ../src/gui/statuswindow.cpp:133
 msgid "MP:"
-msgstr ""
+msgstr "MP:"
 
 #: ../src/gui/charcreatedialog.cpp:75 ../src/gui/register.cpp:88
 msgid "Male"
-msgstr ""
+msgstr "Laki-laki"
 
 #: ../src/gui/minimap.cpp:44 ../src/gui/minimap.cpp:74
 msgid "Map"
-msgstr ""
+msgstr "Peta"
 
 #: ../src/gui/debugwindow.cpp:104
-#, fuzzy, c++-format
+#, c++-format
 msgid "Map: {}"
-msgstr "Nama: {}"
+msgstr "Peta: {}"
 
 #: ../src/gui/buydialog.cpp:79 ../src/gui/selldialog.cpp:79
 #: ../src/gui/statuswindow.cpp:394 ../src/gui/statuswindow.cpp:466
 #: ../src/gui/statuswindow.cpp:498
 msgid "Max"
-msgstr ""
+msgstr "Maks"
 
 #: ../src/resources/itemdb.cpp:434
 #, c++-format
 msgid "Max HP {}"
-msgstr ""
+msgstr "HP Maks. {}"
 
 #: ../src/resources/itemdb.cpp:436
 #, c++-format
 msgid "Max MP {}"
-msgstr ""
+msgstr "MP Maks. {}"
 
 #: ../src/gui/setup_interface.cpp:125
 msgid "Medium"
-msgstr ""
+msgstr "Sedang"
 
 #: ../src/gui/socialwindow.cpp:219
 msgid "Member Invite to Guild"
-msgstr ""
+msgstr "Undangan Anggota ke Guild"
 
 #: ../src/gui/socialwindow.cpp:286
 msgid "Member Invite to Party"
-msgstr ""
+msgstr "Undangan Anggota ke Party"
 
 #: ../src/net/manaserv/guildhandler.cpp:215
 msgid "Member was promoted successfully."
-msgstr ""
+msgstr "Anggota berhasil dipromosikan."
 
 #: ../src/net/tmwa/playerhandler.cpp:292
 msgid "Message"
-msgstr ""
+msgstr "Pesan"
 
 #: ../src/commandhandler.cpp:462
 msgid "Message closes chat."
-msgstr ""
+msgstr "Pesan menutup chat."
 
 #: ../src/commandhandler.cpp:473
 msgid "Message now closes chat."
-msgstr ""
+msgstr "Pesan kini menutup chat."
 
 #: ../src/keyboardconfig.cpp:75
 msgid "Minimap Window"
-msgstr ""
+msgstr "Jendela Minimap"
 
 #: ../src/gui/debugwindow.cpp:102
-#, fuzzy, c++-format
+#, c++-format
 msgid "Minimap: {}"
-msgstr "MiniMap"
+msgstr "Minimap: {}"
 
 #: ../src/resources/userpalette.cpp:87
 msgid "Misses"
-msgstr ""
+msgstr "Meleset"
 
 #: ../src/gui/serverdialog.cpp:173
 msgid "Modify..."
-msgstr ""
+msgstr "Ubah..."
 
 #: ../src/net/offlinehandler.cpp:468
 #, c++-format
 msgid "Money set to {}."
-msgstr ""
+msgstr "Uang diatur menjadi {}."
 
 #: ../src/gui/statuswindow.cpp:117 ../src/gui/statuswindow.cpp:211
 #: ../src/gui/statuswindow.cpp:243
 #, c++-format
 msgid "Money: {}"
-msgstr ""
+msgstr "Uang: {}"
 
 #: ../src/resources/userpalette.cpp:79
 msgid "Monster Hits Player"
-msgstr ""
+msgstr "Monster Mengenai Pemain"
 
 #: ../src/resources/userpalette.cpp:69
 msgid "Monsters"
-msgstr ""
+msgstr "Monster"
 
 #: ../src/gui/debugwindow.cpp:140
 msgid "Mouse path"
-msgstr ""
+msgstr "Jalur mouse"
 
 #: ../src/keyboardconfig.cpp:41
 msgid "Move Down"
-msgstr ""
+msgstr "Bergerak ke Bawah"
 
 #: ../src/keyboardconfig.cpp:42
 msgid "Move Left"
-msgstr ""
+msgstr "Bergerak ke Kiri"
 
 #: ../src/keyboardconfig.cpp:43
 msgid "Move Right"
-msgstr ""
+msgstr "Bergerak ke Kanan"
 
 #: ../src/keyboardconfig.cpp:40
 msgid "Move Up"
-msgstr ""
+msgstr "Bergerak ke Atas"
 
 #: ../src/gui/setup_audio.cpp:53
 msgid "Music volume"
-msgstr "Volume Musik"
+msgstr "Volume musik"
 
 #: ../src/gui/debugwindow.cpp:101
 #, c++-format
 msgid "Music: {}"
-msgstr ""
+msgstr "Musik: {}"
 
 #: ../src/gui/npcdialog.cpp:84 ../src/gui/npcpostdialog.cpp:41
 msgid "NPC"
 msgstr "NPC"
 
 #: ../src/gui/questswindow.cpp:286
-#, fuzzy, c++-format
+#, c++-format
 msgid "NPC: {}"
-msgstr "Nama: {}"
+msgstr "NPC: {}"
 
 #: ../src/resources/userpalette.cpp:68
 msgid "NPCs"
-msgstr ""
+msgstr "NPC"
 
 #: ../src/gui/setup_players.cpp:54
 msgid "Name"
-msgstr ""
+msgstr "Nama"
 
 #: ../src/gui/charcreatedialog.cpp:71 ../src/gui/customserverdialog.cpp:53
 #: ../src/gui/logindialog.cpp:47 ../src/gui/register.cpp:65
@@ -2327,44 +2332,44 @@ msgstr "Nama: {}"
 
 #: ../src/net/tmwa/inventoryhandler.h:78
 msgid "Necklace"
-msgstr ""
+msgstr "Kalung"
 
 #: ../src/gui/ministatuswindow.cpp:223
 msgid "Need"
-msgstr ""
+msgstr "Butuh"
 
 #: ../src/gui/widgets/channeltab.cpp:121
 msgid "Need a user to kick!"
-msgstr ""
+msgstr "Membutuhkan pengguna untuk dikeluarkan!"
 
 #: ../src/gui/widgets/channeltab.cpp:114
 msgid "Need a user to op!"
-msgstr ""
+msgstr "Membutuhkan pengguna untuk dijadikan operator!"
 
 #: ../src/game.cpp:379
 msgid "Network Error"
-msgstr ""
+msgstr "Kesalahan Jaringan"
 
 #: ../src/gui/setup_players.cpp:60
 msgid "Neutral"
-msgstr ""
+msgstr "Netral"
 
 #: ../src/net/manaserv/loginhandler.cpp:154
 msgid "New email address incorrect."
-msgstr ""
+msgstr "Alamat email baru tidak valid."
 
 #: ../src/net/manaserv/loginhandler.cpp:123
 msgid "New password incorrect."
-msgstr ""
+msgstr "Kata sandi baru tidak valid."
 
 #: ../src/net/tmwa/loginhandler.cpp:95
 msgid "New password too short."
-msgstr ""
+msgstr "Kata sandi baru terlalu pendek."
 
 #: ../src/gui/updaterwindow.cpp:266
 #, c++-format
 msgid "News could not be downloaded: {}"
-msgstr ""
+msgstr "Berita tidak dapat diunduh: {}"
 
 #: ../src/gui/npcdialog.cpp:61
 msgid "Next"
@@ -2372,7 +2377,7 @@ msgstr "Berikutnya"
 
 #: ../src/keyboardconfig.cpp:101
 msgid "Next Chat Tab"
-msgstr ""
+msgstr "Tab Chat Berikutnya"
 
 #: ../src/gui/confirmdialog.cpp:43
 msgid "No"
@@ -2380,35 +2385,37 @@ msgstr "Tidak"
 
 #: ../src/commandhandler.cpp:394
 msgid "No <nick> was given."
-msgstr ""
+msgstr "Tidak ada <nick> yang diberikan."
 
 #: ../src/net/manaserv/charhandler.cpp:149
 msgid "No empty slot."
-msgstr ""
+msgstr "Tidak ada slot kosong."
 
 #: ../src/net/manaserv/charhandler.cpp:274
 msgid "No gameservers are available."
-msgstr ""
+msgstr "Tidak ada server game yang tersedia."
 
 #: ../src/gui/itempopup.cpp:125
 msgid "No item"
-msgstr ""
+msgstr "Tidak ada item"
 
 #: ../src/client.cpp:458
 msgid "No saved offline state found. Use --load-map to specify a map."
 msgstr ""
+"Status offline tersimpan tidak ditemukan. Gunakan --load-map untuk "
+"menentukan peta."
 
 #: ../src/net/tmwa/generalhandler.cpp:113
 msgid "No servers available."
-msgstr ""
+msgstr "Tidak ada server yang tersedia."
 
 #: ../src/gui/serverdialog.cpp:376
 msgid "No servers found!"
-msgstr ""
+msgstr "Tidak ada server yang ditemukan!"
 
 #: ../src/gui/setup_interface.cpp:150
 msgid "No text"
-msgstr ""
+msgstr "Tidak ada teks"
 
 #: ../src/net/manaserv/beinghandler.cpp:360
 #: ../src/net/tmwa/playerhandler.cpp:87
@@ -2416,43 +2423,44 @@ msgid ""
 "No, kids. Your character did not really die. It... err... went to a better "
 "place."
 msgstr ""
+"Tidak, anak-anak. Karakter Anda sebenarnya tidak mati. Karakter itu... eh... "
+"pergi ke tempat yang lebih baik."
 
 #: ../src/gui/setup_video.cpp:255 ../src/gui/setup_video.cpp:457
 #: ../src/gui/setup_video.cpp:532
-#, fuzzy
 msgid "None"
-msgstr "Tidak"
+msgstr "Tidak ada"
 
 #: ../src/gui/debugwindow.cpp:145
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: ../src/gui/recorder.cpp:84
 msgid "Not currently recording."
-msgstr ""
+msgstr "Saat ini tidak sedang merekam."
 
 #: ../src/net/manaserv/charhandler.cpp:146
 #: ../src/net/manaserv/charhandler.cpp:231
 msgid "Not logged in."
-msgstr ""
+msgstr "Belum masuk."
 
 #: ../src/net/tmwa/buysellhandler.cpp:106
 msgid "Nothing to sell."
-msgstr ""
+msgstr "Tidak ada yang dapat dijual."
 
 #: ../src/gui/setup_audio.cpp:98
 msgid "Notice"
-msgstr ""
+msgstr "Pemberitahuan"
 
 #: ../src/gui/setup_audio.cpp:52
 msgid "Notifications volume"
-msgstr ""
+msgstr "Volume notifikasi"
 
 #: ../src/gui/itemamountwindow.cpp:127 ../src/gui/okdialog.cpp:41
 #: ../src/gui/quitdialog.cpp:45 ../src/gui/textdialog.cpp:39
 #: ../src/gui/tradewindow.cpp:68 ../src/gui/tradewindow.cpp:70
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: ../src/gui/customserverdialog.cpp:72
 msgid "Ok"
@@ -2460,160 +2468,161 @@ msgstr "Ok"
 
 #: ../src/net/manaserv/loginhandler.cpp:157
 msgid "Old email address incorrect."
-msgstr ""
+msgstr "Alamat email lama salah."
 
 #: ../src/net/manaserv/loginhandler.cpp:126 ../src/net/tmwa/loginhandler.cpp:92
 msgid "Old password incorrect."
-msgstr ""
+msgstr "Kata sandi lama salah."
 
 #: ../src/gui/socialwindow.cpp:404 ../src/gui/socialwindow.cpp:707
 #, c++-format
 msgid "Online ({})"
-msgstr ""
+msgstr "Online ({})"
 
 #: ../src/gui/inventorywindow.cpp:60
-#, fuzzy
 msgid "Open"
-msgstr "OpenGL"
+msgstr "Buka"
 
 #: ../src/gui/widgets/itemlinkhandler.cpp:90
 #: ../src/gui/widgets/itemlinkhandler.cpp:105
 #: ../src/gui/widgets/itemlinkhandler.cpp:159
 msgid "Open URL Failed"
-msgstr ""
+msgstr "Gagal Membuka URL"
 
 #: ../src/gui/widgets/itemlinkhandler.cpp:102
-#, fuzzy
 msgid "Open URL?"
-msgstr "OpenGL"
+msgstr "Buka URL?"
 
 #: ../src/gui/setup_video.cpp:230
 msgid "OpenGL (Legacy)"
-msgstr ""
+msgstr "OpenGL (Legacy)"
 
 #: ../src/gui/widgets/itemlinkhandler.cpp:106
 msgid "Opening of URLs requires SDL 2.0.14."
-msgstr ""
+msgstr "Pembukaan URL memerlukan SDL 2.0.14."
 
 #: ../src/commandhandler.cpp:42
 #, c++-format
 msgid "Options to /{} are \"yes\", \"no\", \"true\", \"false\", \"1\", \"0\"."
 msgstr ""
+"Opsi untuk /{} adalah \"yes\", \"no\", \"true\", \"false\", \"1\", \"0\"."
 
 #: ../src/main.cpp:50
 msgid "Options:"
-msgstr ""
+msgstr "Opsi:"
 
 #: ../src/resources/userpalette.cpp:78
 msgid "Other Player Hits Monster"
-msgstr ""
+msgstr "Pemain Lain Mengenai Monster"
 
 #: ../src/resources/userpalette.cpp:65
 msgid "Other Players' Names"
-msgstr ""
+msgstr "Nama Pemain Lain"
 
 #: ../src/gui/outfitwindow.cpp:83 ../src/gui/outfitwindow.cpp:264
 #: ../src/gui/outfitwindow.cpp:274
 #, c++-format
 msgid "Outfit: {}"
-msgstr ""
+msgstr "Tampilan: {}"
 
 #: ../src/gui/inventorywindow.cpp:119 ../src/gui/outfitwindow.cpp:70
 msgid "Outfits"
-msgstr ""
+msgstr "Tampilan Karakter"
 
 #: ../src/keyboardconfig.cpp:82
 msgid "Outfits Window"
-msgstr ""
+msgstr "Jendela Tampilan Karakter"
 
 #: ../src/gui/setup_interface.cpp:198
 msgid "Overhead text:"
-msgstr ""
+msgstr "Teks di atas kepala:"
 
 #: ../src/resources/userpalette.cpp:75
 msgid "Overweight Notification"
-msgstr ""
+msgstr "Notifikasi Kelebihan Beban"
 
 #: ../src/net/tmwa/playerhandler.cpp:255
 msgid "Overweight!"
-msgstr ""
+msgstr "Kelebihan beban!"
 
 #: ../src/resources/userpalette.cpp:66
-#, fuzzy
 msgid "Own Name"
-msgstr "Nama:"
+msgstr "Nama Sendiri"
 
 #: ../src/gui/setup_video.cpp:510
 msgid "Particle Effect Settings Changed."
-msgstr ""
+msgstr "Pengaturan Efek Partikel Diubah."
 
 #: ../src/resources/userpalette.cpp:72
 msgid "Particle Effects"
-msgstr ""
+msgstr "Efek Partikel"
 
 #: ../src/gui/debugwindow.cpp:108
 #, c++-format
 msgid "Particle count: {}"
-msgstr ""
+msgstr "Jumlah partikel: {}"
 
 #: ../src/gui/setup_video.cpp:249
 msgid "Particle detail:"
-msgstr ""
+msgstr "Detail partikel:"
 
 #: ../src/gui/setup_video.cpp:232
 msgid "Particle effects"
-msgstr ""
+msgstr "Efek partikel"
 
 #: ../src/net/tmwa/gui/partytab.cpp:39
 msgid "Party"
-msgstr ""
+msgstr "Party"
 
 #: ../src/gui/socialwindow.cpp:272
 #, c++-format
 msgid "Party {} quit requested."
-msgstr ""
+msgstr "Permintaan keluar dari party {}."
 
 #: ../src/resources/userpalette.cpp:70
 msgid "Party Members"
-msgstr ""
+msgstr "Anggota Party"
 
 #: ../src/gui/socialwindow.cpp:696
 msgid "Party Name"
-msgstr ""
+msgstr "Nama Party"
 
 #: ../src/net/manaserv/partyhandler.cpp:155
 msgid ""
 "Party invitation rejected by server, because of too many invitations in a "
 "short time."
 msgstr ""
+"Undangan party ditolak oleh server karena terlalu banyak undangan dalam "
+"waktu singkat."
 
 #: ../src/net/manaserv/partyhandler.cpp:75
 #, c++-format
 msgid ""
 "Party invite failed, because no player called {} is within the visual range."
 msgstr ""
+"Undangan party gagal karena tidak ada pemain bernama {} dalam jangkauan "
+"pandang."
 
 #: ../src/commandhandler.cpp:434 ../src/net/tmwa/gui/partytab.cpp:101
 msgid "Party name is missing."
-msgstr ""
+msgstr "Nama party belum diisi."
 
 #: ../src/net/tmwa/partyhandler.cpp:84
 msgid "Party successfully created."
-msgstr ""
+msgstr "Party berhasil dibuat."
 
 #: ../src/gui/beingpopup.cpp:81
 #, c++-format
 msgid "Party: {}"
-msgstr ""
+msgstr "Party: {}"
 
 #: ../src/client.cpp:959
-#, fuzzy
 msgid "Password Change"
-msgstr "Kata Sandi:"
+msgstr "Ubah Kata Sandi"
 
 #: ../src/client.cpp:960
 msgid "Password changed successfully!"
-msgstr ""
+msgstr "Kata sandi berhasil diubah!"
 
 #: ../src/gui/changepassworddialog.cpp:61 ../src/gui/logindialog.cpp:48
 #: ../src/gui/register.cpp:66 ../src/gui/unregisterdialog.cpp:51
@@ -2627,65 +2636,65 @@ msgstr "Kata sandi tidak sama."
 #: ../src/gui/popupmenu.cpp:208
 #, c++-format
 msgid "Pick up {}"
-msgstr ""
+msgstr "Ambil {}"
 
 #: ../src/keyboardconfig.cpp:52
 msgid "Pickup"
-msgstr ""
+msgstr "Ambil"
 
 #: ../src/resources/userpalette.cpp:73
 msgid "Pickup Notification"
-msgstr ""
+msgstr "Notifikasi Pengambilan"
 
 #: ../src/gui/setup_interface.cpp:197
 msgid "Pickup range:"
-msgstr ""
+msgstr "Jangkauan pengambilan:"
 
 #: ../src/gui/updaterwindow.cpp:105
 msgid "Play"
-msgstr ""
+msgstr "Mainkan"
 
 #: ../src/net/manaserv/guildhandler.cpp:259
 #, c++-format
 msgid "Player {} kicked you out of guild {}."
-msgstr ""
+msgstr "Pemain {} mengeluarkan Anda dari guild {}."
 
 #: ../src/commandhandler.cpp:523
 msgid "Player already ignored!"
-msgstr ""
+msgstr "Pemain sudah diabaikan!"
 
 #: ../src/commandhandler.cpp:532
 msgid "Player could not be ignored!"
-msgstr ""
+msgstr "Pemain tidak dapat diabaikan!"
 
 #: ../src/commandhandler.cpp:554
 msgid "Player could not be unignored!"
-msgstr ""
+msgstr "Pemain tidak dapat berhenti diabaikan!"
 
 #: ../src/net/manaserv/charhandler.cpp:222
 msgid "Player deleted."
-msgstr ""
+msgstr "Pemain dihapus."
 
 #: ../src/commandhandler.cpp:552
 msgid "Player no longer ignored!"
-msgstr ""
+msgstr "Pemain tidak lagi diabaikan!"
 
 #: ../src/commandhandler.cpp:530
 msgid "Player successfully ignored!"
-msgstr ""
+msgstr "Pemain berhasil diabaikan!"
 
 #: ../src/commandhandler.cpp:547
 msgid "Player wasn't ignored!"
-msgstr ""
+msgstr "Pemain tidak diabaikan!"
 
 #: ../src/gui/setup_players.cpp:220
 msgid "Players"
-msgstr ""
+msgstr "Pemain"
 
 #: ../src/net/manaserv/chathandler.cpp:194
 #: ../src/net/manaserv/chathandler.cpp:285
 msgid "Players in this channel:"
-msgstr ""
+msgstr "Pemain di saluran ini:"
 
 #: ../src/gui/charcreatedialog.cpp:94 ../src/gui/charcreatedialog.cpp:283
 #, c++-format
@@ -2699,25 +2708,24 @@ msgstr "Tolong hilangkan {} point"
 
 #: ../src/gui/serverdialog.cpp:288
 msgid "Please select a custom server."
-msgstr ""
+msgstr "Silakan pilih server kustom."
 
 #: ../src/gui/serverdialog.cpp:243
 msgid "Please select a valid server."
-msgstr ""
+msgstr "Silakan pilih server yang valid."
 
 #: ../src/commandhandler.cpp:442 ../src/commandhandler.cpp:517
 #: ../src/commandhandler.cpp:539
 msgid "Please specify a name."
-msgstr ""
+msgstr "Harap masukkan nama."
 
 #: ../src/gui/customserverdialog.cpp:132
-#, fuzzy
 msgid "Please type in at least the address of the server."
-msgstr "Tolong tulis address dan port dari server"
+msgstr "Harap masukkan setidaknya alamat server."
 
 #: ../src/net/tmwa/abilityhandler.cpp:210
 msgid "Poison had no effect..."
-msgstr ""
+msgstr "Racun tidak berpengaruh..."
 
 #: ../src/gui/customserverdialog.cpp:55
 msgid "Port:"
@@ -2726,11 +2734,11 @@ msgstr "Port:"
 #: ../src/gui/chatwindow.cpp:297
 #, c++-format
 msgid "Present: {}; {} players are present."
-msgstr ""
+msgstr "Hadir: {}; {} pemain sedang hadir."
 
 #: ../src/net/manaserv/beinghandler.cpp:374
 msgid "Press OK to respawn."
-msgstr ""
+msgstr "Tekan OK untuk hidup kembali."
 
 #: ../src/gui/setup_joystick.cpp:36 ../src/gui/setup_joystick.cpp:70
 msgid "Press the button to start calibration"
@@ -2738,17 +2746,17 @@ msgstr "Tekan tombol untuk memulai kalibrasi"
 
 #: ../src/keyboardconfig.cpp:100
 msgid "Previous Chat Tab"
-msgstr ""
+msgstr "Tab Chat Sebelumnya"
 
 #: ../src/gui/buydialog.cpp:68 ../src/gui/buydialog.cpp:287
 #: ../src/gui/selldialog.cpp:72 ../src/gui/selldialog.cpp:296
 #, c++-format
 msgid "Price: {} / Total: {}"
-msgstr ""
+msgstr "Harga: {} / Total: {}"
 
 #: ../src/playerrelations.cpp:206
 msgid "Print '...'"
-msgstr ""
+msgstr "Cetak '...'"
 
 #: ../src/gui/tradewindow.cpp:49
 msgid "Propose trade"
@@ -2756,24 +2764,24 @@ msgstr "Menawarkan tukar menukar"
 
 #: ../src/gui/setup_colors.cpp:88 ../src/gui/setup_colors.cpp:328
 msgid "Pulse"
-msgstr ""
+msgstr "Denyut"
 
 #: ../src/gui/setup_players.cpp:216
 msgid "Put all whispers in tabs"
-msgstr ""
+msgstr "Letakkan semua pesan pribadi dalam tab"
 
 #: ../src/gui/questswindow.cpp:279
 #, c++-format
 msgid "Quest Giver: {}"
-msgstr ""
+msgstr "Pemberi Quest: {}"
 
 #: ../src/keyboardconfig.cpp:74
 msgid "Quest Window"
-msgstr ""
+msgstr "Jendela Quest"
 
 #: ../src/gui/questswindow.cpp:140 ../src/gui/windowmenu.cpp:78
 msgid "Quests"
-msgstr ""
+msgstr "Quest"
 
 #: ../src/gui/buydialog.cpp:78 ../src/gui/quitdialog.cpp:40
 #: ../src/gui/quitdialog.cpp:42 ../src/gui/selldialog.cpp:78
@@ -2783,35 +2791,35 @@ msgstr "Keluar"
 
 #: ../src/gui/setup_colors.cpp:89 ../src/gui/setup_colors.cpp:329
 msgid "Rainbow"
-msgstr ""
+msgstr "Pelangi"
 
 #: ../src/gui/inventorywindow.cpp:61
 msgid "Read"
-msgstr ""
+msgstr "Baca"
 
 #: ../src/gui/inventorywindow.cpp:62
 msgid "Recall"
-msgstr ""
+msgstr "Panggil Kembali"
 
 #: ../src/gui/socialwindow.cpp:625
 msgid "Received guild request, but one already exists."
-msgstr ""
+msgstr "Menerima permintaan guild, tetapi sudah ada."
 
 #: ../src/gui/socialwindow.cpp:646
 msgid "Received party request, but one already exists."
-msgstr ""
+msgstr "Menerima permintaan party, tetapi sudah ada."
 
 #: ../src/gui/recorder.h:36
 msgid "Recording..."
-msgstr ""
+msgstr "Merekam..."
 
 #: ../src/gui/setup_colors.cpp:109
 msgid "Red:"
-msgstr ""
+msgstr "Merah:"
 
 #: ../src/gui/setup_video.cpp:229
 msgid "Reduce input lag (call glFinish)"
-msgstr ""
+msgstr "Kurangi input lag (panggil glFinish)"
 
 #: ../src/gui/logindialog.cpp:54 ../src/gui/register.cpp:56
 #: ../src/gui/register.cpp:71
@@ -2820,204 +2828,200 @@ msgstr "Mendaftar"
 
 #: ../src/gui/logindialog.cpp:121
 msgid "Registration disabled"
-msgstr ""
+msgstr "Pendaftaran dinonaktifkan"
 
 #: ../src/net/tmwa/loginhandler.cpp:167
 msgid "Rejected from server."
-msgstr ""
+msgstr "Ditolak oleh server."
 
 #: ../src/gui/socialwindow.cpp:531
 msgid "Rejected guild invite."
-msgstr ""
+msgstr "Undangan guild ditolak."
 
 #: ../src/gui/socialwindow.cpp:513
 #, c++-format
 msgid "Rejected party invite from {}."
-msgstr ""
+msgstr "Undangan party dari {} ditolak."
 
 #: ../src/gui/setup_players.cpp:55
 msgid "Relation"
-msgstr ""
+msgstr "Relasi"
 
 #: ../src/gui/logindialog.cpp:53
 msgid "Remember username"
-msgstr ""
+msgstr "Ingat nama pengguna"
 
 #: ../src/resources/itemdb.cpp:445
 #, c++-format
 msgid "Req. agility {}"
-msgstr ""
+msgstr "Butuh agility {}"
 
 #: ../src/resources/itemdb.cpp:448
-#, fuzzy, c++-format
+#, c++-format
 msgid "Req. dexterity {}"
-msgstr "Ketangkasan"
+msgstr "Memerlukan ketangkasan {}"
 
 #: ../src/resources/itemdb.cpp:447
-#, fuzzy, c++-format
+#, c++-format
 msgid "Req. intelligence {}"
-msgstr "Kecerdasan"
+msgstr "Memerlukan kecerdasan {}"
 
 #: ../src/resources/itemdb.cpp:443
 #, c++-format
 msgid "Req. level {}"
-msgstr ""
+msgstr "Butuh level {}"
 
 #: ../src/resources/itemdb.cpp:449
 #, c++-format
 msgid "Req. luck {}"
-msgstr ""
+msgstr "Butuh luck {}"
 
 #: ../src/resources/itemdb.cpp:444
-#, fuzzy, c++-format
+#, c++-format
 msgid "Req. strength {}"
-msgstr "Kekuatan"
+msgstr "Memerlukan kekuatan {}"
 
 #: ../src/resources/itemdb.cpp:446
-#, fuzzy, c++-format
+#, c++-format
 msgid "Req. vitality {}"
-msgstr "Daya/Tenaga Hidup"
+msgstr "Memerlukan Vitalitas {}"
 
 #: ../src/net/manaserv/tradehandler.cpp:115
 #: ../src/net/tmwa/tradehandler.cpp:104
 msgid "Request for Trade"
-msgstr ""
+msgstr "Permintaan Perdagangan"
 
 #: ../src/net/tmwa/gamehandler.cpp:89
 msgid "Request to quit denied!"
-msgstr ""
+msgstr "Permintaan keluar ditolak!"
 
 #: ../src/client.cpp:842
-#, fuzzy
 msgid "Requesting characters"
-msgstr "Pilih Karakter"
+msgstr "Meminta karakter"
 
 #: ../src/client.cpp:931
 msgid "Requesting registration details"
-msgstr ""
+msgstr "Meminta detail pendaftaran"
 
 #: ../src/commandhandler.cpp:422
 #, c++-format
 msgid "Requesting to join channel {}."
-msgstr ""
+msgstr "Meminta bergabung ke saluran {}."
 
 #: ../src/gui/npcdialog.cpp:149
 msgid "Reset"
-msgstr ""
+msgstr "Atur ulang"
 
 #: ../src/gui/setup.cpp:50
 msgid "Reset Windows"
-msgstr ""
+msgstr "Atur Ulang Jendela"
 
 #: ../src/gui/setup_video.cpp:315
-#, fuzzy
 msgid "Resolution:"
-msgstr "Deskripsi: %s"
+msgstr "Resolusi:"
 
 #: ../src/gui/inventorywindow.cpp:141 ../src/gui/popupmenu.cpp:281
 msgid "Retrieve"
-msgstr ""
+msgstr "Ambil kembali"
 
 #: ../src/commandhandler.cpp:469
 msgid "Return now toggles chat."
-msgstr ""
+msgstr "Return kini mengaktifkan/menonaktifkan chat."
 
 #: ../src/commandhandler.cpp:461
 msgid "Return toggles chat."
-msgstr ""
+msgstr "Return mengaktifkan/menonaktifkan chat."
 
 #: ../src/net/offlinehandler.cpp:495
 msgid "Revive yourself"
-msgstr ""
+msgstr "Hidupkan kembali diri Anda"
 
 #: ../src/gui/questswindow.cpp:276
 #, c++-format
 msgid "Reward: {}"
-msgstr ""
+msgstr "Hadiah: {}"
 
 #: ../src/net/tmwa/inventoryhandler.h:74
 msgid "Ring 1/2"
-msgstr ""
+msgstr "Cincin 1/2"
 
 #: ../src/net/tmwa/inventoryhandler.h:76
 msgid "Ring 2/2"
-msgstr ""
+msgstr "Cincin 2/2"
 
 #: ../src/gui/setup_joystick.cpp:76
 msgid "Rotate the stick"
-msgstr "Memutar tongkat"
+msgstr "Putar stik"
 
 #: ../src/gui/setup_audio.cpp:51
-#, fuzzy
 msgid "SFX volume"
-msgstr "Volume sfx"
+msgstr "Volume SFX"
 
 #: ../src/net/manaserv/beinghandler.cpp:366
 #: ../src/net/tmwa/playerhandler.cpp:95
 msgid "Sadly, no trace of you was ever found..."
-msgstr ""
+msgstr "Sayangnya, tidak pernah ditemukan jejak Anda..."
 
 #: ../src/game.cpp:345
 msgid "Saving screenshot failed!"
-msgstr ""
+msgstr "Gagal menyimpan tangkapan layar!"
 
 #: ../src/gui/setup_video.cpp:317
 msgid "Scale:"
-msgstr ""
+msgstr "Skala:"
 
 #: ../src/keyboardconfig.cpp:55
 msgid "Screenshot"
-msgstr ""
+msgstr "Tangkapan Layar"
 
 #: ../src/game.cpp:340
 #, c++-format
 msgid "Screenshot saved as {}"
-msgstr ""
+msgstr "Tangkapan layar disimpan sebagai {}"
 
 #: ../src/keyboardconfig.cpp:99
 msgid "Scroll Chat Down"
-msgstr ""
+msgstr "Gulir Chat ke Bawah"
 
 #: ../src/keyboardconfig.cpp:98
 msgid "Scroll Chat Up"
-msgstr ""
+msgstr "Gulir Chat ke Atas"
 
 #: ../src/gui/inventorywindow.cpp:98
 msgid "Search:"
-msgstr ""
+msgstr "Cari:"
 
 #: ../src/net/tmwa/abilityhandler.cpp:180
 msgid "Seems you need more money... ;-)"
-msgstr ""
+msgstr "Sepertinya Anda membutuhkan lebih banyak uang... ;-)"
 
 #: ../src/keyboardconfig.cpp:102
 msgid "Select OK"
-msgstr ""
+msgstr "Pilih OK"
 
 #: ../src/gui/worldselectdialog.cpp:68
 msgid "Select World"
-msgstr ""
+msgstr "Pilih Dunia"
 
 #: ../src/gui/itemamountwindow.cpp:158
 msgid "Select amount of items to drop."
-msgstr "Pilih jumlah item yang mau di buang"
+msgstr "Pilih jumlah item yang mau di buang."
 
 #: ../src/gui/itemamountwindow.cpp:164
 msgid "Select amount of items to retrieve."
-msgstr ""
+msgstr "Pilih jumlah item yang akan diambil kembali."
 
 #: ../src/gui/itemamountwindow.cpp:161
 msgid "Select amount of items to store."
-msgstr ""
+msgstr "Pilih jumlah item yang akan disimpan."
 
 #: ../src/gui/itemamountwindow.cpp:155
 msgid "Select amount of items to trade."
-msgstr "Pilih jumlah item yang mau di perdagangkan"
+msgstr "Pilih jumlah item yang akan diperdagangkan."
 
 #: ../src/net/manaserv/charhandler.cpp:234
-#, fuzzy
 msgid "Selection out of range."
-msgstr "Pilih jumlah item yang mau di perdagangkan"
+msgstr "Pilihan di luar rentang."
 
 #: ../src/gui/buyselldialog.cpp:44 ../src/gui/selldialog.cpp:50
 #: ../src/gui/selldialog.cpp:77
@@ -3026,29 +3030,27 @@ msgstr "Jual"
 
 #: ../src/gui/npcpostdialog.cpp:54
 msgid "Send"
-msgstr ""
+msgstr "Kirim"
 
 #: ../src/net/tmwa/loginhandler.cpp:184
 msgid "Server overpopulated."
-msgstr ""
+msgstr "Server terlalu penuh."
 
 #: ../src/net/net.cpp:166
 msgid "Server protocol unsupported"
-msgstr ""
+msgstr "Protokol server tidak didukung"
 
 #: ../src/gui/customserverdialog.cpp:57
-#, fuzzy
 msgid "Server type:"
-msgstr "Server:"
+msgstr "Jenis server:"
 
 #: ../src/gui/widgets/chattab.cpp:176
 msgid "Server:"
 msgstr "Server:"
 
 #: ../src/net/offlinehandler.cpp:493
-#, fuzzy
 msgid "Set the amount of money"
-msgstr "Pilih jumlah item yang mau di perdagangkan"
+msgstr "Tetapkan jumlah uang"
 
 #: ../src/client.cpp:656 ../src/gui/setup.cpp:44 ../src/gui/windowmenu.cpp:87
 msgid "Setup"
@@ -3056,108 +3058,107 @@ msgstr "Atur"
 
 #: ../src/keyboardconfig.cpp:78
 msgid "Setup Window"
-msgstr ""
+msgstr "Jendela Pengaturan"
 
 #: ../src/gui/buyselldialog.cpp:36
 msgid "Shop"
-msgstr ""
+msgstr "Toko"
 
 #: ../src/gui/windowmenu.cpp:84
-#, fuzzy
 msgid "Shortcuts"
-msgstr "Tombol Singkat"
+msgstr "Pintasan"
 
 #: ../src/commandhandler.cpp:486 ../src/commandhandler.cpp:493
 msgid "Show IP: Off"
-msgstr ""
+msgstr "Tampilkan IP: Nonaktif"
 
 #: ../src/commandhandler.cpp:486 ../src/commandhandler.cpp:497
 msgid "Show IP: On"
-msgstr ""
+msgstr "Tampilkan IP: Aktif"
 
 #: ../src/gui/setup_interface.cpp:194
 msgid "Show damage"
-msgstr ""
+msgstr "Tampilkan kerusakan"
 
 #: ../src/gui/setup_players.cpp:217
 msgid "Show gender"
-msgstr ""
+msgstr "Tampilkan jenis kelamin"
 
 #: ../src/gui/setup_interface.cpp:175
 msgid "Show own name"
-msgstr ""
+msgstr "Tampilkan nama sendiri"
 
 #: ../src/gui/setup_interface.cpp:177
 msgid "Show pickup notification:"
-msgstr ""
+msgstr "Tampilkan notifikasi pengambilan:"
 
 #: ../src/net/offlinehandler.cpp:496
 msgid "Show this help"
-msgstr ""
+msgstr "Tampilkan bantuan ini"
 
 #: ../src/gui/debugwindow.cpp:134
 msgid "Show:"
-msgstr ""
+msgstr "Tampilkan:"
 
 #: ../src/keyboardconfig.cpp:54
 msgid "Sit"
-msgstr ""
+msgstr "Duduk"
 
 #: ../src/net/tmwa/abilityhandler.cpp:147
 msgid "Sit failed!"
-msgstr ""
+msgstr "Gagal duduk!"
 
 #: ../src/gui/skilldialog.cpp:385
-#, fuzzy, c++-format
+#, c++-format
 msgid "Skill {}"
-msgstr "Keahlian"
+msgstr "Keahlian {}"
 
 #: ../src/gui/skilldialog.cpp:361
 #, c++-format
 msgid "Skill Set {}"
-msgstr ""
+msgstr "Set Skill {}"
 
 #: ../src/keyboardconfig.cpp:73
 msgid "Skill Window"
-msgstr ""
+msgstr "Jendela Skill"
 
 #: ../src/gui/skilldialog.cpp:271
 #, c++-format
 msgid "Skill points available: {}"
-msgstr ""
+msgstr "Poin skill tersedia: {}"
 
 #: ../src/gui/skilldialog.cpp:204 ../src/gui/windowmenu.cpp:69
 msgid "Skills"
-msgstr "Keahlian"
+msgstr "Skill"
 
 #: ../src/net/offlinehandler.cpp:375
 #, c++-format
 msgid "Slot {} now holds {} of item {}."
-msgstr ""
+msgstr "Slot {} kini berisi {} dari item {}."
 
 #: ../src/gui/inventorywindow.cpp:97
 msgid "Slots:"
-msgstr ""
+msgstr "Slot:"
 
 #: ../src/gui/setup_interface.cpp:124
 msgid "Small"
-msgstr ""
+msgstr "Kecil"
 
 #: ../src/keyboardconfig.cpp:46
 msgid "Smilie"
-msgstr ""
+msgstr "Emotikon"
 
 #: ../src/gui/socialwindow.cpp:373 ../src/gui/windowmenu.cpp:81
 msgid "Social"
-msgstr ""
+msgstr "Sosial"
 
 #: ../src/keyboardconfig.cpp:80
 msgid "Social Window"
-msgstr ""
+msgstr "Jendela Sosial"
 
 #: ../src/net/tmwa/generalhandler.cpp:117
 msgid "Someone else is trying to use this account."
-msgstr ""
+msgstr "Orang lain sedang mencoba menggunakan akun ini."
 
 #: ../src/gui/setup_audio.cpp:43
 msgid "Sound"
@@ -3165,47 +3166,47 @@ msgstr "Suara"
 
 #: ../src/gui/setup_audio.cpp:110
 msgid "Sound Engine"
-msgstr ""
+msgstr "Mesin Suara"
 
 #: ../src/gui/debugwindow.cpp:146
 msgid "Special 1"
-msgstr ""
+msgstr "Spesial 1"
 
 #: ../src/gui/debugwindow.cpp:147
 msgid "Special 2"
-msgstr ""
+msgstr "Spesial 2"
 
 #: ../src/gui/debugwindow.cpp:148
 msgid "Special 3"
-msgstr ""
+msgstr "Special 3"
 
 #: ../src/gui/debugwindow.cpp:144
 msgid "Specials:"
-msgstr ""
+msgstr "Khusus:"
 
 #: ../src/gui/setup_colors.cpp:90 ../src/gui/setup_colors.cpp:329
 msgid "Spectrum"
-msgstr ""
+msgstr "Spektrum"
 
 #: ../src/net/tmwa/generalhandler.cpp:123
 msgid "Speed hack detected."
-msgstr ""
+msgstr "Terdeteksi speed hack."
 
 #: ../src/gui/inventorywindow.cpp:63
 msgid "Squeeze"
-msgstr ""
+msgstr "Tekan"
 
 #: ../src/localplayer.cpp:910
 msgid "Stack is too big."
-msgstr ""
+msgstr "Tumpukan terlalu besar."
 
 #: ../src/gui/recorder.cpp:97
 msgid "Starting to record..."
-msgstr ""
+msgstr "Memulai perekaman..."
 
 #: ../src/gui/setup_colors.cpp:77 ../src/gui/setup_colors.cpp:327
 msgid "Static"
-msgstr ""
+msgstr "Statis"
 
 #: ../src/gui/windowmenu.cpp:58
 msgid "Status"
@@ -3213,7 +3214,7 @@ msgstr "Status"
 
 #: ../src/keyboardconfig.cpp:70
 msgid "Status Window"
-msgstr ""
+msgstr "Jendela Status"
 
 #: ../src/gui/setup_joystick.cpp:75
 msgid "Stop"
@@ -3221,42 +3222,42 @@ msgstr "Berhenti"
 
 #: ../src/keyboardconfig.cpp:48
 msgid "Stop Attack"
-msgstr ""
+msgstr "Hentikan Serangan"
 
 #: ../src/gui/recorder.h:37
 msgid "Stop recording"
-msgstr ""
+msgstr "Hentikan perekaman"
 
 #: ../src/gui/inventorywindow.cpp:71
 msgid "Storage"
-msgstr ""
+msgstr "Penyimpanan"
 
 #: ../src/gui/inventorywindow.cpp:140 ../src/gui/popupmenu.cpp:230
 msgid "Store"
-msgstr ""
+msgstr "Simpan"
 
 #: ../src/net/offlinehandler.cpp:144 ../src/net/tmwa/generalhandler.cpp:203
 #: ../src/resources/attributes.cpp:159
 msgid "Strength"
-msgstr ""
+msgstr "Kekuatan"
 
 #: ../src/resources/attributes.cpp:165
-#, fuzzy, c++-format
+#, c++-format
 msgid "Strength {:+.1f}"
-msgstr "Kekuatan"
+msgstr "Kekuatan {:+.1f}"
 
 #: ../src/resources/itemdb.cpp:437
-#, fuzzy, c++-format
+#, c++-format
 msgid "Strength {}"
-msgstr "Kekuatan"
+msgstr "Kekuatan {}"
 
 #: ../src/net/tmwa/charserverhandler.cpp:279
 msgid "Strength:"
-msgstr "Kekuatan"
+msgstr "Kekuatan:"
 
 #: ../src/gui/npcdialog.cpp:63
 msgid "Submit"
-msgstr ""
+msgstr "Kirim"
 
 #: ../src/gui/quitdialog.cpp:44
 msgid "Switch character"
@@ -3264,447 +3265,461 @@ msgstr "Ganti Karakter"
 
 #: ../src/gui/quitdialog.cpp:43
 msgid "Switch server"
-msgstr "Ganti Server"
+msgstr "Ganti server"
 
 #: ../src/gui/debugwindow.cpp:253
-#, fuzzy
 msgid "Switches"
-msgstr "Ganti Server"
+msgstr "Sakelar"
 
 #: ../src/keyboardconfig.cpp:47
 msgid "Talk"
-msgstr ""
+msgstr "Bicara"
 
 #: ../src/gui/popupmenu.cpp:172
 #, c++-format
 msgid "Talk to {}"
-msgstr ""
+msgstr "Bicara kepada {}"
 
 #: ../src/keyboardconfig.cpp:45
 msgid "Target & Attack"
-msgstr ""
+msgstr "Targetkan & Serang"
 
 #: ../src/keyboardconfig.cpp:49
 msgid "Target Monster"
-msgstr ""
+msgstr "Targetkan Monster"
 
 #: ../src/keyboardconfig.cpp:50
 msgid "Target NPC"
-msgstr ""
+msgstr "Targetkan NPC"
 
 #: ../src/keyboardconfig.cpp:51
 msgid "Target Player"
-msgstr ""
+msgstr "Targetkan Pemain"
 
 #: ../src/net/offlinehandler.cpp:489
 msgid "Teleport to a position"
-msgstr ""
+msgstr "Teleport ke suatu posisi"
 
 #: ../src/gui/setup_interface.cpp:151
 msgid "Text"
-msgstr ""
+msgstr "Teks"
 
 #: ../src/net/manaserv/beinghandler.cpp:358
 #: ../src/net/tmwa/playerhandler.cpp:84
 msgid "The cold hands of the grim reaper are grabbing for your soul."
-msgstr ""
+msgstr "Tangan dingin sang pencabut nyawa sedang meraih jiwa Anda."
 
 #: ../src/game.cpp:378
 msgid "The connection to the server was lost."
-msgstr ""
+msgstr "Koneksi ke server terputus."
 
 #: ../src/gui/changeemaildialog.cpp:141
 msgid "The email address entries mismatch."
-msgstr ""
+msgstr "Entri alamat email tidak cocok."
 
 #: ../src/net/manaserv/loginhandler.cpp:163
 msgid "The new email address already exists."
-msgstr ""
+msgstr "Alamat email baru sudah ada."
 
 #: ../src/gui/changeemaildialog.cpp:127
-#, fuzzy, c++-format
+#, c++-format
 msgid "The new email address needs to be at least {} characters long."
-msgstr "Panjang username setidak-tidaknya {} karakter"
+msgstr "Alamat email baru harus terdiri dari setidaknya {} karakter."
 
 #: ../src/gui/changeemaildialog.cpp:134
-#, fuzzy, c++-format
+#, c++-format
 msgid "The new email address needs to be less than {} characters long."
-msgstr "Panjang username setidak-tidaknya {} karakter"
+msgstr "Alamat email baru harus memiliki panjang kurang dari {} karakter."
 
 #: ../src/gui/changepassworddialog.cpp:130
 msgid "The new password entries mismatch."
-msgstr ""
+msgstr "Entri kata sandi baru tidak cocok."
 
 #: ../src/gui/changepassworddialog.cpp:116
-#, fuzzy, c++-format
+#, c++-format
 msgid "The new password needs to be at least {} characters long."
-msgstr "Panjang kata-sandi setidak-tidaknya {} karakter"
+msgstr "Kata sandi baru harus terdiri dari setidaknya {} karakter."
 
 #: ../src/gui/changepassworddialog.cpp:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "The new password needs to be less than {} characters long."
-msgstr "Panjang kata-sandi setidak-tidaknya {} karakter"
+msgstr "Kata sandi baru harus memiliki panjang kurang dari {} karakter."
 
 #: ../src/gui/register.cpp:180 ../src/gui/unregisterdialog.cpp:114
 #, c++-format
 msgid "The password needs to be at least {} characters long."
-msgstr "Panjang kata-sandi setidak-tidaknya {} karakter"
+msgstr "Panjang kata-sandi setidaknya {} karakter."
 
 #: ../src/gui/register.cpp:188 ../src/gui/unregisterdialog.cpp:121
 #, c++-format
 msgid "The password needs to be less than {} characters long."
-msgstr ""
+msgstr "Kata sandi harus kurang dari {} karakter."
 
 #: ../src/gui/updaterwindow.cpp:278
 msgid ""
 "The update process is incomplete. It is strongly recommended that you try "
 "again later."
 msgstr ""
+"Proses pembaruan belum selesai. Sangat disarankan agar Anda mencobanya lagi "
+"nanti."
 
 #: ../src/gui/register.cpp:164
 #, c++-format
 msgid "The username needs to be at least {} characters long."
-msgstr "Panjang username setidak-tidaknya {} karakter"
+msgstr "Panjang username setidaknya {} karakter."
 
 #: ../src/gui/register.cpp:172
 #, c++-format
 msgid "The username needs to be less than {} characters long."
-msgstr ""
+msgstr "Nama pengguna harus kurang dari {} karakter."
 
 #: ../src/gui/setup_interface.cpp:200
 msgid "Theme:"
-msgstr ""
+msgstr "Tema:"
 
 #: ../src/net/tmwa/generalhandler.cpp:120
 msgid "This account is already logged in."
-msgstr ""
+msgstr "Akun ini sudah masuk."
 
 #: ../src/net/tmwa/gui/guildtab.cpp:73
 msgid "This command causes the player to leave the guild."
-msgstr ""
+msgstr "Perintah ini menyebabkan pemain keluar dari guild."
 
 #: ../src/net/tmwa/gui/partytab.cpp:73
 msgid "This command causes the player to leave the party."
-msgstr ""
+msgstr "Perintah ini menyebabkan pemain keluar dari party."
 
 #: ../src/net/tmwa/gui/partytab.cpp:88
 msgid "This command changes the party's experience sharing policy."
-msgstr ""
+msgstr "Perintah ini mengubah kebijakan berbagi pengalaman party."
 
 #: ../src/net/tmwa/gui/partytab.cpp:78
 msgid "This command changes the party's item sharing policy."
-msgstr ""
+msgstr "Perintah ini mengubah kebijakan berbagi item party."
 
 #: ../src/commandhandler.cpp:261
 msgid "This command clears the away status and message."
-msgstr ""
+msgstr "Perintah ini menghapus status dan pesan sedang tidak tersedia."
 
 #: ../src/commandhandler.cpp:215
 msgid "This command clears the chat log of previous chat."
-msgstr ""
+msgstr "Perintah ini menghapus riwayat chat sebelumnya dari log chat."
 
 #: ../src/gui/widgets/whispertab.cpp:84
 msgid "This command closes the current whisper tab."
-msgstr ""
+msgstr "Perintah ini menutup tab pesan pribadi saat ini."
 
 #: ../src/commandhandler.cpp:266
 msgid "This command creates a new party called <name>."
-msgstr ""
+msgstr "Perintah ini membuat party baru bernama <name>."
 
 #: ../src/commandhandler.cpp:203
 msgid "This command displays a list of all commands available."
-msgstr ""
+msgstr "Perintah ini menampilkan daftar semua perintah yang tersedia."
 
 #: ../src/commandhandler.cpp:206
 msgid "This command displays help on <command>."
-msgstr ""
+msgstr "Perintah ini menampilkan bantuan untuk <command>."
 
 #: ../src/commandhandler.cpp:310
 msgid "This command displays the name of the current map."
-msgstr ""
+msgstr "Perintah ini menampilkan nama peta saat ini."
 
 #: ../src/commandhandler.cpp:315
 msgid "This command displays the number of players currently online."
-msgstr ""
+msgstr "Perintah ini menampilkan jumlah pemain yang sedang online."
 
 #: ../src/net/tmwa/gui/partytab.cpp:93
 msgid "This command displays the party's current experience sharing policy."
-msgstr ""
+msgstr "Perintah ini menampilkan kebijakan berbagi pengalaman party saat ini."
 
 #: ../src/net/tmwa/gui/partytab.cpp:83
 msgid "This command displays the party's current item sharing policy."
-msgstr ""
+msgstr "Perintah ini menampilkan kebijakan berbagi item party saat ini."
 
 #: ../src/commandhandler.cpp:299
 msgid "This command displays the return toggle status."
-msgstr ""
+msgstr "Perintah ini menampilkan status toggle Return."
 
 #: ../src/commandhandler.cpp:288
 msgid "This command finishes a recording session."
-msgstr ""
+msgstr "Perintah ini mengakhiri sesi perekaman."
 
 #: ../src/commandhandler.cpp:278
 msgid ""
 "This command gets a list of players within hearing and sends it to either "
 "the record log if recording, or the chat log otherwise."
 msgstr ""
+"Perintah ini mengambil daftar pemain dalam jangkauan pendengaran dan "
+"mengirimkannya ke log rekaman jika sedang merekam, atau ke log chat jika "
+"tidak."
 
 #: ../src/commandhandler.cpp:220
 msgid "This command ignores the given player regardless of current relations."
 msgstr ""
+"Perintah ini mengabaikan pemain yang diberikan tanpa memandang relasi saat "
+"ini."
 
 #: ../src/gui/widgets/whispertab.cpp:89
 msgid "This command ignores the other player regardless of current relations."
-msgstr ""
+msgstr "Perintah ini mengabaikan pemain lain tanpa memandang relasi saat ini."
 
 #: ../src/commandhandler.cpp:271 ../src/net/tmwa/gui/partytab.cpp:66
 msgid "This command invites <nick> to party with you."
-msgstr ""
+msgstr "Perintah ini mengundang <nick> ke party Anda."
 
 #: ../src/net/tmwa/gui/guildtab.cpp:66
 msgid "This command invites <nick> to the guild you're in."
-msgstr ""
+msgstr "Perintah ini mengundang <nick> ke guild tempat Anda berada."
 
 #: ../src/gui/widgets/channeltab.cpp:73
 msgid "This command leaves the current channel."
-msgstr ""
+msgstr "Perintah ini meninggalkan saluran saat ini."
 
 #: ../src/gui/widgets/channeltab.cpp:80
 msgid "This command makes <nick> a channel operator."
-msgstr ""
+msgstr "Perintah ini menjadikan <nick> sebagai operator saluran."
 
 #: ../src/gui/widgets/channeltab.cpp:89
 msgid "This command makes <nick> leave the channel."
-msgstr ""
+msgstr "Perintah ini membuat <nick> meninggalkan saluran."
 
 #: ../src/commandhandler.cpp:226
 msgid "This command makes you enter <channel>."
-msgstr ""
+msgstr "Perintah ini membuat Anda memasuki <channel>."
 
 #: ../src/commandhandler.cpp:244
 msgid "This command sends the text <message> to <nick>."
-msgstr ""
+msgstr "Perintah ini mengirim teks <message> kepada <nick>."
 
 #: ../src/gui/widgets/channeltab.cpp:68
 msgid "This command sets the topic to <message>."
-msgstr ""
+msgstr "Perintah ini menetapkan topik menjadi <message>."
 
 #: ../src/commandhandler.cpp:293
 msgid ""
 "This command sets whether the return key should toggle the chat log, or "
 "whether the chat log turns off automatically."
 msgstr ""
+"Perintah ini menetapkan apakah tombol Return akan mengaktifkan/menonaktifkan "
+"log chat, atau log chat akan nonaktif secara otomatis."
 
 #: ../src/commandhandler.cpp:232
 msgid "This command shows a list of all channels."
-msgstr ""
+msgstr "Perintah ini menampilkan daftar semua saluran."
 
 #: ../src/gui/widgets/channeltab.cpp:63
 msgid "This command shows the users in this channel."
-msgstr ""
+msgstr "Perintah ini menampilkan pengguna di saluran ini."
 
 #: ../src/commandhandler.cpp:285
 msgid "This command starts recording the chat log to the file <filename>."
-msgstr ""
+msgstr "Perintah ini mulai merekam log chat ke berkas <filename>."
 
 #: ../src/commandhandler.cpp:304
 msgid "This command stops ignoring the given player if they are being ignored"
 msgstr ""
+"Perintah ini berhenti mengabaikan pemain yang diberikan jika pemain tersebut "
+"sedang diabaikan"
 
 #: ../src/gui/widgets/whispertab.cpp:95
 msgid "This command stops ignoring the other player if they are being ignored."
 msgstr ""
+"Perintah ini berhenti mengabaikan pemain lain jika pemain tersebut sedang "
+"diabaikan."
 
 #: ../src/commandhandler.cpp:237
 msgid "This command tell others you are (doing) <msg>."
 msgstr ""
+"Perintah ini memberi tahu pemain lain bahwa Anda sedang (melakukan) <msg>."
 
 #: ../src/commandhandler.cpp:258
 msgid "This command tells you're away from keyboard with the given reason."
 msgstr ""
+"Perintah ini memberi tahu bahwa Anda sedang jauh dari keyboard dengan alasan "
+"yang diberikan."
 
 #: ../src/commandhandler.cpp:252
 msgid "This command tries to make a tab for whispers between you and <nick>."
 msgstr ""
+"Perintah ini mencoba membuat tab untuk pesan pribadi antara Anda dan <nick>."
 
 #: ../src/gui/setup_colors.cpp:43
 msgid "This is what the color looks like"
-msgstr ""
+msgstr "Beginilah tampilan warna tersebut"
 
 #: ../src/net/tmwa/loginhandler.cpp:187
 msgid "This user name is already taken."
-msgstr ""
+msgstr "Nama pengguna ini sudah digunakan."
 
 #: ../src/gui/setup_interface.cpp:123
 msgid "Tiny"
-msgstr ""
+msgstr "Sangat kecil"
 
 #: ../src/gui/npcpostdialog.cpp:47
 msgid "To:"
-msgstr ""
+msgstr "Kepada:"
 
 #: ../src/keyboardconfig.cpp:97
 msgid "Toggle Chat"
-msgstr ""
+msgstr "Aktifkan/Nonaktifkan Chat"
 
 #: ../src/net/manaserv/chathandler.cpp:190
 #: ../src/net/manaserv/chathandler.cpp:324
 #: ../src/net/manaserv/guildhandler.cpp:285
 #, c++-format
 msgid "Topic: {}"
-msgstr ""
+msgstr "Topik: {}"
 
 #: ../src/net/tmwa/inventoryhandler.h:64
 msgid "Torso"
-msgstr ""
+msgstr "Badan"
 
 #: ../src/gui/tradewindow.cpp:69 ../src/gui/tradewindow.cpp:70
 msgid "Trade"
-msgstr ""
+msgstr "Perdagangan"
 
 #: ../src/net/tmwa/tradehandler.cpp:129
 msgid "Trade canceled due to an unknown reason."
-msgstr ""
+msgstr "Perdagangan dibatalkan karena alasan yang tidak diketahui."
 
 #: ../src/net/manaserv/tradehandler.cpp:148
 #: ../src/net/tmwa/tradehandler.cpp:226
 msgid "Trade canceled."
-msgstr ""
+msgstr "Perdagangan dibatalkan."
 
 #: ../src/net/manaserv/tradehandler.cpp:155
 #: ../src/net/tmwa/tradehandler.cpp:233
 msgid "Trade completed."
-msgstr ""
+msgstr "Perdagangan selesai."
 
 #: ../src/net/tmwa/abilityhandler.cpp:141
 msgid "Trade failed!"
-msgstr ""
+msgstr "Perdagangan gagal!"
 
 #: ../src/net/tmwa/tradehandler.cpp:142
-#, fuzzy, c++-format
+#, c++-format
 msgid "Trade with {} canceled."
-msgstr "@@trade|Dagang Dengan {}@@"
+msgstr "Perdagangan dengan {} dibatalkan."
 
 #: ../src/gui/popupmenu.cpp:122
-#, fuzzy, c++-format
+#, c++-format
 msgid "Trade with {}..."
-msgstr "@@trade|Dagang Dengan {}@@"
+msgstr "Perdagangan dengan {}..."
 
 #: ../src/gui/tradewindow.cpp:55
 msgid "Trade: You"
-msgstr ""
+msgstr "Perdagangan: Anda"
 
 #: ../src/net/tmwa/tradehandler.cpp:134
 #, c++-format
 msgid "Trade: You and {}"
-msgstr ""
+msgstr "Perdagangan: Anda dan {}"
 
 #: ../src/net/tmwa/tradehandler.cpp:125
 msgid "Trading isn't possible. Character doesn't exist."
-msgstr ""
+msgstr "Perdagangan tidak dapat dilakukan. Karakter tidak ada."
 
 #: ../src/net/tmwa/tradehandler.cpp:121
 msgid "Trading isn't possible. Trade partner is too far away."
-msgstr ""
+msgstr "Perdagangan tidak dapat dilakukan. Mitra dagang terlalu jauh."
 
 #: ../src/net/manaserv/tradehandler.cpp:134
 #, c++-format
 msgid "Trading with {}"
-msgstr ""
+msgstr "Berdagang dengan {}"
 
 #: ../src/gui/setup_video.cpp:405
 msgid "Transparency disabled"
-msgstr ""
+msgstr "Transparansi dinonaktifkan"
 
 #: ../src/gui/setup_video.cpp:413
 msgid "Transparency enabled"
-msgstr ""
+msgstr "Transparansi diaktifkan"
 
 #: ../src/localplayer.cpp:906
 msgid "Tried to pick up nonexistent item."
-msgstr ""
+msgstr "Mencoba mengambil item yang tidak ada."
 
 #: ../src/commandhandler.cpp:321
 msgid "Type /help for a list of commands."
-msgstr ""
+msgstr "Ketik /help untuk daftar perintah."
 
 #: ../src/gui/changeemaildialog.cpp:51
 msgid "Type new email address twice:"
-msgstr ""
+msgstr "Masukkan alamat email baru dua kali:"
 
 #: ../src/gui/changepassworddialog.cpp:63
 msgid "Type new password twice:"
-msgstr ""
+msgstr "Masukkan kata sandi baru dua kali:"
 
 #: ../src/gui/setup_colors.cpp:65
 msgid "Type:"
-msgstr ""
+msgstr "Ketik:"
 
 #: ../src/net/tmwa/buysellhandler.cpp:116
 msgid "Unable to buy."
-msgstr ""
+msgstr "Tidak dapat membeli."
 
 #: ../src/net/tmwa/inventoryhandler.cpp:370
 msgid "Unable to equip."
-msgstr ""
+msgstr "Tidak dapat mengenakan."
 
 #: ../src/net/tmwa/network.cpp:469
 #, c++-format
 msgid "Unable to resolve host \"{}\""
-msgstr ""
+msgstr "Tidak dapat menemukan host \"{}\""
 
 #: ../src/net/tmwa/buysellhandler.cpp:122
 msgid "Unable to sell."
-msgstr ""
+msgstr "Tidak dapat menjual."
 
 #: ../src/net/tmwa/inventoryhandler.cpp:383
 msgid "Unable to unequip."
-msgstr ""
+msgstr "Tidak dapat melepas perlengkapan."
 
 #: ../src/gui/setup_keyboard.cpp:93
 msgid "Unassign"
-msgstr ""
+msgstr "Batalkan penugasan"
 
 #: ../src/gui/inventorywindow.cpp:64
 msgid "Unbundle"
-msgstr ""
+msgstr "Pisahkan bundel"
 
 #: ../src/gui/equipmentwindow.cpp:69 ../src/gui/inventorywindow.cpp:105
 #: ../src/gui/inventorywindow.cpp:334 ../src/gui/popupmenu.cpp:260
 msgid "Unequip"
-msgstr ""
+msgstr "Lepaskan perlengkapan"
 
 #: ../src/gui/outfitwindow.cpp:85
 msgid "Unequip first"
-msgstr ""
+msgstr "Lepaskan perlengkapan terlebih dahulu"
 
 #: ../src/net/manaserv/charhandler.cpp:280
 #, c++-format
 msgid "Unhandled character select error message {}."
-msgstr ""
+msgstr "Pesan kesalahan pemilihan karakter yang tidak tertangani {}."
 
 #: ../src/net/tmwa/tradehandler.cpp:151
 msgid "Unhandled trade cancel packet."
-msgstr ""
+msgstr "Paket pembatalan perdagangan yang tidak tertangani."
 
 #: ../src/gui/popupmenu.cpp:97 ../src/gui/popupmenu.cpp:104
 #, c++-format
 msgid "Unignore {}"
-msgstr ""
+msgstr "Berhenti mengabaikan {}"
 
 #: ../src/net/net.cpp:141
 msgid "Unknown Server Type! Exiting."
-msgstr ""
+msgstr "Jenis Server Tidak Dikenal! Keluar."
 
 #: ../src/net/manaserv/chathandler.cpp:350
-#, fuzzy
 msgid "Unknown channel event."
-msgstr "Perintah tidak dikenal."
+msgstr "Peristiwa saluran tidak dikenal."
 
 #: ../src/net/tmwa/charserverhandler.cpp:110
-#, fuzzy
 msgid "Unknown char-server failure."
-msgstr "Perintah tidak dikenal."
+msgstr "Kegagalan char-server tidak dikenal."
 
 #: ../src/commandhandler.cpp:132 ../src/commandhandler.cpp:320
 msgid "Unknown command."
@@ -3713,16 +3728,16 @@ msgstr "Perintah tidak dikenal."
 #: ../src/net/offlinehandler.cpp:500
 #, c++-format
 msgid "Unknown command: {}. Type {} for a list of commands."
-msgstr ""
+msgstr "Perintah tidak dikenal: {}. Ketik {} untuk daftar perintah."
 
 #: ../src/net/tmwa/generalhandler.cpp:129
 msgid "Unknown connection error."
-msgstr ""
+msgstr "Kesalahan koneksi tidak dikenal."
 
 #: ../src/net/manaserv/charhandler.cpp:237
-#, fuzzy, c++-format
+#, c++-format
 msgid "Unknown error ({})."
-msgstr "Perintah tidak dikenal."
+msgstr "Kesalahan tidak dikenal ({})."
 
 #: ../src/net/manaserv/charhandler.cpp:182
 #: ../src/net/manaserv/loginhandler.cpp:101
@@ -3731,55 +3746,52 @@ msgstr "Perintah tidak dikenal."
 #: ../src/net/manaserv/loginhandler.cpp:290
 #: ../src/net/manaserv/loginhandler.cpp:327 ../src/net/tmwa/loginhandler.cpp:98
 #: ../src/net/tmwa/loginhandler.cpp:193
-#, fuzzy
 msgid "Unknown error."
-msgstr "Perintah tidak dikenal."
+msgstr "Kesalahan tidak dikenal."
 
 #: ../src/net/tmwa/partyhandler.cpp:131
 #, c++-format
 msgid "Unknown invite response for {}."
-msgstr ""
+msgstr "Respons undangan untuk {} tidak dikenal."
 
 #: ../src/resources/itemdb.cpp:138
 msgid "Unknown item"
-msgstr ""
+msgstr "Item tidak dikenal"
 
 #: ../src/localplayer.cpp:913
 msgid "Unknown problem picking up item."
-msgstr ""
+msgstr "Masalah tidak dikenal saat mengambil item."
 
 #: ../src/gui/charselectdialog.cpp:158 ../src/gui/unregisterdialog.cpp:45
 #: ../src/gui/unregisterdialog.cpp:53
 msgid "Unregister"
-msgstr "Tidak terdaftar"
+msgstr "Batalkan pendaftaran"
 
 #: ../src/client.cpp:998
-#, fuzzy
 msgid "Unregister Successful"
-msgstr "Tidak terdaftar"
+msgstr "Pembatalan Pendaftaran Berhasil"
 
 #: ../src/net/tmwa/loginhandler.cpp:158
-#, fuzzy
 msgid "Unregistered ID."
-msgstr "Tidak terdaftar"
+msgstr "ID dibatalkan pendaftarannya."
 
 #: ../src/gui/skilldialog.cpp:220
 msgid "Up"
-msgstr ""
+msgstr "Atas"
 
 #: ../src/gui/updaterwindow.cpp:311
 msgid "Updates disabled"
-msgstr ""
+msgstr "Pembaruan dinonaktifkan"
 
 #: ../src/gui/updaterwindow.cpp:87
 msgid "Updating..."
-msgstr ""
+msgstr "Memperbarui..."
 
 #: ../src/net/offlinehandler.cpp:332 ../src/net/offlinehandler.cpp:385
 #: ../src/net/offlinehandler.cpp:410 ../src/net/offlinehandler.cpp:463
-#, fuzzy, c++-format
+#, c++-format
 msgid "Usage: {}"
-msgstr "Nama: {}"
+msgstr "Penggunaan: {}"
 
 #: ../src/gui/inventorywindow.cpp:65 ../src/gui/inventorywindow.cpp:104
 msgid "Use"
@@ -3787,15 +3799,15 @@ msgstr "Gunakan"
 
 #: ../src/net/manaserv/loginhandler.cpp:317
 msgid "Username already exists."
-msgstr ""
+msgstr "Nama pengguna sudah ada."
 
 #: ../src/net/tmwa/loginhandler.cpp:190
 msgid "Username permanently erased."
-msgstr ""
+msgstr "Nama pengguna dihapus secara permanen."
 
 #: ../src/gui/setup_video.cpp:228
 msgid "VSync"
-msgstr ""
+msgstr "VSync"
 
 #: ../src/gui/setup_video.cpp:246
 msgid "Video"
@@ -3803,182 +3815,182 @@ msgstr "Video"
 
 #: ../src/gui/setup_interface.cpp:173
 msgid "Visible names"
-msgstr ""
+msgstr "Nama yang terlihat"
 
 #: ../src/net/offlinehandler.cpp:146 ../src/net/tmwa/generalhandler.cpp:205
 #: ../src/resources/attributes.cpp:195
 msgid "Vitality"
-msgstr ""
+msgstr "Vitalitas"
 
 #: ../src/resources/attributes.cpp:201
-#, fuzzy, c++-format
+#, c++-format
 msgid "Vitality {:+.1f}"
-msgstr "Daya/Tenaga Hidup"
+msgstr "Vitalitas {:+.1f}"
 
 #: ../src/resources/itemdb.cpp:439
-#, fuzzy, c++-format
+#, c++-format
 msgid "Vitality {}"
-msgstr "Daya/Tenaga Hidup"
+msgstr "Vitalitas {}"
 
 #: ../src/net/tmwa/charserverhandler.cpp:281
 msgid "Vitality:"
-msgstr "Daya/Tenaga Hidup"
+msgstr "Vitalitas:"
 
 #: ../src/gui/npcdialog.cpp:60
 msgid "Waiting for server"
-msgstr ""
+msgstr "Menunggu server"
 
 #: ../src/net/tmwa/abilityhandler.cpp:204
 msgid "Warp failed..."
-msgstr ""
+msgstr "Warp gagal..."
 
 #: ../src/net/manaserv/beinghandler.cpp:355
 #: ../src/net/tmwa/playerhandler.cpp:81
 msgid "We regret to inform you that your character was killed in battle."
 msgstr ""
+"Kami menyesal memberitahukan bahwa karakter Anda terbunuh dalam pertempuran."
 
 #: ../src/keyboardconfig.cpp:83
 msgid "Wear Outfit"
-msgstr ""
+msgstr "Kenakan Pakaian"
 
 #: ../src/gui/inventorywindow.cpp:121
 msgid "Weight:"
-msgstr ""
+msgstr "Berat:"
 
 #: ../src/gui/itempopup.cpp:193
-#, fuzzy, c++-format
+#, c++-format
 msgid "Weight: {}"
-msgstr "Efek: {}"
+msgstr "Berat: {}"
 
 #: ../src/gui/setup_players.cpp:245
 msgid "When ignoring:"
-msgstr ""
+msgstr "Saat mengabaikan:"
 
 #: ../src/gui/popupmenu.cpp:133 ../src/gui/socialwindow.cpp:100
 #, c++-format
 msgid "Whisper {}"
-msgstr ""
+msgstr "Pesan pribadi {}"
 
 #: ../src/net/tmwa/chathandler.cpp:90
 #, c++-format
 msgid "Whisper could not be sent, {} is offline."
-msgstr ""
+msgstr "Pesan pribadi tidak dapat dikirim, {} sedang offline."
 
 #: ../src/net/tmwa/chathandler.cpp:99
 #, c++-format
 msgid "Whisper could not be sent, ignored by {}."
-msgstr ""
+msgstr "Pesan pribadi tidak dapat dikirim, Anda diabaikan oleh {}."
 
 #: ../src/gui/chatwindow.cpp:501
 #, c++-format
 msgid "Whispering to {}: {}"
-msgstr ""
+msgstr "Mengirim pesan pribadi kepada {}: {}"
 
 #: ../src/gui/socialwindow.cpp:220
 #, c++-format
 msgid "Who would you like to invite to guild {}?"
-msgstr ""
+msgstr "Siapa yang ingin Anda undang ke guild {}?"
 
 #: ../src/gui/socialwindow.cpp:287
 #, c++-format
 msgid "Who would you like to invite to party {}?"
-msgstr ""
+msgstr "Siapa yang ingin Anda undang ke party {}?"
 
 #: ../src/resources/attributes.cpp:219
-#, fuzzy
 msgid "Willpower"
-msgstr "Ketekunan"
+msgstr "Kemauan"
 
 #: ../src/resources/attributes.cpp:225
-#, fuzzy, c++-format
+#, c++-format
 msgid "Willpower {:+.1f}"
-msgstr "Ketekunan"
+msgstr "Kemauan {:+.1f}"
 
 #: ../src/gui/setup_video.cpp:313
 msgid "Window mode:"
-msgstr ""
+msgstr "Mode jendela:"
 
 #: ../src/gui/setup_video.cpp:222
 msgid "Windowed"
-msgstr ""
+msgstr "Berjendela"
 
 #: ../src/gui/setup_video.cpp:222
-#, fuzzy
 msgid "Windowed Fullscreen"
-msgstr "Layar penuh"
+msgstr "Layar Penuh Berjendela"
 
 #: ../src/net/manaserv/loginhandler.cpp:92
 msgid "Wrong magic_token."
-msgstr ""
+msgstr "magic_token salah."
 
 #: ../src/net/tmwa/loginhandler.cpp:161
 msgid "Wrong password."
-msgstr ""
+msgstr "Kata sandi salah."
 
 #: ../src/net/manaserv/loginhandler.cpp:277
 msgid "Wrong username or password."
-msgstr ""
+msgstr "Nama pengguna atau kata sandi salah."
 
 #: ../src/net/manaserv/loginhandler.cpp:314
 msgid "Wrong username, password or email address."
-msgstr ""
+msgstr "Nama pengguna, kata sandi, atau alamat email salah."
 
 #: ../src/gui/confirmdialog.cpp:42
 msgid "Yes"
 msgstr "Ya"
 
 #: ../src/net/manaserv/beinghandler.cpp:375
-#, fuzzy
 msgid "You Died"
-msgstr "Anda memberikan:"
+msgstr "Anda Mati"
 
 #: ../src/net/offlinehandler.cpp:480
 msgid "You are alive again."
-msgstr ""
+msgstr "Anda hidup kembali."
 
 #: ../src/net/tmwa/playerhandler.cpp:116
 msgid "You are an ex-player."
-msgstr ""
+msgstr "Anda adalah mantan pemain."
 
 #: ../src/net/tmwa/playerhandler.cpp:246
 msgid ""
 "You are carrying more than half your weight. You are unable to regain health."
 msgstr ""
+"Anda membawa beban lebih dari setengah kapasitas. Anda tidak dapat "
+"memulihkan kesehatan."
 
 #: ../src/net/manaserv/beinghandler.cpp:354 ../src/net/offlinehandler.cpp:474
 #: ../src/net/tmwa/playerhandler.cpp:80
 msgid "You are dead."
-msgstr ""
+msgstr "Anda mati."
 
 #: ../src/net/tmwa/playerhandler.cpp:105
 msgid "You are no more."
-msgstr ""
+msgstr "Anda sudah tiada."
 
 #: ../src/net/manaserv/beinghandler.cpp:357
 #: ../src/net/tmwa/playerhandler.cpp:83
 msgid "You are not that alive anymore."
-msgstr ""
+msgstr "Anda tidak terlalu hidup lagi."
 
 #: ../src/net/tmwa/partyhandler.cpp:325
 msgid "You can only invite when you are in a party!"
-msgstr ""
+msgstr "Anda hanya dapat mengundang saat berada dalam party!"
 
 #: ../src/net/tmwa/abilityhandler.cpp:177
 msgid "You cannot do that right now!"
-msgstr ""
+msgstr "Anda tidak dapat melakukan itu sekarang!"
 
 #: ../src/net/tmwa/abilityhandler.cpp:183
 msgid "You cannot use this skill with that kind of weapon!"
-msgstr ""
+msgstr "Anda tidak dapat menggunakan skill ini dengan jenis senjata tersebut!"
 
 #: ../src/gui/tradewindow.cpp:298
 msgid "You don't have enough money."
-msgstr ""
+msgstr "Uang Anda tidak cukup."
 
 #: ../src/gui/tradewindow.cpp:97 ../src/gui/tradewindow.cpp:131
-#, fuzzy, c++-format
+#, c++-format
 msgid "You get {}"
-msgstr "Anda memberikan:"
+msgstr "Anda mendapatkan {}"
 
 #: ../src/gui/tradewindow.cpp:98
 msgid "You give:"
@@ -3987,16 +3999,17 @@ msgstr "Anda memberikan:"
 #: ../src/gui/socialwindow.cpp:659
 #, c++-format
 msgid "You have been invited to join the {} party."
-msgstr ""
+msgstr "Anda telah diundang untuk bergabung dengan party {}."
 
 #: ../src/gui/socialwindow.cpp:655
 msgid "You have been invited you to join a party."
-msgstr ""
+msgstr "Anda telah diundang untuk bergabung dengan sebuah party."
 
 #: ../src/net/tmwa/loginhandler.cpp:170
 msgid ""
 "You have been permanently banned from the game. Please contact the GM team."
 msgstr ""
+"Anda telah diblokir secara permanen dari permainan. Silakan hubungi tim GM."
 
 #: ../src/net/tmwa/loginhandler.cpp:177
 #, c++-format
@@ -4004,106 +4017,112 @@ msgid ""
 "You have been temporarily banned from the game until {}.\n"
 "Please contact the GM team via the forums."
 msgstr ""
+"Anda telah diblokir sementara dari permainan hingga {}.\n"
+"Silakan hubungi tim GM melalui forum."
 
 #: ../src/net/tmwa/playerhandler.cpp:106
 msgid "You have ceased to be."
-msgstr ""
+msgstr "Anda telah tiada."
 
 #: ../src/net/tmwa/partyhandler.cpp:221
 msgid "You have left the party."
-msgstr ""
+msgstr "Anda telah keluar dari party."
 
 #: ../src/net/tmwa/abilityhandler.cpp:174
 msgid "You have no memos!"
-msgstr ""
+msgstr "Anda tidak memiliki memo!"
 
 #: ../src/net/tmwa/abilityhandler.cpp:165
 msgid "You have not yet reached a high enough lvl!"
-msgstr ""
+msgstr "Level Anda belum cukup tinggi!"
 
 #: ../src/gui/setup_audio.cpp:98
 msgid "You may have to restart your client if you want to download new music"
-msgstr ""
+msgstr "Anda mungkin perlu memulai ulang klien jika ingin mengunduh musik baru"
 
 #: ../src/gui/setup_video.cpp:406 ../src/gui/setup_video.cpp:414
 msgid "You must restart to apply changes."
-msgstr ""
+msgstr "Anda harus memulai ulang untuk menerapkan perubahan."
 
 #: ../src/net/tmwa/abilityhandler.cpp:189
 msgid "You need another blue gem!"
-msgstr ""
+msgstr "Anda membutuhkan permata biru lagi!"
 
 #: ../src/net/tmwa/abilityhandler.cpp:186
 msgid "You need another red gem!"
-msgstr ""
+msgstr "Anda membutuhkan permata merah lagi!"
 
 #: ../src/gui/logindialog.cpp:121
 msgid "You need to use the website to register an account for this server."
 msgstr ""
+"Anda harus menggunakan situs web untuk mendaftarkan akun pada server ini."
 
 #: ../src/localplayer.cpp:931
 #, c++-format
 msgid "You picked up {} [@@{}|{}@@]."
 msgid_plural "You picked up {} [@@{}|{}@@]."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Anda mengambil {} [@@{}|{}@@]."
 
 #: ../src/net/tmwa/playerhandler.cpp:325
 #, c++-format
 msgid "You picked up {}."
-msgstr ""
+msgstr "Anda mengambil {}."
 
 #: ../src/net/manaserv/beinghandler.cpp:369
 #: ../src/net/tmwa/playerhandler.cpp:101
 msgid ""
 "You screwed up again, dump your body down the tubes and get you another one."
 msgstr ""
+"Anda kembali melakukan kesalahan; buang tubuh Anda ke saluran pembuangan dan "
+"cari yang baru."
 
 #: ../src/net/manaserv/loginhandler.cpp:323
 msgid "You took too long with the captcha or your response was incorrect."
-msgstr ""
+msgstr "Anda terlalu lama mengisi captcha atau respons Anda salah."
 
 #: ../src/net/tmwa/playerhandler.cpp:108
 msgid "You're a stiff."
-msgstr ""
+msgstr "Anda sudah kaku."
 
 #: ../src/net/tmwa/abilityhandler.cpp:192
 msgid "You're carrying to much to do this!"
-msgstr ""
+msgstr "Anda membawa terlalu banyak beban untuk melakukan ini!"
 
 #: ../src/net/tmwa/playerhandler.cpp:104
 msgid "You're not dead yet. You're just resting."
-msgstr ""
+msgstr "Anda belum mati. Anda hanya sedang beristirahat."
 
 #: ../src/net/tmwa/playerhandler.cpp:112
 msgid "You're off the twig."
-msgstr ""
+msgstr "Anda sudah tiada."
 
 #: ../src/net/tmwa/playerhandler.cpp:117
 msgid "You're pining for the fjords."
-msgstr ""
+msgstr "Anda sedang merindukan fjord."
 
 #: ../src/net/tmwa/playerhandler.cpp:107
 msgid "You've expired and gone to meet your maker."
-msgstr ""
+msgstr "Anda telah mati dan pergi menghadap pencipta Anda."
 
 #: ../src/net/tmwa/playerhandler.cpp:113
 msgid "You've kicked the bucket."
-msgstr ""
+msgstr "Anda telah mati."
 
 #: ../src/net/tmwa/playerhandler.cpp:114
 msgid ""
 "You've shuffled off your mortal coil, run down the curtain and joined the "
 "bleedin' choir invisible."
 msgstr ""
+"Anda telah meninggalkan kehidupan fana, menutup tirai, dan bergabung dengan "
+"paduan suara tak kasatmata."
 
 #: ../src/net/tmwa/playerhandler.cpp:111
 msgid "Your metabolic processes are now history."
-msgstr ""
+msgstr "Proses metabolisme Anda kini menjadi sejarah."
 
 #: ../src/gui/charcreatedialog.cpp:204
 msgid "Your name needs to be at least 4 characters."
-msgstr "Nama anda sekurang-kurangnya harus 4 karakter"
+msgstr "Nama Anda harus terdiri dari setidaknya 4 karakter."
 
 #: ../src/net/manaserv/beinghandler.cpp:362
 #: ../src/net/tmwa/playerhandler.cpp:89
@@ -4111,14 +4130,16 @@ msgid ""
 "Your plan of breaking your enemies weapon by bashing it with your throat "
 "failed."
 msgstr ""
+"Rencana Anda untuk menghancurkan senjata musuh dengan menghantamnya "
+"menggunakan tenggorokan Anda gagal."
 
 #: ../src/main.cpp:46
 msgid "[mana-file] : The mana file is an XML file (.mana)"
-msgstr ""
+msgstr "[mana-file] : Berkas mana adalah berkas XML (.mana)"
 
 #: ../src/gui/setup_interface.cpp:181
 msgid "as particle"
-msgstr ""
+msgstr "sebagai partikel"
 
 #: ../src/gui/setup_video.cpp:195 ../src/gui/setup_video.cpp:209
 msgid "high"
@@ -4126,7 +4147,7 @@ msgstr "tinggi"
 
 #: ../src/gui/setup_interface.cpp:179
 msgid "in chat"
-msgstr ""
+msgstr "di chat"
 
 #: ../src/gui/setup_video.cpp:194 ../src/gui/setup_video.cpp:207
 msgid "low"
@@ -4134,33 +4155,33 @@ msgstr "rendah"
 
 #: ../src/main.cpp:45
 msgid "mana [options] [mana-file]"
-msgstr ""
+msgstr "mana [opsi] [mana-file]"
 
 #: ../src/gui/setup_video.cpp:210
 msgid "max"
-msgstr ""
+msgstr "maksimum"
 
 #: ../src/gui/setup_video.cpp:208
 msgid "medium"
-msgstr ""
+msgstr "sedang"
 
 #: ../src/gui/setup_video.cpp:193
 msgid "off"
-msgstr "mati"
+msgstr "nonaktif"
 
 #: ../src/gui/serverdialog.cpp:460
 msgid "requires a newer version"
-msgstr ""
+msgstr "memerlukan versi yang lebih baru"
 
 #: ../src/gui/serverdialog.cpp:462
 #, c++-format
 msgid "requires v{}"
-msgstr ""
+msgstr "memerlukan v{}"
 
 #: ../src/resources/beinginfo.cpp:62 ../src/resources/itemdb.cpp:356
 #: ../src/resources/monsterdb.cpp:74
 msgid "unnamed"
-msgstr ""
+msgstr "tanpa nama"
 
 #, fuzzy
 #~ msgid ""
