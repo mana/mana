@@ -57,7 +57,7 @@ Image::Image(SDL_Texture *texture, int width, int height):
 
     if (!texture)
     {
-        Log::info("Image::Image(SDL_Texture*, ...): Couldn't load invalid Surface!");
+        Log::error("Image::Image(SDL_Texture*, ...): Couldn't load invalid Surface!");
     }
 }
 
@@ -74,7 +74,7 @@ Image::Image(GLuint glimage, int width, int height, int texWidth, int texHeight)
 
     if (glimage == 0)
     {
-        Log::info("Image::Image(GLuint, ...): Couldn't load invalid Surface!");
+        Log::error("Image::Image(GLuint, ...): Couldn't load invalid Surface!");
     }
 }
 #endif
@@ -102,7 +102,7 @@ Resource *Image::load(SDL_RWops *rw)
 
     if (!tmpImage)
     {
-        Log::info("Error, image load failed: {}", IMG_GetError());
+        Log::error("Error, image load failed: {}", IMG_GetError());
         return nullptr;
     }
 
@@ -118,7 +118,7 @@ Resource *Image::load(SDL_RWops *rw, const Dye &dye)
 
     if (!surf)
     {
-        Log::info("Error, image load failed: {}", IMG_GetError());
+        Log::error("Error, image load failed: {}", IMG_GetError());
         return nullptr;
     }
 
@@ -131,7 +131,7 @@ Resource *Image::load(SDL_RWops *rw, const Dye &dye)
         SDL_FreeSurface(surf);
         if (!convertedSurf)
         {
-            Log::info("Error, image convert failed: {}", SDL_GetError());
+            Log::error("Error, image convert failed: {}", SDL_GetError());
             return nullptr;
         }
         surf = convertedSurf;
@@ -247,7 +247,7 @@ Image *Image::_GLload(SDL_Surface *image)
 
         if (!image)
         {
-            Log::info("Error, image convert failed: out of memory");
+            Log::error("Error, image convert failed: out of memory");
             return nullptr;
         }
 

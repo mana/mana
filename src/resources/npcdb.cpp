@@ -46,7 +46,7 @@ void NPCDB::readNPCNode(XML::Node node, const std::string &filename)
     int id = node.getProperty("id", 0);
     if (id == 0)
     {
-        Log::info("NPC Database: NPC with missing ID in {}", filename);
+        Log::error("NPC Database: NPC with missing ID in {}", filename);
         return;
     }
 

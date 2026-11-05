@@ -40,7 +40,7 @@ Music *Music::load(SDL_RWops *rw)
         return new Music(music);
     }
 
-    Log::info("Error, failed to load music: {}", Mix_GetError());
+    Log::error("Error, failed to load music: {}", Mix_GetError());
     return nullptr;
 }
 

@@ -40,7 +40,7 @@ void HairDB::readHairColorNode(XML::Node node, const std::string &filename)
     int id = node.getProperty("id", 0);
 
     if (mHairColors.find(id) != mHairColors.end())
-        Log::info("HairDb: Redefinition of color Id {} in {}", id, filename);
+        Log::warn("HairDb: Redefinition of color Id {} in {}", id, filename);
 
     mHairColors[id] = node.getProperty("value", COLOR_WHITE);
 }

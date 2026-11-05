@@ -234,7 +234,7 @@ Theme::Theme(const ThemeInfo &themeInfo)
 
     if (mPalettes.empty())
     {
-        Log::info("Error, theme did not define any palettes: {}",
+        Log::error("Error, theme did not define any palettes: {}",
                   themeInfo.getPath());
 
         // Avoid crashing
@@ -730,7 +730,7 @@ inline bool fromString(const char *str, gcn::Color &value)
     if (strlen(str) < 7 || str[0] != '#')
     {
     error:
-        Log::info("Error, invalid theme color palette: {}", str);
+        Log::error("Error, invalid theme color palette: {}", str);
         value = gcn::Color(0, 0, 0);
         return false;
     }
@@ -901,7 +901,7 @@ void Theme::readPaletteNode(XML::Node node)
 {
     int paletteId;
     if (node.attribute("id", paletteId) && static_cast<size_t>(paletteId) != mPalettes.size())
-        Log::info("Theme: Non-consecutive palette 'id' attribute with value {}!", paletteId);
+        Log::warn("Theme: Non-consecutive palette 'id' attribute with value {}!", paletteId);
 
     Palette &palette = mPalettes.emplace_back(THEME_COLORS_END);
 

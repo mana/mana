@@ -120,7 +120,7 @@ SpriteDef *SpriteDef::load(const std::string &animationFile, int variant)
 
     if (!rootNode || rootNode.name() != "sprite")
     {
-        Log::info("Error, failed to parse {}", animationFile);
+        Log::error("Error, failed to parse {}", animationFile);
 
         std::string errorFile = paths.sprites + paths.spriteErrorFile;
         if (animationFile != errorFile)
@@ -254,7 +254,7 @@ void SpriteDef::loadAction(XML::Node node, int variant_offset)
     auto si = mImageSets.find(imageSetName);
     if (si == mImageSets.end())
     {
-        Log::warn("imageset \"{}\" not defined in {}",
+        Log::error("imageset \"{}\" not defined in {}",
                   imageSetName, getIdPath());
         return;
     }
@@ -317,7 +317,7 @@ void SpriteDef::loadAnimation(XML::Node animationNode,
 
             if (index < 0)
             {
-                Log::info("No valid value for 'index'");
+                Log::error("No valid value for 'index'");
                 continue;
             }
 
@@ -325,7 +325,7 @@ void SpriteDef::loadAnimation(XML::Node animationNode,
 
             if (!img)
             {
-                Log::info("No image at index {}", index + variant_offset);
+                Log::error("No image at index {}", index + variant_offset);
                 continue;
             }
 
@@ -338,7 +338,7 @@ void SpriteDef::loadAnimation(XML::Node animationNode,
 
             if (start < 0 || end < 0)
             {
-                Log::info("No valid value for 'start' or 'end'");
+                Log::error("No valid value for 'start' or 'end'");
                 continue;
             }
 
@@ -348,7 +348,7 @@ void SpriteDef::loadAnimation(XML::Node animationNode,
 
                 if (!img)
                 {
-                    Log::info("No image at index {}", start + variant_offset);
+                    Log::error("No image at index {}", start + variant_offset);
                     break;
                 }
 
@@ -375,7 +375,7 @@ void SpriteDef::includeSprite(XML::Node includeNode)
 
     if (processedFiles.find(filename) != processedFiles.end())
     {
-        Log::info("Error, Tried to include {} which already is included.",
+        Log::warn("Tried to include {} which already is included.",
                   filename);
         return;
     }
@@ -386,7 +386,7 @@ void SpriteDef::includeSprite(XML::Node includeNode)
 
     if (!rootNode || rootNode.name() != "sprite")
     {
-        Log::info("Error, no sprite root node in {}", filename);
+        Log::error("Error, no sprite root node in {}", filename);
         return;
     }
 

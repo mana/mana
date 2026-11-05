@@ -32,8 +32,9 @@
 
 #include "net/net.h"
 
-#include "utils/xml.h"
+#include "utils/filesystem.h"
 #include "utils/path.h"
+#include "utils/xml.h"
 
 #include "configuration.h"
 #include "log.h"
@@ -69,14 +70,17 @@ namespace SettingsManager
         if (!loadFile("settings.xml"))
         {
             // fall back to loading certain known files for TMW compatibility
-            loadFile("paths.xml");
-            loadFile("items.xml");
-            loadFile("monsters.xml");
-            loadFile("npcs.xml");
-            loadFile("emotes.xml");
-            loadFile("status-effects.xml");
-            loadFile("itemcolors.xml");
-            loadFile("units.xml");
+            bool loaded = loadFile("paths.xml");
+            loaded |= loadFile("items.xml");
+            loaded |= loadFile("monsters.xml");
+            loaded |= loadFile("npcs.xml");
+            loaded |= loadFile("emotes.xml");
+            loaded |= loadFile("status-effects.xml");
+            loaded |= loadFile("itemcolors.xml");
+            loaded |= loadFile("units.xml");
+
+            if (!loaded)
+                Log::error("Failed to load any of the game data files");
         }
 
         deserialize(mOptions, paths);
@@ -163,6 +167,8 @@ namespace SettingsManager
                 // check if file property was given
                 if (!includeFile.empty())
                 {
+                    const bool optional = childNode.getBoolProperty("optional", false);
+
                     // check if we're not entering a loop
                     if (mIncludedFiles.find(includeFile) != mIncludedFiles.end())
                     {
@@ -170,13 +176,23 @@ namespace SettingsManager
                     }
                     else if (!loadFile(includeFile))
                     {
-                        Log::error("Failed to load {} included from {}",
-                                   includeFile, filename);
+                        // An optional include may be missing, but a file that
+                        // is present should load without errors.
+                        if (optional && !FS::exists(includeFile))
+                        {
+                            Log::info("Skipped missing optional include {} in {}",
+                                      includeFile, filename);
+                        }
+                        else
+                        {
+                            Log::error("Failed to load {} included from {}",
+                                       includeFile, filename);
+                        }
                     }
                 }
                 else
                 {
-                    Log::warn("<include> element without 'file' or 'name' attribute in {}", filename);
+                    Log::error("<include> element without 'file' or 'name' attribute in {}", filename);
                 }
             }
             else if (childNode.name() == "option")

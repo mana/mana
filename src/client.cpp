@@ -311,8 +311,11 @@ Client::Client(const Options &options):
     }
 
     // Add the main data directories to our PhysicsFS search path
-    if (!options.dataPath.empty())
-        ResourceManager::addToSearchPath(options.dataPath, false);
+    if (!options.dataPath.empty() &&
+        !ResourceManager::addToSearchPath(options.dataPath, false))
+    {
+        Log::error("Invalid data path: {}", options.dataPath);
+    }
 
     // Add the local data directory to PhysicsFS search path
     ResourceManager::addToSearchPath(mLocalDataDir, false);

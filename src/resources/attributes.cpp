@@ -240,21 +240,21 @@ namespace Attributes {
         int id = node.getProperty("id", 0);
         if (!id)
         {
-            Log::info("Attributes: Invalid or missing stat ID in "
+            Log::error("Attributes: Invalid or missing stat ID in "
                       DEFAULT_ATTRIBUTESDB_FILE "!");
             return;
         }
 
         if (attributes.find(id) != attributes.end())
         {
-            Log::info("Attributes: Redefinition of stat ID {}", id);
+            Log::warn("Attributes: Redefinition of stat ID {}", id);
         }
 
         std::string name = node.getProperty("name", "");
 
         if (name.empty())
         {
-            Log::info("Attributes: Invalid or missing stat name in "
+            Log::error("Attributes: Invalid or missing stat name in "
                       DEFAULT_ATTRIBUTESDB_FILE "!");
             return;
         }
@@ -280,7 +280,7 @@ namespace Attributes {
             {
                 if (name.empty())
                 {
-                    Log::info("Attribute modifier in attribute {}:{}: "
+                    Log::error("Attribute modifier in attribute {}:{}: "
                               "Empty name definition "
                               "on empty tag definition, skipping.",
                               a.id, a.name);
@@ -296,7 +296,7 @@ namespace Attributes {
              {
                 if (name.empty())
                 {
-                    Log::info("Attribute modifier in attribute {}:{}: "
+                    Log::error("Attribute modifier in attribute {}:{}: "
                               "Empty name definition "
                               "on empty effect definition, skipping.",
                               a.id, a.name);
@@ -344,7 +344,7 @@ namespace Attributes {
         if (averageValue > attributeMaximum || averageValue < attributeMinimum
             || creationPoints < 1)
         {
-            Log::info("Attributes: Character's point values make "
+            Log::error("Attributes: Character's point values make "
                       "the character's creation impossible. "
                       "Switch back to defaults.");
             creationPoints = DEFAULT_POINTS;

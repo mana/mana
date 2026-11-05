@@ -99,7 +99,7 @@ Map *MapReader::readMap(const std::string &filename)
     }
     else
     {
-        Log::info("Error while parsing map file ({})!", filename);
+        Log::error("Error while parsing map file ({})!", filename);
     }
 
     if (map)
@@ -120,7 +120,7 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
 
     if (tilew < 0 || tileh < 0)
     {
-        Log::info("MapReader: Warning: "
+        Log::error("MapReader: "
                   "Missing tilewidth or tileheight attributes for map: {}",
                   path);
         return nullptr;
@@ -183,7 +183,7 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
                     {
                         if (objName.empty())
                         {
-                            Log::info("   Warning: No particle file given");
+                            Log::warn("   Warning: No particle file given");
                             continue;
                         }
 
@@ -204,7 +204,7 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
                     }
                     else
                     {
-                        Log::info("   Warning: Unknown object type");
+                        Log::warn("   Warning: Unknown object type");
                     }
                 }
             }
@@ -334,7 +334,7 @@ static void readLayer(XML::Node node, Map *map)
             if (!compression.empty() && compression != "gzip"
                 && compression != "zlib")
             {
-                Log::warn("Only gzip or zlib layer "
+                Log::error("Only gzip or zlib layer "
                           "compression supported!");
                 return;
             }
@@ -542,7 +542,7 @@ static Tileset *readTileset(XML::Node node, const std::string &path,
                 }
                 else
                 {
-                    Log::warn("Failed to load tileset ({})", source);
+                    Log::error("Failed to load tileset ({})", source);
                 }
             }
         }

@@ -217,7 +217,7 @@ void ItemDB::loadSoundRef(ItemInfo &itemInfo, XML::Node node)
     }
     else
     {
-        Log::info("ItemDB: Ignoring unknown sound event '{}'",
+        Log::warn("ItemDB: Ignoring unknown sound event '{}'",
                   event);
     }
 }
@@ -252,14 +252,14 @@ void ItemDB::loadReplacement(ItemInfo &info, XML::Node replaceNode)
 
     if (sprite == SPRITE_UNKNOWN)
     {
-        Log::info("ItemDB: Invalid sprite name '{}' in replace tag",
+        Log::error("ItemDB: Invalid sprite name '{}' in replace tag",
                   spriteString);
         return;
     }
 
     if (direction == DIRECTION_UNKNOWN)
     {
-        Log::info("ItemDB: Invalid direction name '{}' in replace tag",
+        Log::error("ItemDB: Invalid direction name '{}' in replace tag",
                   directionString);
         return;
     }
@@ -296,7 +296,7 @@ template <class T>
 static void checkParameter(int id, const char *attribute, const T &value)
 {
     if (value == T())
-        Log::info("ItemDB: Missing {} attribute for item id {}!",
+        Log::warn("ItemDB: Missing {} attribute for item id {}!",
                   attribute, id);
 }
 
@@ -306,13 +306,13 @@ void ItemDB::loadCommonRef(ItemInfo &itemInfo, XML::Node node, const std::string
 
     if (!itemInfo.id)
     {
-        Log::info("ItemDB: Invalid or missing item Id in {}!", filename);
+        Log::error("ItemDB: Invalid or missing item Id in {}!", filename);
         return;
     }
 
     if (mItemInfos.find(itemInfo.id) != mItemInfos.end())
     {
-        Log::info("ItemDB: Redefinition of item Id {} in {}", itemInfo.id, filename);
+        Log::warn("ItemDB: Redefinition of item Id {} in {}", itemInfo.id, filename);
     }
 
     node.attribute("view", itemInfo.mView);
@@ -383,7 +383,7 @@ void ItemDB::addItem(ItemInfo *itemInfo)
         if (itr == mNamedItemInfos.end())
             mNamedItemInfos[temp] = itemInfo;
         else
-            Log::info("ItemDB: Duplicate name ({}) for item id {} found.",
+            Log::warn("ItemDB: Duplicate name ({}) for item id {} found.",
                       temp, itemInfo->id);
     }
 }
@@ -392,7 +392,7 @@ void ItemDB::checkItemInfo(ItemInfo &itemInfo)
 {
     if (!itemInfo.attackAction.empty())
         if (itemInfo.attackRange == 0)
-            Log::info("ItemDB: Missing attack range from weapon {}!",
+            Log::warn("ItemDB: Missing attack range from weapon {}!",
                       itemInfo.id);
 }
 
@@ -591,7 +591,7 @@ void ManaServItemDB::readItemNode(XML::Node node, const std::string &filename)
                     int duration = effectChild.getProperty("duration", 0);
                     if (attribute.empty() || !value)
                     {
-                        Log::warn("Incomplete modifier definition in {}, skipping.", filename);
+                        Log::error("Incomplete modifier definition in {}, skipping.", filename);
                         continue;
                     }
                     auto it = std::find(extraStats.cbegin(), extraStats.cend(), attribute);

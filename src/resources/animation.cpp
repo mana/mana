@@ -84,7 +84,7 @@ Animation Animation::fromXML(XML::Node node, const std::string &dyePalettes)
 
             if (index < 0)
             {
-                Log::info("No valid value for 'index'");
+                Log::error("No valid value for 'index'");
                 continue;
             }
 
@@ -92,7 +92,7 @@ Animation Animation::fromXML(XML::Node node, const std::string &dyePalettes)
 
             if (!img)
             {
-                Log::info("No image at index {}", index);
+                Log::error("No image at index {}", index);
                 continue;
             }
 
@@ -105,7 +105,7 @@ Animation Animation::fromXML(XML::Node node, const std::string &dyePalettes)
 
             if (start < 0 || end < 0)
             {
-                Log::info("No valid value for 'start' or 'end'");
+                Log::error("No valid value for 'start' or 'end'");
                 continue;
             }
 
@@ -115,7 +115,7 @@ Animation Animation::fromXML(XML::Node node, const std::string &dyePalettes)
 
                 if (!img)
                 {
-                    Log::info("No image at index {}", start);
+                    Log::error("No image at index {}", start);
                     continue;
                 }
 

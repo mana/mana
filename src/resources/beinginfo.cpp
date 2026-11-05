@@ -75,7 +75,7 @@ void BeingInfo::setTargetCursorSize(const std::string &size)
     const auto cursorSize = targetCursorSizeFromString(size);
     if (!cursorSize)
     {
-        Log::info("Unknown targetCursor value \"{}\" for {}",
+        Log::warn("Unknown targetCursor value \"{}\" for {}",
                   size, name);
     }
     targetCursorSize = cursorSize.value_or(ActorSprite::TC_MEDIUM);
@@ -86,7 +86,7 @@ void BeingInfo::setHoverCursor(const std::string &cursorName)
     const auto cursor = cursorFromString(cursorName);
     if (!cursor)
     {
-        Log::info("Unknown hoverCursor value \"{}\" for {}",
+        Log::warn("Unknown hoverCursor value \"{}\" for {}",
                   cursorName, name);
     }
     hoverCursor = cursor.value_or(Cursor::Pointer);

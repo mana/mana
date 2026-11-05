@@ -64,7 +64,7 @@ void readQuestVarNode(XML::Node node, const std::string &filename)
 
             if (effect.map.empty() || effect.npcId == 0 || effect.statusEffectId == 0 || effect.values.empty())
             {
-                Log::warn("effect node for var {} is missing required attributes", varId);
+                Log::error("effect node for var {} is missing required attributes", varId);
             }
         }
         else if (child.name() == "quest")
@@ -77,7 +77,7 @@ void readQuestVarNode(XML::Node node, const std::string &filename)
 
             if (state.incomplete.empty() && state.complete.empty())
             {
-                Log::warn("quest node for var {} ('{}') has neither 'complete' nor 'incomplete' values",
+                Log::error("quest node for var {} ('{}') has neither 'complete' nor 'incomplete' values",
                           varId, state.name);
                 continue;
             }

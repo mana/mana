@@ -23,13 +23,14 @@
 
 #include <SDL.h>
 
+#include <atomic>
 #include <fstream>
 #include <iostream>
 #include <sys/time.h>
 
 static std::ofstream logFile;
 static bool logToStandardOut = true;
-static int loggedErrors = 0;
+static std::atomic<int> loggedErrors{0};
 
 static const char *getLogPriorityPrefix(SDL_LogPriority priority)
 {
