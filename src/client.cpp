@@ -483,8 +483,7 @@ Client::~Client()
 
     ActorSprite::unload();
 
-    // Before config.write() since it writes the shortcuts to the config
-    delete itemShortcut;
+    // The emote shortcut manager copies its shortcuts to the config on deletion.
     delete emoteShortcut;
 
     delete gui;
@@ -505,6 +504,7 @@ Client::~Client()
     saveConfig();
 
     SDL_DelEventWatch(onAppEvent, this);
+    delete itemShortcut;
     mInstance = nullptr;
 }
 
@@ -1413,6 +1413,9 @@ void Client::toggleFullscreen()
 
 void Client::saveConfig()
 {
+    if (itemShortcut)
+        itemShortcut->save();
+
     XML::Writer writer(mConfigDir + "/client.xml");
     if (writer.isValid())
         serialize(writer, config);

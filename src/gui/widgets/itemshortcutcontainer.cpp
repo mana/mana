@@ -31,20 +31,61 @@
 #include "gui/inventorywindow.h"
 #include "gui/gui.h"
 #include "gui/itempopup.h"
+#include "gui/popupmenu.h"
+#include "gui/textdialog.h"
+#include "gui/textpopup.h"
+#include "gui/truetypefont.h"
 #include "gui/viewport.h"
 
 #include "resources/image.h"
 #include "resources/theme.h"
 
+#include "utils/gettext.h"
 #include "utils/stringutils.h"
+
+#include <guichan/actionevent.hpp>
+
+namespace
+{
+class ChatShortcutDialog final : public TextDialog
+{
+    public:
+        explicit ChatShortcutDialog(int index)
+            : TextDialog(_("Chat shortcut"),
+                         _("Enter a line to send to the active chat tab."))
+            , mIndex(index)
+        {
+            setText(itemShortcut->getSlot(index).text);
+        }
+
+        void action(const gcn::ActionEvent &event) override
+        {
+            if (event.getId() != "CANCEL" &&
+                !itemShortcut->setChat(mIndex, getText()))
+            {
+                setPrompt(_("Enter one nonempty line of chat."));
+                return;
+            }
+
+            TextDialog::action(event);
+        }
+
+    private:
+        int mIndex;
+};
+}
 
 ItemShortcutContainer::ItemShortcutContainer()
     : mItemPopup(new ItemPopup)
+    , mChatPopup(new TextPopup)
 {
-    mMaxItems = itemShortcut->getItemCount();
+    mMaxItems = itemShortcut->getSlotCount();
 }
 
-ItemShortcutContainer::~ItemShortcutContainer() = default;
+ItemShortcutContainer::~ItemShortcutContainer()
+{
+    delete mChatEditor;
+}
 
 void ItemShortcutContainer::draw(gcn::Graphics *graphics)
 {
@@ -75,11 +116,19 @@ void ItemShortcutContainer::draw(gcn::Graphics *graphics)
                     state.y + skin.padding + 2,
                     gcn::Graphics::LEFT);
 
-        const int itemId = itemShortcut->getItem(i);
-        if (itemId < 0)
+        const auto &slot = itemShortcut->getSlot(i);
+        if (slot.type == ItemShortcut::SlotType::Chat)
+        {
+            drawChatShortcutIcon(g,
+                                 state.x + mBoxWidth / 2,
+                                 state.y + mBoxHeight * 2 / 3,
+                                 isSlotDragged(i) ? 128 : 255);
+        }
+
+        if (slot.type != ItemShortcut::SlotType::Item)
             continue;
 
-        Item *item = getDisplayItem(itemId);
+        Item *item = getDisplayItem(slot.id);
         const bool isGhost = item->getQuantity() == 0;
         const float alpha = isGhost ? 0.25f : (isSlotDragged(i) ? 0.5f : 1.0f);
 
@@ -117,46 +166,87 @@ int ItemShortcutContainer::getSlotItemId(int index) const
 
 void ItemShortcutContainer::mouseDragged(gcn::MouseEvent &event)
 {
-    if (event.getButton() == gcn::MouseEvent::LEFT)
-    {
-        if (!gui->getActiveDrag() && mClickedIndex != -1)
-        {
-            const int itemId = itemShortcut->getItem(mClickedIndex);
-            if (itemId < 0)
-                return;
+    if (event.getButton() != gcn::MouseEvent::LEFT ||
+        gui->getActiveDrag() || mClickedIndex == -1)
+        return;
 
-            Item *item = getDisplayItem(itemId);
-            mItemPopup->setVisible(false);
-            gui->startDrag(Drag::fromItemShortcut(item, this, mClickedIndex));
-        }
+    const auto &slot = itemShortcut->getSlot(mClickedIndex);
+    if (slot.type == ItemShortcut::SlotType::Chat)
+    {
+        hideTooltips();
+        gui->startDrag(Drag::fromChatShortcut(this, mClickedIndex));
+    }
+    else if (slot.type == ItemShortcut::SlotType::Item)
+    {
+        hideTooltips();
+        gui->startDrag(Drag::fromItemShortcut(getDisplayItem(slot.id), this,
+                                             mClickedIndex));
     }
 }
 
 void ItemShortcutContainer::mousePressed(gcn::MouseEvent &event)
 {
-    mClickedIndex = getIndexFromGrid(event.getX(), event.getY());
-    if (mClickedIndex == -1)
+    const int index = getIndexFromGrid(event.getX(), event.getY());
+    if (index == -1)
         return;
 
     if (event.getButton() == gcn::MouseEvent::LEFT)
     {
-        // Stores the selected item if theirs one.
+        mClickedIndex = index;
         if (itemShortcut->isItemSelected() && inventoryWindow->isVisible())
         {
-            itemShortcut->setItem(mClickedIndex);
+            itemShortcut->setItem(index);
             itemShortcut->setItemSelected(-1);
             mClickedIndex = -1;
         }
     }
     else if (event.getButton() == gcn::MouseEvent::RIGHT)
     {
-        Item *item = PlayerInfo::getInventory()->
-                     findItem(itemShortcut->getItem(mClickedIndex));
-        if (!item)
-            return;
-
-        viewport->showPopup(nullptr, viewport->getMouseX(), viewport->getMouseY(), item);
+        mClickedIndex = -1;
+        int x, y;
+        getAbsolutePosition(x, y);
+        showSlotMenu(index, x + event.getX(), y + event.getY());
     }
+}
+
+void ItemShortcutContainer::showSlotMenu(int index, int x, int y)
+{
+    hideTooltips();
+
+    auto &menu = viewport->getPopupMenu();
+    menu.clear();
+
+    const auto &slot = itemShortcut->getSlot(index);
+    if (slot.type == ItemShortcut::SlotType::Item)
+    {
+        if (Item *item = PlayerInfo::getInventory()->findItem(slot.id))
+        {
+            menu.addItemActions(nullptr, item, true);
+            menu.addSeparator();
+        }
+    }
+
+    menu.addItem(slot.type == ItemShortcut::SlotType::Chat
+                     ? _("Edit chat shortcut...") : _("Set chat shortcut..."),
+                 [this, index] {
+        mChatEditor = new ChatShortcutDialog(index);
+        mChatEditor->addActionListener(this);
+    });
+
+    if (slot.type != ItemShortcut::SlotType::None)
+    {
+        menu.addItem(_("Clear shortcut"), [index] {
+            itemShortcut->removeSlot(index);
+        });
+    }
+
+    menu.showAt(x, y);
+}
+
+void ItemShortcutContainer::action(const gcn::ActionEvent &)
+{
+    // TextDialog schedules itself for deletion after notifying its listeners.
+    mChatEditor = nullptr;
 }
 
 void ItemShortcutContainer::mouseReleased(gcn::MouseEvent &event)
@@ -168,7 +258,7 @@ void ItemShortcutContainer::mouseReleased(gcn::MouseEvent &event)
 
         const int index = getIndexFromGrid(event.getX(), event.getY());
         if (index != -1 && mClickedIndex == index)
-            itemShortcut->useItem(index);
+            itemShortcut->useSlot(index);
 
         mClickedIndex = -1;
     }
@@ -176,67 +266,76 @@ void ItemShortcutContainer::mouseReleased(gcn::MouseEvent &event)
 
 void ItemShortcutContainer::removeSlot(int index)
 {
-    itemShortcut->removeItem(index);
+    itemShortcut->removeSlot(index);
 }
 
-/**
- * Handles dropping an item onto this shortcut container.
- *
- * If the drag originated from another shortcut slot, swaps or clears the
- * original slot accordingly.
- */
 bool ItemShortcutContainer::handleDrop(const Drag &drag, int absX, int absY)
 {
-    if (!drag.item)
-        return false;
-
     const int index = getIndexFromAbsolute(absX, absY);
     if (index == -1)
         return false;
 
-    const int itemId = drag.item->getId();
-    const int replacedItem = itemShortcut->getItem(index);
-    itemShortcut->setItem(index, itemId);
-
     if (drag.source == this)
     {
-        const int sourceIndex = drag.sourceIndex;
-        if (sourceIndex >= 0 && sourceIndex != index)
-            itemShortcut->setItem(sourceIndex, replacedItem);
+        if (drag.sourceIndex != index)
+            itemShortcut->swapSlots(drag.sourceIndex, index);
+        return true;
     }
 
+    if (!drag.item)
+        return false;
+
+    itemShortcut->setItem(index, drag.item->getId());
     return true;
 }
 
-// Show ItemTooltip
 void ItemShortcutContainer::mouseMoved(gcn::MouseEvent &event)
 {
-    if (Item *item = getItemAt(event.getX(), event.getY()))
+    hideTooltips();
+    const int index = getIndexFromGrid(event.getX(), event.getY());
+    if (index == -1 || gui->getActiveDrag())
+        return;
+
+    int x, y;
+    getAbsolutePosition(x, y);
+    x += event.getX();
+    y += event.getY();
+    const auto &slot = itemShortcut->getSlot(index);
+    if (slot.type == ItemShortcut::SlotType::Chat)
     {
-        mItemPopup->setItem(item->getInfo());
-        mItemPopup->position(viewport->getMouseX(), viewport->getMouseY());
+        const int screenWidth = graphics->getWidth();
+        mChatPopup->setMaxWidth(screenWidth);
+        const int textWidth = screenWidth - 2 * mChatPopup->getPadding();
+        const auto *font = static_cast<TrueTypeFont *>(mChatPopup->getFont());
+
+        std::string preview = slot.text;
+        if (font->getWidth(preview) > textWidth)
+        {
+            const std::string ellipsis = "…";
+            preview.resize(font->measureString(
+                    preview.c_str(), textWidth - font->getWidth(ellipsis)));
+            preview += ellipsis;
+        }
+
+        mChatPopup->show(x, y, _("Uses the active chat tab"), preview);
     }
-    else
+    else if (slot.type == ItemShortcut::SlotType::Item)
     {
-        mItemPopup->setVisible(false);
+        if (Item *item = PlayerInfo::getInventory()->findItem(slot.id))
+        {
+            mItemPopup->setItem(item->getInfo());
+            mItemPopup->position(x, y);
+        }
     }
 }
 
-Item *ItemShortcutContainer::getItemAt(int x, int y) const
-{
-    const int index = getIndexFromGrid(x, y);
-    if (index == -1)
-        return nullptr;
-
-    const int itemId = itemShortcut->getItem(index);
-    if (itemId < 0)
-        return nullptr;
-
-    return PlayerInfo::getInventory()->findItem(itemId);
-}
-
-// Hide ItemTooltip
 void ItemShortcutContainer::mouseExited(gcn::MouseEvent &event)
 {
+    hideTooltips();
+}
+
+void ItemShortcutContainer::hideTooltips()
+{
     mItemPopup->setVisible(false);
+    mChatPopup->setVisible(false);
 }

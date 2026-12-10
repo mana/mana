@@ -35,7 +35,7 @@ TextDialog::TextDialog(const std::string &title, const std::string &msg,
                        Window *parent, bool autoCompleteEnabled):
     Window(title, true, parent)
 {
-    gcn::Label *textLabel = new Label(msg);
+    mPromptLabel = new Label(msg);
     mOkButton = new Button(_("OK"), "OK", this);
     gcn::Button *cancelButton = new Button(_("Cancel"), "CANCEL", this);
 
@@ -46,12 +46,12 @@ TextDialog::TextDialog(const std::string &title, const std::string &msg,
 
     mTextField->addActionListener(this);
 
-    place(0, 0, textLabel, 4);
+    place(0, 0, mPromptLabel, 4);
     place(0, 1, mTextField, 4);
     place(2, 2, mOkButton);
     place(3, 2, cancelButton);
 
-    reflowLayout(textLabel->getWidth() + 20);
+    reflowLayout(mPromptLabel->getWidth() + 20);
 
     if (getParent())
     {
@@ -82,4 +82,15 @@ void TextDialog::action(const gcn::ActionEvent &event)
 const std::string &TextDialog::getText() const
 {
     return mTextField->getText();
+}
+
+void TextDialog::setText(const std::string &text)
+{
+    mTextField->setText(text);
+    mTextField->setCaretPosition(text.size());
+}
+
+void TextDialog::setPrompt(const std::string &message)
+{
+    mPromptLabel->setCaption(message);
 }

@@ -25,6 +25,7 @@
 
 #include <guichan/actionlistener.hpp>
 
+class Label;
 class TextField;
 
 /**
@@ -52,9 +53,14 @@ public:
 
     static bool isActive() { return instances > 0; }
 
+protected:
+    void setText(const std::string &text);
+    void setPrompt(const std::string &message);
+
 private:
     static int instances;
 
+    Label *mPromptLabel;
     TextField *mTextField;
     gcn::Button *mOkButton;
 };

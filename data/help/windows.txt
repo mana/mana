@@ -10,3 +10,7 @@ then click on the box in the shortcut-window which should be associated with
 the item. To reorder items within the shortcut-window simply click and drag
 them between the boxes. To remove items you simply drag them outside of the
 window and drop them.
+
+To save a chat line, right-click a shortcut slot and choose Set chat
+shortcut. Click the slot or press its key to send the line in the selected
+chat tab. Right-click the slot again to edit or clear it.
