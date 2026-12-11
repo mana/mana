@@ -10,10 +10,12 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install dependencies
-        # gettext is keg-only, so its tools are exposed explicitly
+        # Expose the keg-only gettext tools and the readline metadata needed by
+        # FluidSynth (an SDL2_mixer dependency).
         run: |
-          brew install enet guichan physfs sdl2 sdl2_image sdl2_mixer sdl2_net sdl2_ttf gettext
+          brew install enet guichan physfs sdl2 sdl2_image sdl2_mixer sdl2_net sdl2_ttf gettext readline
           echo "$(brew --prefix)/opt/gettext/bin" >> "$GITHUB_PATH"
+          echo "PKG_CONFIG_PATH=$(brew --prefix readline)/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
 
       - name: Configure
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release
