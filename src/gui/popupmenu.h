@@ -60,4 +60,8 @@ class PopupMenu : public Menu
          */
         void showPopup(Window *parent, int x, int y, Item *item,
                        bool isInventory, bool canDrop = true);
+
+        /** Adds item actions to a menu that will also have other actions. */
+        void addItemActions(Window *parent, Item *item,
+                            bool isInventory, bool canDrop = true);
 };

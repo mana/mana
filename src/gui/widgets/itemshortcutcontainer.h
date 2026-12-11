@@ -24,21 +24,22 @@
 #include "gui/dragndrop.h"
 #include "gui/widgets/shortcutcontainer.h"
 
-#include <guichan/mouselistener.hpp>
+#include <guichan/actionlistener.hpp>
 
 #include <memory>
 
-class Image;
-class Item;
 class ItemPopup;
+class TextDialog;
+class TextPopup;
 
 /**
- * An item shortcut container. Used to quickly use items.
+ * Shows the slots used to quickly use items and send chat lines.
  *
  * \ingroup GUI
  */
 class ItemShortcutContainer : public ShortcutContainer
                             , public DragTarget
+                            , private gcn::ActionListener
 {
     public:
         ItemShortcutContainer();
@@ -71,10 +72,14 @@ class ItemShortcutContainer : public ShortcutContainer
         int getSlotItemId(int index) const override;
         void removeSlot(int index) override;
 
+        void action(const gcn::ActionEvent &event) override;
         void mouseExited(gcn::MouseEvent &event) override;
         void mouseMoved(gcn::MouseEvent &event) override;
 
-        Item *getItemAt(int x, int y) const;
+        void showSlotMenu(int index, int x, int y);
+        void hideTooltips();
 
         std::unique_ptr<ItemPopup> mItemPopup;
+        std::unique_ptr<TextPopup> mChatPopup;
+        TextDialog *mChatEditor = nullptr;
 };

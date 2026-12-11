@@ -60,7 +60,8 @@ struct Drag
         Equipment,
         Outfit,
         ItemShortcut,
-        EmoteShortcut
+        EmoteShortcut,
+        ChatShortcut
     };
 
     Drag() = default;
@@ -77,6 +78,11 @@ struct Drag
                                  int sourceIndex)
     {
         return { SourceType::ItemShortcut, item, source, sourceIndex };
+    }
+
+    static Drag fromChatShortcut(DragSource *source, int sourceIndex)
+    {
+        return { SourceType::ChatShortcut, nullptr, source, sourceIndex };
     }
 
     static Drag fromEquipment(Item *item, DragSource *source, int sourceIndex)
@@ -108,3 +114,6 @@ struct Drag
     DragSource *source = nullptr;
     int sourceIndex = -1;
 };
+
+/** Draws the chat shortcut icon centered on the given point. */
+void drawChatShortcutIcon(Graphics *graphics, int x, int y, int alpha = 255);

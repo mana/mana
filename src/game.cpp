@@ -602,8 +602,10 @@ bool Game::keyDownEvent(SDL_KeyboardEvent &event)
             {
                 if (tKey == i)
                 {
-                    itemShortcut->useItem(
-                        i - KeyboardConfig::KEY_SHORTCUT_1);
+                    const int index = i - KeyboardConfig::KEY_SHORTCUT_1;
+                    const auto type = itemShortcut->getSlot(index).type;
+                    if (!event.repeat || type != ItemShortcut::SlotType::Chat)
+                        itemShortcut->useSlot(index);
                     return true;
                 }
             }
