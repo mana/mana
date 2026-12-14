@@ -138,13 +138,22 @@ Resource *Image::load(SDL_RWops *rw, const Dye &dye)
     }
 
     auto *pixels = static_cast<SDL_Color *>(surf->pixels);
-    for (SDL_Color *p_end = pixels + static_cast<ptrdiff_t>(surf->w * surf->h);
-         pixels != p_end; ++pixels) {
-        if (!pixels->a)
+    auto count = static_cast<std::size_t>(surf->w) * surf->h;
+    for (; count >= 8; pixels += 8, count -= 8)
+    {
+        // Sprite sheets often contain large fully transparent areas.
+        if (!(pixels[0].a | pixels[1].a | pixels[2].a | pixels[3].a |
+              pixels[4].a | pixels[5].a | pixels[6].a | pixels[7].a))
             continue;
 
-        dye.update(*pixels);
+        for (int i = 0; i < 8; ++i)
+            if (pixels[i].a)
+                dye.update(pixels[i]);
     }
+
+    for (std::size_t i = 0; i < count; ++i)
+        if (pixels[i].a)
+            dye.update(pixels[i]);
 
     Image *image = load(surf);
     SDL_FreeSurface(surf);
