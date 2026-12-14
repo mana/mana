@@ -34,6 +34,7 @@
 #include "utils/stringutils.h"
 #include "utils/zlib.h"
 
+#include <charconv>
 #include <iostream>
 
 static void readProperties(XML::Node node, Properties* props);
@@ -415,24 +416,28 @@ static void readLayer(XML::Node node, Map *map)
             const auto data = childNode.textContent();
             if (data.empty())
             {
-                Log::error("CSV layer data is empty!");
+                Log::error("CSV layer data is empty");
                 continue;
             }
 
             auto *pos = data.data();
+            const auto *end = pos + data.size();
 
             for (;;)
             {
-                // Try to parse the next number at 'pos'
-                errno = 0;
-                char *end;
-                unsigned gid = strtol(pos, &end, 10);
-                if (pos == end) // No number found
-                    break;
+                while (pos != end && *pos <= ' ')
+                    ++pos;
 
-                if (errno == ERANGE)
+                unsigned gid;
+                const auto result = std::from_chars(pos, end, gid);
+                if (result.ec == std::errc::result_out_of_range)
                 {
-                    Log::error("Range error in tile layer data!");
+                    Log::error("Range error in tile layer data");
+                    break;
+                }
+                if (result.ec != std::errc())
+                {
+                    Log::error("Expected a tile ID in CSV layer data");
                     break;
                 }
 
@@ -448,11 +453,12 @@ static void readLayer(XML::Node node, Map *map)
                         break;
                 }
 
-                // Skip the comma, or break if we're done
-                pos = strchr(end, ',');
-                if (!pos)
+                pos = result.ptr;
+                while (pos != end && *pos <= ' ')
+                    ++pos;
+                if (pos == end || *pos != ',')
                 {
-                    Log::error("CSV layer data too short!");
+                    Log::error("Expected a comma in CSV layer data");
                     break;
                 }
                 ++pos;
