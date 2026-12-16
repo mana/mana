@@ -580,6 +580,13 @@ bool Game::keyDownEvent(SDL_KeyboardEvent &event)
             return true;
         }
 
+        // Unfocus chat window.
+        if (chatWindow->isInputFocused())
+        {
+            gui->getFocusHandler()->focusNone();
+            return true;
+        }
+
         // Otherwise, show the quit confirmation dialog.
         quitDialog = new QuitDialog(&quitDialog);
         quitDialog->requestMoveToTop();
