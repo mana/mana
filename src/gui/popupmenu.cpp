@@ -221,8 +221,15 @@ void PopupMenu::showPopup(int x, int y, FloorItem *floorItem)
 void PopupMenu::showPopup(Window *parent, int x, int y, Item *item,
                           bool isInventory, bool canDrop)
 {
-    assert(item);
     clear();
+    addItemActions(parent, item, isInventory, canDrop);
+    showAt(x, y);
+}
+
+void PopupMenu::addItemActions(Window *parent, Item *item,
+                               bool isInventory, bool canDrop)
+{
+    assert(item);
 
     if (isInventory)
     {
@@ -288,6 +295,4 @@ void PopupMenu::showPopup(Window *parent, int x, int y, Item *item,
     addItem(_("Add to chat"), [item] {
         chatWindow->addItemText(item->getInfo().name);
     });
-
-    showAt(x, y);
 }

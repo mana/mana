@@ -205,18 +205,6 @@ void TextField::keyPressed(gcn::KeyEvent &keyEvent)
         } break;
 
         case Key::ENTER:
-            if (mHistory)
-            {
-                // If the input is different from previous, put it in the history
-                if (!getText().empty() && (mHistory->empty() ||
-                    !mHistory->matchesLastEntry(getText())))
-                {
-                    mHistory->addEntry(getText());
-                }
-
-                mHistory->toEnd();
-            }
-
             distributeActionEvent();
             break;
 
