@@ -221,9 +221,19 @@ Client::Client(const Options &options):
         }
     }
 
-    initRootDir();
-    initHomeDir();
-    initConfiguration();
+    if (!options.validate)
+    {
+        initRootDir();
+        initHomeDir();
+        initConfiguration();
+        initScreenshotDir();
+
+        chatLogger = new ChatLogger;
+        if (options.chatLogDir.empty())
+            chatLogger->setLogDir(mLocalDataDir + "/logs/");
+        else
+            chatLogger->setLogDir(options.chatLogDir);
+    }
 
     // Apply the configured language override, if any. This needs to happen
     // before any translated strings are used.
@@ -241,14 +251,6 @@ Client::Client(const Options &options):
     Log::info("{}", FULL_VERSION);
 
     logLanguageSetup();
-
-    chatLogger = new ChatLogger;
-    if (options.chatLogDir.empty())
-        chatLogger->setLogDir(mLocalDataDir + "/logs/");
-    else
-        chatLogger->setLogDir(options.chatLogDir);
-
-    initScreenshotDir();
 
     SDL_SetHint(SDL_HINT_APP_NAME,
                 branding.name().c_str());
@@ -272,7 +274,7 @@ Client::Client(const Options &options):
     // lifecycle events on mobile, where the event loop blocks in background.
     SDL_AddEventWatch(onAppEvent, this);
 
-    if (!FS::setWriteDir(mLocalDataDir))
+    if (!options.validate && !FS::setWriteDir(mLocalDataDir))
     {
         Log::critical("{} couldn't be set as write directory! "
                       "Exiting.", mLocalDataDir);
@@ -317,8 +319,9 @@ Client::Client(const Options &options):
         Log::error("Invalid data path: {}", options.dataPath);
     }
 
-    // Add the local data directory to PhysicsFS search path
-    ResourceManager::addToSearchPath(mLocalDataDir, false);
+    // Local overrides must not mask missing or broken files during validation.
+    if (!options.validate)
+        ResourceManager::addToSearchPath(mLocalDataDir, false);
 
     // Fail early when the client data files cannot be found.
     auto themes = Theme::getAvailableThemes();
@@ -387,7 +390,7 @@ Client::Client(const Options &options):
     // Initialize sound engine
     try
     {
-        if (config.sound)
+        if (!options.validate && config.sound)
             sound.init();
 
         sound.setSfxVolume(config.sfxVolume);
@@ -453,19 +456,20 @@ Client::Client(const Options &options):
         {
             Net::connectToServer(mCurrentServer);
 
-            auto *offlineHandler = static_cast<OfflineHandler*>(Net::getGameHandler());
-
-            // Always load the saved state, so that the inventory is kept even
-            // when starting on a different map.
-            const bool loadedState = offlineHandler->loadSavedState();
-
-            if (!mOptions.loadMap.empty())
-                offlineHandler->setMap(mOptions.loadMap);
-            else if (!loadedState && !mOptions.validate)
+            if (!mOptions.validate)
             {
-                errorMessage = _("No saved offline state found. "
-                                 "Use --load-map to specify a map.");
-                mState = State::Error;
+                auto *offlineHandler = static_cast<OfflineHandler*>(Net::getGameHandler());
+
+                // Keep the saved inventory even when starting on another map.
+                const bool loadedState = offlineHandler->loadSavedState();
+                if (!mOptions.loadMap.empty())
+                    offlineHandler->setMap(mOptions.loadMap);
+                else if (!loadedState)
+                {
+                    errorMessage = _("No saved offline state found. "
+                                     "Use --load-map to specify a map.");
+                    mState = State::Error;
+                }
             }
 
             if (mState != State::Error)
@@ -1433,6 +1437,9 @@ void Client::toggleFullscreen()
 
 void Client::saveConfig()
 {
+    if (mOptions.validate)
+        return;
+
     XML::Writer writer(mConfigDir + "/client.xml");
     if (writer.isValid())
         serialize(writer, config);

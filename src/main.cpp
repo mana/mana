@@ -192,6 +192,7 @@ static void parseOptions(int argc, char *argv[], Client::Options &options)
     if (options.validate)
     {
         options.serverType = ServerType::Offline;
+        options.noOpenGL = true;
 
         // Log to stdout so that any errors are readily visible
         if (options.logFile.empty())
