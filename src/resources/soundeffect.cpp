@@ -36,7 +36,7 @@ SoundEffect *SoundEffect::load(SDL_RWops *rw)
         return new SoundEffect(soundEffect);
     }
 
-    Log::error("Error, failed to load sound effect: {}", Mix_GetError());
+    Log::error("Failed to load sound effect: {}", Mix_GetError());
     return nullptr;
 }
 

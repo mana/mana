@@ -532,7 +532,7 @@ int Client::exec()
     {
         if (const int errors = Log::errorCount())
         {
-            Log::info("Validation failed with {} errors", errors);
+            Log::info("Validation failed with {} {}", errors, errors == 1 ? "error" : "errors");
             return 1;
         }
         Log::info("Validation completed without errors");

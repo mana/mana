@@ -102,7 +102,7 @@ Resource *Image::load(SDL_RWops *rw)
 
     if (!tmpImage)
     {
-        Log::error("Error, image load failed: {}", IMG_GetError());
+        Log::error("Failed to load image: {}", IMG_GetError());
         return nullptr;
     }
 
@@ -118,7 +118,7 @@ Resource *Image::load(SDL_RWops *rw, const Dye &dye)
 
     if (!surf)
     {
-        Log::error("Error, image load failed: {}", IMG_GetError());
+        Log::error("Failed to load image: {}", IMG_GetError());
         return nullptr;
     }
 
@@ -131,7 +131,7 @@ Resource *Image::load(SDL_RWops *rw, const Dye &dye)
         SDL_FreeSurface(surf);
         if (!convertedSurf)
         {
-            Log::error("Error, image convert failed: {}", SDL_GetError());
+            Log::error("Failed to convert image: {}", SDL_GetError());
             return nullptr;
         }
         surf = convertedSurf;
@@ -247,7 +247,7 @@ Image *Image::_GLload(SDL_Surface *image)
 
         if (!image)
         {
-            Log::error("Error, image convert failed: out of memory");
+            Log::error("Failed to convert image: out of memory");
             return nullptr;
         }
 

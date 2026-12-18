@@ -66,8 +66,7 @@ DyePalette::DyePalette(const std::string &description, bool withAlpha) :
             }
             else
             {
-                Log::error("Error, invalid embedded palette: {}",
-                          description);
+                Log::error("Invalid embedded palette: {}", description);
                 return;
             }
 
@@ -103,7 +102,7 @@ DyePalette::DyePalette(const std::string &description, bool withAlpha) :
         ++pos;
     }
 
-    Log::error("Error, invalid embedded palette: {}", description);
+    Log::error("Invalid embedded palette: {}", description);
 }
 
 void DyePalette::computeColor(int intensity, SDL_Color &color) const
@@ -254,13 +253,13 @@ Dye::Dye(const std::string &description)
                 ++next_pos;
                 continue;
             }
-            Log::error("Error, invalid dye: {}", description);
+            Log::error("Invalid dye: {}", description);
             return;
         }
 
         if (i < 0)
         {
-            Log::error("Error, invalid dye: {}", description);
+            Log::error("Invalid dye: {}", description);
             return;
         }
         mDyePalettes[i] = std::make_unique<DyePalette>(
@@ -362,7 +361,7 @@ void Dye::instantiate(std::string &target, const std::string &palettes)
         }
         else
         {
-            Log::error("Error, invalid dye placeholder: {}", target);
+            Log::error("Invalid dye placeholder: {}", target);
             return;
         }
 

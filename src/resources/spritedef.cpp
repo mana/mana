@@ -120,7 +120,7 @@ SpriteDef *SpriteDef::load(const std::string &animationFile, int variant)
 
     if (!rootNode || rootNode.name() != "sprite")
     {
-        Log::error("Error, failed to parse {}", animationFile);
+        Log::error("Failed to parse {}", animationFile);
 
         std::string errorFile = paths.sprites + paths.spriteErrorFile;
         if (animationFile != errorFile)
@@ -386,7 +386,7 @@ void SpriteDef::includeSprite(XML::Node includeNode)
 
     if (!rootNode || rootNode.name() != "sprite")
     {
-        Log::error("Error, no sprite root node in {}", filename);
+        Log::error("No sprite root node in {}", filename);
         return;
     }
 

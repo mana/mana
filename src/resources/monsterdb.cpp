@@ -111,11 +111,8 @@ void MonsterDB::readMonsterNode(XML::Node node, const std::string &filename)
             }
             else
             {
-                Log::warn("MonsterDB: Warning, sound effect {} for "
-                          "unknown event {} of monster {} in {}",
-                          soundFile, event,
-                          currentInfo->name,
-                          filename);
+                Log::debug("MonsterDB: Ignoring sound {} for unsupported event {} "
+                           "of monster {} in {}", soundFile, event, currentInfo->name, filename);
             }
         }
         else if (spriteNode.name() == "attack")

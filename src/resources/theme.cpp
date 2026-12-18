@@ -234,8 +234,7 @@ Theme::Theme(const ThemeInfo &themeInfo)
 
     if (mPalettes.empty())
     {
-        Log::error("Error, theme did not define any palettes: {}",
-                  themeInfo.getPath());
+        Log::error("Theme did not define any palettes: {}", themeInfo.getPath());
 
         // Avoid crashing
         mPalettes.emplace_back(THEME_COLORS_END);
@@ -730,7 +729,7 @@ inline bool fromString(const char *str, gcn::Color &value)
     if (strlen(str) < 7 || str[0] != '#')
     {
     error:
-        Log::error("Error, invalid theme color palette: {}", str);
+        Log::error("Invalid theme color palette: {}", str);
         value = gcn::Color(0, 0, 0);
         return false;
     }

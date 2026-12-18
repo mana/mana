@@ -41,7 +41,7 @@ static AbilityInfo::TargetMode targetModeFromString(const std::string& str)
     if (str == "direction")
         return AbilityInfo::TARGET_DIRECTION;
 
-    Log::warn("AbilityDB: Warning, unknown target mode \"{}\"", str );
+    Log::warn("AbilityDB: Unknown target mode \"{}\"", str);
     return AbilityInfo::TARGET_BEING;
 }
 

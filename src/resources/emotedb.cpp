@@ -68,7 +68,7 @@ void EmoteDB::readEmoteNode(XML::Node node, const std::string &filename)
 
     if (emote.effectId == -1)
     {
-        Log::warn("Emote Database: Warning: Emote {} has no attached effect in {}!",
+        Log::warn("Emote Database: Emote {} has no attached effect in {}!",
                   emote.name, filename);
         return;
     }
@@ -90,8 +90,8 @@ void EmoteDB::readEmoteNode(XML::Node node, const std::string &filename)
 
     if (!emote.is || emote.is->size() == 0)
     {
-        Log::error("Emote Database: Error loading imageset for emote {} in {}",
-                  emote.name, filename);
+        Log::error("Emote Database: Failed to load imageset {} for emote {} in {}",
+                   imageName, emote.name, filename);
         return;
     }
 

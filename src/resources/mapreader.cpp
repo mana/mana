@@ -99,7 +99,7 @@ Map *MapReader::readMap(const std::string &filename)
     }
     else
     {
-        Log::error("Error while parsing map file ({})!", filename);
+        Log::error("Failed to parse map file {}", filename);
     }
 
     if (map)
@@ -183,7 +183,7 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
                     {
                         if (objName.empty())
                         {
-                            Log::warn("   Warning: No particle file given");
+                            Log::warn("No particle file given");
                             continue;
                         }
 
@@ -204,7 +204,7 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
                     }
                     else
                     {
-                        Log::warn("   Warning: Unknown object type");
+                        Log::debug("Ignoring unsupported object type {}", objType);
                     }
                 }
             }

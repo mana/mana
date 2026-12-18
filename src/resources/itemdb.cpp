@@ -217,8 +217,7 @@ void ItemDB::loadSoundRef(ItemInfo &itemInfo, XML::Node node)
     }
     else
     {
-        Log::warn("ItemDB: Ignoring unknown sound event '{}'",
-                  event);
+        Log::debug("ItemDB: Ignoring unsupported sound event '{}'", event);
     }
 }
 
