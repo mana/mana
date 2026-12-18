@@ -66,18 +66,28 @@ namespace SettingsManager
         StatusEffectDB::init();
         Units::init();
 
-        // load stuff from settings
-        if (!loadFile("settings.xml"))
+        if (FS::exists("settings.xml"))
+        {
+            loadFile("settings.xml");
+        }
+        else
         {
             // fall back to loading certain known files for TMW compatibility
-            bool loaded = loadFile("paths.xml");
-            loaded |= loadFile("items.xml");
-            loaded |= loadFile("monsters.xml");
-            loaded |= loadFile("npcs.xml");
-            loaded |= loadFile("emotes.xml");
-            loaded |= loadFile("status-effects.xml");
-            loaded |= loadFile("itemcolors.xml");
-            loaded |= loadFile("units.xml");
+            bool loaded = false;
+            for (const char *file : {
+                "paths.xml",
+                "items.xml",
+                "monsters.xml",
+                "npcs.xml",
+                "emotes.xml",
+                "status-effects.xml",
+                "itemcolors.xml",
+                "units.xml",
+            })
+            {
+                if (FS::exists(file))
+                    loaded |= loadFile(file);
+            }
 
             if (!loaded)
                 Log::error("Failed to load any of the game data files");
@@ -121,20 +131,21 @@ namespace SettingsManager
      */
     static bool loadFile(const std::string &filename)
     {
-        Log::info("Loading game settings from {}", filename);
+        Log::debug("Loading game settings from {}", filename);
 
         XML::Document doc(filename);
         XML::Node node = doc.rootNode();
 
-        // add file to include set
-        mIncludedFiles.insert(filename);
+        if (!node)
+            return false;
 
-        // FIXME: check root node's name when bjorn decides it's time
-        if (!node /*|| node.name() != "settings" */)
+        if (filename == "settings.xml" && node.name() != "settings")
         {
-            Log::info("Settings Manager: {} is not a valid settings file!", filename);
+            Log::error("Expected <settings> as the root of settings.xml, got <{}>", node.name());
             return false;
         }
+
+        mIncludedFiles.insert(filename);
 
         if (node.name() == "monsters")
         {
@@ -149,7 +160,6 @@ namespace SettingsManager
         {
             if (childNode.name() == "include")
             {
-                // include an other file
                 std::string includeFile = childNode.getProperty("file", std::string());
 
                 if (!includeFile.empty())
@@ -164,35 +174,22 @@ namespace SettingsManager
                     includeFile = childNode.getProperty("name", std::string());
                 }
 
-                // check if file property was given
-                if (!includeFile.empty())
+                if (includeFile.empty())
                 {
-                    const bool optional = childNode.getBoolProperty("optional", false);
-
-                    // check if we're not entering a loop
-                    if (mIncludedFiles.find(includeFile) != mIncludedFiles.end())
-                    {
-                        Log::warn("Circular include loop detecting while including {} from {}", includeFile, filename);
-                    }
-                    else if (!loadFile(includeFile))
-                    {
-                        // An optional include may be missing, but a file that
-                        // is present should load without errors.
-                        if (optional && !FS::exists(includeFile))
-                        {
-                            Log::info("Skipped missing optional include {} in {}",
-                                      includeFile, filename);
-                        }
-                        else
-                        {
-                            Log::error("Failed to load {} included from {}",
-                                       includeFile, filename);
-                        }
-                    }
+                    Log::error("<include> element without 'file' or 'name' attribute in {}", filename);
+                }
+                else if (mIncludedFiles.find(includeFile) != mIncludedFiles.end())
+                {
+                    Log::error("Circular include of {} from {}", includeFile, filename);
+                }
+                else if (!FS::exists(includeFile))
+                {
+                    if (!childNode.getBoolProperty("optional", false))
+                        Log::error("Missing {} included from {}", includeFile, filename);
                 }
                 else
                 {
-                    Log::error("<include> element without 'file' or 'name' attribute in {}", filename);
+                    loadFile(includeFile);
                 }
             }
             else if (childNode.name() == "option")

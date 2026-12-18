@@ -27,11 +27,14 @@
 
 #include "utils/filesystem.h"
 
+#include <string_view>
+
 namespace XML
 {
     struct XMLContext
     {
         std::string file;
+        bool reportedError = false;
     };
 
 #if LIBXML_VERSION >= 21200
@@ -42,15 +45,17 @@ namespace XML
     {
         auto *context = static_cast<XMLContext*>(ctx);
 
-        if (context)
-            Log::error("Error in XML file '{}' on line {}",
-                       context->file, error->line);
-        else
-            Log::error("Error in unknown XML file on line {}",
-                       error->line);
+        const bool warning = error->level == XML_ERR_WARNING;
+        if (context && !warning)
+            context->reportedError = true;
 
-        if (error->message)
-            Log::info("{}", error->message);
+        std::string_view message = error->message ? error->message : "XML parse error";
+        if (!message.empty() && message.back() == '\n')
+            message.remove_suffix(1);
+
+        Log::message(warning ? Log::Priority::Warn : Log::Priority::Error,
+                     fmt::format("{}:{}: {}", context ? context->file : "XML",
+                                 error->line, message));
 
         // No need to keep errors around
         xmlCtxtResetLastError(error->ctxt);
@@ -76,8 +81,12 @@ namespace XML
             mDoc = xmlParseMemory(data, size);
             SDL_free(data);
 
-            if (!mDoc)
-                Log::error("Error parsing XML file {}", filename);
+            if (!mDoc && !ctx.reportedError)
+                Log::error("Failed to parse XML file {}", filename);
+        }
+        else if (useResman && FS::exists(filename))
+        {
+            Log::error("Failed to read {}: {}", filename, SDL_GetError());
         }
         else
         {

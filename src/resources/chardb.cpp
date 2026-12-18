@@ -23,6 +23,7 @@
 
 #include "log.h"
 
+#include "utils/filesystem.h"
 #include "utils/xml.h"
 
 namespace
@@ -49,12 +50,18 @@ void CharDB::load()
     if (mLoaded)
         unload();
 
+    if (!FS::exists("charcreation.xml"))
+        return;
+
     XML::Document doc("charcreation.xml");
     XML::Node root = doc.rootNode();
 
-    if (!root || root.name() != "chars")
+    if (!root)
+        return;
+
+    if (root.name() != "chars")
     {
-        Log::info("CharDB: Failed to parse charcreation.xml.");
+        Log::error("Expected <chars> as the root of charcreation.xml, got <{}>", root.name());
         return;
     }
 
