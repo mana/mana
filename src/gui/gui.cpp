@@ -128,14 +128,8 @@ Gui::Gui(Graphics *graphics, std::vector<ThemeInfo> themes,
                       "': " + e.getMessage());
     }
 
-    loadCustomCursors();
-    loadSystemCursors();
-
     gcn::Widget::setGlobalFont(mGuiFont);
     addGlobalKeyListener(this);
-
-    // Initialize mouse cursor and listen for changes to the option
-    setUseCustomCursor(config.customCursor);
 
     listen(Event::ConfigChannel);
 }
@@ -213,7 +207,7 @@ bool Gui::videoResized(int width, int height)
 
     TrueTypeFont::updateFontScale(graphicsScale);
 
-    if (mCustomCursorScale != userScale)
+    if (!mSystemMouseCursors.empty() && mCustomCursorScale != userScale)
     {
         mCustomCursorScale = userScale;
         loadCustomCursors();
@@ -230,6 +224,13 @@ bool Gui::videoResized(int width, int height)
     top->setSize(width, height);
     top->adjustAfterResize(oldWidth, oldHeight);
     return true;
+}
+
+void Gui::initCursors()
+{
+    loadCustomCursors();
+    loadSystemCursors();
+    setUseCustomCursor(config.customCursor);
 }
 
 void Gui::setUseCustomCursor(bool customCursor)
@@ -259,7 +260,7 @@ void Gui::updateCursor()
 {
     if (mCustomCursor && !mCustomMouseCursors.empty())
         SDL_SetCursor(mCustomMouseCursors[static_cast<int>(mCursorType)]);
-    else
+    else if (!mSystemMouseCursors.empty())
         SDL_SetCursor(mSystemMouseCursors[static_cast<int>(mCursorType)]);
 }
 

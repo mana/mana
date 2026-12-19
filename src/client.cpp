@@ -390,6 +390,8 @@ Client::Client(const Options &options):
     emoteShortcut = new EmoteShortcut;
 
     gui = new Gui(graphics, std::move(themes), Theme::prepareThemePath());
+    if (!options.validate)
+        gui->initCursors();
 
     // Initialize sound engine
     if (config.sound && !options.validate)

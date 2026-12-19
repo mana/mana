@@ -122,6 +122,8 @@ class Gui final : public gcn::Gui,
         gcn::Font *getInfoParticleFont() const
         { return mInfoParticleFont; }
 
+        void initCursors();
+
         /**
          * Sets whether a custom cursor should be rendered.
          */
