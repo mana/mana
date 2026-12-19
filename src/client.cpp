@@ -388,21 +388,12 @@ Client::Client(const Options &options):
     gui = new Gui(graphics, std::move(themes), Theme::prepareThemePath());
 
     // Initialize sound engine
-    try
-    {
-        if (!options.validate && config.sound)
-            sound.init();
+    if (config.sound && !options.validate)
+        sound.init();
 
-        sound.setSfxVolume(config.sfxVolume);
-        sound.setNotificationsVolume(config.notificationsVolume);
-        sound.setMusicVolume(config.musicVolume);
-    }
-    catch (const char *err)
-    {
-        mState = State::Error;
-        errorMessage = err;
-        Log::warn("{}", err);
-    }
+    sound.setSfxVolume(config.sfxVolume);
+    sound.setNotificationsVolume(config.notificationsVolume);
+    sound.setMusicVolume(config.musicVolume);
 
     // Initialize keyboard
     keyboard.init();
@@ -444,36 +435,31 @@ Client::Client(const Options &options):
     if (loginData.username.empty() && config.remember)
         loginData.username = config.username;
 
-    if (mState != State::Error)
+    // If a server was passed on the command line, or branding
+    // provides a server and a blank server list, we skip the
+    // server selection dialog.
+    mState = mCurrentServer.isValid() ? State::ConnectServer
+                                      : State::ChooseServer;
+
+    if (mCurrentServer.type == ServerType::Offline)
     {
-        // If a server was passed on the command line, or branding
-        // provides a server and a blank server list, we skip the
-        // server selection dialog.
-        mState = mCurrentServer.isValid() ? State::ConnectServer
-                                          : State::ChooseServer;
+        Net::connectToServer(mCurrentServer);
+        mState = State::LoadData;
 
-        if (mCurrentServer.type == ServerType::Offline)
+        if (!mOptions.validate)
         {
-            Net::connectToServer(mCurrentServer);
+            auto *offlineHandler = static_cast<OfflineHandler*>(Net::getGameHandler());
 
-            if (!mOptions.validate)
+            // Keep the saved inventory even when starting on another map.
+            const bool loadedState = offlineHandler->loadSavedState();
+            if (!mOptions.loadMap.empty())
+                offlineHandler->setMap(mOptions.loadMap);
+            else if (!loadedState)
             {
-                auto *offlineHandler = static_cast<OfflineHandler*>(Net::getGameHandler());
-
-                // Keep the saved inventory even when starting on another map.
-                const bool loadedState = offlineHandler->loadSavedState();
-                if (!mOptions.loadMap.empty())
-                    offlineHandler->setMap(mOptions.loadMap);
-                else if (!loadedState)
-                {
-                    errorMessage = _("No saved offline state found. "
-                                     "Use --load-map to specify a map.");
-                    mState = State::Error;
-                }
+                errorMessage = _("No saved offline state found. "
+                                 "Use --load-map to specify a map.");
+                mState = State::Error;
             }
-
-            if (mState != State::Error)
-                mState = State::LoadData;
         }
     }
 
