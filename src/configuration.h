@@ -36,8 +36,10 @@
 
 struct ItemShortcutEntry
 {
-    int index;
-    int itemId;
+    int index = -1;
+    int id = -1;
+    std::string type;
+    std::string text;
 };
 
 struct EmoteShortcutEntry

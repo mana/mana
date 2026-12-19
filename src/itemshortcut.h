@@ -21,96 +21,73 @@
 
 #pragma once
 
+#include <cstdint>
+#include <string>
+
 #define SHORTCUT_ITEMS 12
 
 /**
- * The class which keeps track of the item shortcuts.
+ * The slots in the item shortcut bar.
  */
 class ItemShortcut
 {
     public:
+        enum class SlotType : std::uint8_t
+        {
+            None,
+            Item,
+            Chat
+        };
+
+        struct Slot
+        {
+            SlotType type = SlotType::None;
+            int id = -1;
+            std::string text;
+        };
+
         ItemShortcut();
 
-        ~ItemShortcut();
-
-        /**
-         * Load the configuration information.
-         */
-        void load();
-
-        /**
-         * Returns the shortcut item ID specified by the index.
-         *
-         * @param index Index of the shortcut item.
-         */
-        int getItem(int index) const
-        { return mItems[index]; }
-
-        /**
-         * Returns the amount of shortcut items.
-         */
-        int getItemCount() const
+        int getSlotCount() const
         { return SHORTCUT_ITEMS; }
 
-        /**
-         * Returns the item ID that is currently selected.
-         */
-        int getItemSelected() const
-        { return mItemSelected; }
+        const Slot &getSlot(int index) const
+        { return mSlots[index]; }
 
-        /**
-         * Adds the selected item ID to the items specified by the index.
-         *
-         * @param index Index of the items.
-         */
+        int getItem(int index) const
+        {
+            const Slot &slot = mSlots[index];
+            return slot.type == SlotType::Item ? slot.id : -1;
+        }
+
+        void setItem(int index, int itemId);
+
         void setItem(int index)
-        { mItems[index] = mItemSelected; }
+        { setItem(index, mItemSelected); }
 
-        /**
-         * Adds an item to the items store specified by the index.
-         *
-         * @param index Index of the item.
-         * @param itemId ID of the item.
-         */
-        void setItem(int index, int itemId)
-        { mItems[index] = itemId; }
+        bool isItemSelected() const
+        { return mItemSelected > -1; }
 
-        /**
-         * Set the item that is selected.
-         *
-         * @param itemId The ID of the item that is to be assigned.
-         */
         void setItemSelected(int itemId)
         { mItemSelected = itemId; }
 
         /**
-         * A flag to check if the item is selected.
+         * Assigns a chat line. Returns false for blank text or control characters
+         * other than a tab.
          */
-        bool isItemSelected()
-        { return mItemSelected > -1; }
+        bool setChat(int index, const std::string &text);
 
-        /**
-         * Remove a item from the shortcut.
-         */
-        void removeItem(int index)
-        { mItems[index] = -1; }
+        void swapSlots(int first, int second);
 
-        /**
-         * Try to use the item specified by the index.
-         *
-         * @param index Index of the item shortcut.
-         */
-        void useItem(int index);
+        void removeSlot(int index)
+        { mSlots[index] = {}; }
+
+        void useSlot(int index);
+        void save() const;
 
     private:
-        /**
-         * Save the configuration information.
-         */
-        void save();
-
-        int mItems[SHORTCUT_ITEMS];     /**< The items stored. */
-        int mItemSelected = -1;         /**< The item held by cursor. */
-
+        Slot mSlots[SHORTCUT_ITEMS];
+        int mItemSelected = -1;
 };
 
 extern ItemShortcut *itemShortcut;

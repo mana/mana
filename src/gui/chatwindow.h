@@ -126,7 +126,7 @@ class ChatWindow : public Window,
         bool isInputFocused() const;
 
         /**
-         * Passes the text to the current tab as input
+         * Records the input in chat history and sends it through the current tab.
          *
          * @param msg  The message text which is to be sent.
          */

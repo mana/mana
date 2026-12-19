@@ -47,14 +47,12 @@ struct TextHistory
     void toBegining()
     { current = history.begin(); }
 
-    void toEnd()
-    { current = history.end(); }
-
-    void addEntry(const std::string &text)
-    { history.push_back(text); }
-
-    bool matchesLastEntry(const std::string &text)
-    { return history.back() == text; }
+    void record(const std::string &text)
+    {
+        if (!text.empty() && (history.empty() || history.back() != text))
+            history.push_back(text);
+        current = history.end();
+    }
 };
 
 class AutoCompleteLister

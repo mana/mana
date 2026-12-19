@@ -31,6 +31,12 @@
 
 void Drag::draw(Graphics *graphics, int mouseX, int mouseY) const
 {
+    if (sourceType == SourceType::ChatShortcut)
+    {
+        drawChatShortcutIcon(graphics, mouseX, mouseY);
+        return;
+    }
+
     const Item *dragItem = item.get();
     Image *image = dragItem ? dragItem->getImage() : nullptr;
     if (!image && emoteId >= 0)
@@ -57,4 +63,17 @@ void Drag::draw(Graphics *graphics, int mouseX, int mouseY) const
                            y + image->getHeight(),
                            gcn::Graphics::CENTER);
     }
+}
+
+void drawChatShortcutIcon(Graphics *graphics, int x, int y, int alpha)
+{
+    auto color = Theme::getThemeColor(Theme::TEXT);
+    color.a = alpha;
+    graphics->setColor(color);
+
+    graphics->drawRectangle(gcn::Rectangle(x - 9, y - 7, 18, 12));
+    graphics->drawLine(x - 6, y + 4, x - 6, y + 7);
+    graphics->drawLine(x - 6, y + 7, x - 3, y + 4);
+    graphics->drawLine(x - 5, y - 3, x + 4, y - 3);
+    graphics->drawLine(x - 5, y, x + 1, y);
 }

@@ -180,15 +180,10 @@ void ChatWindow::action(const gcn::ActionEvent &event)
     if (event.getId() == "chatinput")
     {
         std::string message = mChatInput->getText();
+        chatInput(message);
 
         if (!message.empty())
-        {
-            // Send the message to the server
-            chatInput(message);
-
-            // Clear the text from the chat input
             mChatInput->setText(std::string());
-        }
 
         if (message.empty() || !config.returnTogglesChat)
         {
@@ -271,8 +266,12 @@ void ChatWindow::removeAllWhispers()
 
 void ChatWindow::chatInput(const std::string &msg)
 {
-    ChatTab *tab = getFocused();
-    tab->chatInput(msg);
+    mHistory.record(msg);
+    if (msg.empty())
+        return;
+
+    if (ChatTab *tab = getFocused())
+        tab->chatInput(msg);
 }
 
 void ChatWindow::doPresent()

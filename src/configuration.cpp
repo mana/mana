@@ -53,7 +53,12 @@ static void serialize(XML::Writer &writer, const ItemShortcutEntry &itemShortcut
 {
     writer.startElement("itemshortcut");
     writer.addAttribute("index", itemShortcut.index);
-    writer.addAttribute("id", itemShortcut.itemId);
+    if (!itemShortcut.type.empty())
+        writer.addAttribute("type", itemShortcut.type);
+    if (itemShortcut.type == "chat")
+        writer.addAttribute("text", itemShortcut.text);
+    else
+        writer.addAttribute("id", itemShortcut.id);
     writer.endElement();
 }
 
@@ -312,7 +317,11 @@ void serialize(XML::Writer &writer, const Config &config)
 void deserialize(XML::Node node, ItemShortcutEntry &itemShortcut)
 {
     node.attribute("index", itemShortcut.index);
-    node.attribute("id", itemShortcut.itemId);
+    node.attribute("type", itemShortcut.type);
+    if (itemShortcut.type == "chat")
+        node.attribute("text", itemShortcut.text);
+    else
+        node.attribute("id", itemShortcut.id);
 }
 
 void deserialize(XML::Node node, EmoteShortcutEntry &emoteShortcut)

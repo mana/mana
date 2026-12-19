@@ -109,6 +109,8 @@ class Viewport : public WindowContainer, public gcn::MouseListener,
         void showPopup(Window *parent, int x, int y, Item *item,
                        bool isInventory = true, bool canDrop = true);
 
+        PopupMenu &getPopupMenu() { return *mPopupMenu; }
+
         /**
          * Closes the popup menu. Needed for when the player dies or switching
          * maps.
