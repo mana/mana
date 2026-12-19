@@ -293,7 +293,11 @@ Client::Client(const Options &options):
     mPackageDir = PKG_DATADIR "data";
 #endif
     ResourceManager::addToSearchPath(mPackageDir, false);
-    ResourceManager::addToSearchPath("data", false);
+
+    // The working directory normally only contains data/ in a source checkout.
+    std::error_code error;
+    if (std::filesystem::exists("data", error) || error)
+        ResourceManager::addToSearchPath("data", false);
 
     // Add branding/data to PhysFS search path
     if (!options.brandingPath.empty())
