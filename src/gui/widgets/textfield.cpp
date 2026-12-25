@@ -64,7 +64,8 @@ void TextField::draw(gcn::Graphics *graphics)
 
     graphics->setColor(Theme::getThemeColor(Theme::TEXT));
     graphics->setFont(getFont());
-    graphics->drawText(mText, mPadding - mXScroll, mPadding);
+    const int textY = (getHeight() - getFont()->getHeight()) / 2;
+    graphics->drawText(mText, mPadding - mXScroll, textY);
 
     g->popClipRect();
 }
@@ -114,8 +115,10 @@ int TextField::getValue() const
 
 void TextField::drawCaret(gcn::Graphics *graphics, int x)
 {
+    const int textY = (getHeight() - getFont()->getHeight()) / 2;
     graphics->setColor(Theme::getThemeColor(Theme::CARET));
-    graphics->drawLine(mPadding + x, mPadding, mPadding + x, getHeight() - mPadding);
+    graphics->drawLine(mPadding + x, textY,
+                       mPadding + x, textY + getFont()->getHeight());
 }
 
 void TextField::keyPressed(gcn::KeyEvent &keyEvent)
