@@ -30,6 +30,7 @@
 #include "localplayer.h"
 #include "log.h"
 #include "map.h"
+#include "units.h"
 
 #include "gui/skilldialog.h"
 #include "gui/statuswindow.h"
@@ -466,7 +467,8 @@ void OfflineHandler::handleCommand(const std::string &text)
         }
 
         PlayerInfo::setAttribute(MONEY, amount);
-        serverNotice(strformat(_("Money set to {}."), amount));
+        serverNotice(strformat(_("Money set to {}."),
+                               Units::formatCurrency(amount)));
     }
     else if (cmd == "die")
     {
