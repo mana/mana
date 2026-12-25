@@ -86,6 +86,10 @@ class Dye
          *
          * The parts of string are separated by semi-colons. Each part starts
          * by an uppercase letter, followed by a colon and then a palette name.
+         *
+         * The part "D" takes no palette. It desaturates the image, after the
+         * palettes have been applied. The client adds it after instantiate(),
+         * which takes a single letter for a placeholder.
          */
         Dye(const std::string &dye);
 
@@ -106,6 +110,10 @@ class Dye
                                 const std::string &palettes);
 
     private:
+        /**
+         * Applies the palettes to a pixel color.
+         */
+        void applyPalettes(SDL_Color &color) const;
 
         /**
          * The order of the palettes, as well as their uppercase letter, is:
@@ -115,4 +123,6 @@ class Dye
          * Simple but including alpha).
          */
         std::array<std::unique_ptr<DyePalette>, 9> mDyePalettes;
+
+        bool mDesaturate = false;
 };

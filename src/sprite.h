@@ -30,6 +30,15 @@ struct Frame;
 const int DEFAULT_FRAME_DELAY = 75;
 
 /**
+ * The ways in which a sprite can be drawn.
+ */
+enum class SpriteLook
+{
+    Normal = 0,
+    SeeThrough = 1, /**< Gray and half transparent */
+};
+
+/**
  * Animates a sprite by adding playback state.
  */
 class Sprite
@@ -128,6 +137,13 @@ class Sprite
         float getAlpha() const { return mAlpha; }
 
         /**
+         * Sets the way in which the sprite is drawn. The animation continues
+         * where it was. Only works on sprites that were created with
+         * Sprite::load.
+         */
+        void setLook(SpriteLook look);
+
+        /**
          * Returns the duration of the current sprite animation in milliseconds.
          */
         int getDuration() const;
@@ -143,6 +159,10 @@ class Sprite
         int mFrameTime = 0;                 /**< The time since start of frame. */
 
         ResourceRef<SpriteDef> mSprite;     /**< The sprite definition. */
+        std::string mFileName;              /**< The file mSprite is from. */
+        int mVariant = 0;                   /**< The variant of mSprite. */
+        SpriteLook mLook = SpriteLook::Normal;
+        std::string mActionName;            /**< The name of mAction. */
         Action *mAction = nullptr;          /**< The currently active action. */
         const Animation *mAnimation = nullptr;    /**< The currently active animation. */
         const Frame *mFrame = nullptr;            /**< The currently active frame. */

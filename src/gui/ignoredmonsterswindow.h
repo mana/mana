@@ -30,6 +30,8 @@
 #include <memory>
 #include <string>
 
+class DropDown;
+class IgnoredLookModel;
 class IgnoredMonstersModel;
 class ListBox;
 
@@ -60,6 +62,8 @@ class IgnoredMonstersWindow : public Window, public gcn::ActionListener,
 
     private:
         std::unique_ptr<IgnoredMonstersModel> mModel;
+        std::unique_ptr<IgnoredLookModel> mLookModel;
+        DropDown *mLookDropDown;
         ListBox *mListBox;
         std::string mSelectedName;  /**< The name selected in the list */
 };

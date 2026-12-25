@@ -164,6 +164,9 @@ void Being::updateIgnored()
             (config.ignoredMonsters.count(mName) ||
              (actorSpriteManager && actorSpriteManager->isIgnored(this)));
 
+    mSprites.setLook(mIgnored ? config.ignoredMonstersLook
+                              : SpriteLook::Normal);
+
     if (mIgnored && local_player && local_player->getTarget() == this)
         local_player->stopAttack();
 }
@@ -1410,8 +1413,11 @@ void Being::event(Event::Channel channel, const Event &event)
             setShowName(config.visibleNames);
         }
 
-        if (event.hasValue(&Config::ignoredMonsters))
+        if (event.hasValue(&Config::ignoredMonsters) ||
+            event.hasValue(&Config::ignoredMonstersLook))
+        {
             updateIgnored();
+        }
     }
 }
 

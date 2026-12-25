@@ -23,6 +23,7 @@
 
 #include "being.h"
 #include "playerrelations.h"
+#include "sprite.h"
 #include "video.h"
 
 #include "utils/xml.h"
@@ -126,6 +127,7 @@ struct Config
     int chatLogLength = 256;
     bool enableChatLog = false;
     bool whisperTab = true;
+    SpriteLook ignoredMonstersLook = SpriteLook::Normal;
     bool customCursor = true;
     bool showOwnName = false;
     bool showPickupParticle = true;

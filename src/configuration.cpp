@@ -218,6 +218,7 @@ void serdeOptions(T option)
     option("ChatLogLength",                 &Config::chatLogLength);
     option("enableChatLog",                 &Config::enableChatLog);
     option("whispertab",                    &Config::whisperTab);
+    option("ignoredMonstersLook",           &Config::ignoredMonstersLook);
     option("customcursor",                  &Config::customCursor);
     option("showownname",                   &Config::showOwnName);
     option("showpickupparticle",            &Config::showPickupParticle);

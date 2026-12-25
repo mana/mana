@@ -105,7 +105,8 @@ Action *SpriteDef::getAction(const std::string &action) const
     return i->second;
 }
 
-SpriteDef *SpriteDef::load(const std::string &animationFile, int variant)
+SpriteDef *SpriteDef::load(const std::string &animationFile, int variant,
+                           const std::string &extraDye)
 {
     std::string::size_type pos = animationFile.find('|');
     std::string palettes;
@@ -125,13 +126,14 @@ SpriteDef *SpriteDef::load(const std::string &animationFile, int variant)
         std::string errorFile = paths.sprites + paths.spriteErrorFile;
         if (animationFile != errorFile)
         {
-            return load(errorFile, 0);
+            return load(errorFile, 0, extraDye);
         }
 
         return nullptr;
     }
 
     auto *def = new SpriteDef;
+    def->mExtraDye = extraDye;
     def->loadSprite(rootNode, variant, palettes);
     def->substituteActions();
     def->updateMinOffsetY();
@@ -232,6 +234,11 @@ void SpriteDef::loadImageSet(XML::Node node, const std::string &palettes)
     const int height = node.getProperty("height", 0);
     std::string imageSrc = node.getProperty("src", "");
     Dye::instantiate(imageSrc, palettes);
+    if (!mExtraDye.empty())
+    {
+        imageSrc += imageSrc.find('|') == std::string::npos ? '|' : ';';
+        imageSrc += mExtraDye;
+    }
 
     ResourceManager *resman = ResourceManager::getInstance();
     auto imageSet = resman->getImageSet(imageSrc, width, height);

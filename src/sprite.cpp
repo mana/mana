@@ -44,7 +44,11 @@ Sprite *Sprite::load(const std::string &filename, int variant)
     auto spriteDef = resman->getSprite(filename, variant);
     if (!spriteDef)
         return nullptr;
-    return new Sprite(spriteDef);
+
+    auto *sprite = new Sprite(spriteDef);
+    sprite->mFileName = filename;
+    sprite->mVariant = variant;
+    return sprite;
 }
 
 Sprite::~Sprite() = default;
@@ -70,6 +74,7 @@ bool Sprite::play(const std::string &spriteAction)
         return false;
 
     mAction = action;
+    mActionName = spriteAction;
     auto animation = mAction->getAnimation(mDirection);
 
     if (animation && animation != mAnimation && animation->getLength() > 0)
@@ -137,8 +142,10 @@ void Sprite::draw(Graphics *graphics, int posX, int posY) const
     if (!mFrame->image)
         return;
 
-    if (mFrame->image->getAlpha() != mAlpha)
-        mFrame->image->setAlpha(mAlpha);
+    const float alpha = mLook == SpriteLook::SeeThrough ? mAlpha * 0.5f
+                                                        : mAlpha;
+    if (mFrame->image->getAlpha() != alpha)
+        mFrame->image->setAlpha(alpha);
 
     graphics->drawImage(mFrame->image,
                         posX + mFrame->offsetX,
@@ -166,6 +173,55 @@ bool Sprite::setDirection(SpriteDirection direction)
     }
 
     return false;
+}
+
+void Sprite::setLook(SpriteLook look)
+{
+    if (mLook == look || mFileName.empty())
+        return;
+
+    ResourceManager *resman = ResourceManager::getInstance();
+    ResourceRef<SpriteDef> spriteDef;
+
+    switch (look)
+    {
+        case SpriteLook::Normal:
+            spriteDef = resman->getSprite(mFileName, mVariant);
+            break;
+        case SpriteLook::SeeThrough:
+            spriteDef = resman->getSprite(mFileName, mVariant, "D");
+            break;
+    }
+
+    if (!spriteDef)
+        return;
+
+    // The current action, animation and frame are part of the old definition
+    const bool animating = mAnimation != nullptr;
+    const int frameIndex = mFrameIndex;
+    const int frameTime = mFrameTime;
+
+    mSprite = spriteDef;
+    mLook = look;
+    mAction = nullptr;
+    mAnimation = nullptr;
+    mFrame = nullptr;
+
+    if (!animating)
+        return;
+
+    play(mActionName);
+
+    // The action may have no animation, in which case the last one was kept
+    if (!mAnimation)
+        play(SpriteAction::STAND);
+
+    if (mAnimation && frameIndex < mAnimation->getLength())
+    {
+        mFrameIndex = frameIndex;
+        mFrameTime = frameTime;
+        mFrame = mAnimation->getFrame(frameIndex);
+    }
 }
 
 int Sprite::getDuration() const

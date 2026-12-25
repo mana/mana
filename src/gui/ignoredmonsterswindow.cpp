@@ -25,6 +25,8 @@
 #include "gui/setup.h"
 
 #include "gui/widgets/button.h"
+#include "gui/widgets/dropdown.h"
+#include "gui/widgets/label.h"
 #include "gui/widgets/layout.h"
 #include "gui/widgets/listbox.h"
 #include "gui/widgets/scrollarea.h"
@@ -51,6 +53,25 @@ public:
     }
 };
 
+class IgnoredLookModel : public gcn::ListModel
+{
+public:
+    int getNumberOfElements() override
+    {
+        return 2;
+    }
+
+    std::string getElementAt(int i) override
+    {
+        switch (static_cast<SpriteLook>(i))
+        {
+            case SpriteLook::Normal:        return _("Normal");
+            case SpriteLook::SeeThrough:    return _("Gray and see-through");
+        }
+        return std::string();
+    }
+};
+
 void setMonsterNameIgnored(const std::string &name, bool ignored)
 {
     auto names = config.ignoredMonsters;
@@ -65,6 +86,8 @@ void setMonsterNameIgnored(const std::string &name, bool ignored)
 IgnoredMonstersWindow::IgnoredMonstersWindow()
     : Window(_("Ignored Monsters"))
     , mModel(std::make_unique<IgnoredMonstersModel>())
+    , mLookModel(std::make_unique<IgnoredLookModel>())
+    , mLookDropDown(new DropDown(mLookModel.get()))
     , mListBox(new ListBox(mModel.get()))
 {
     setWindowName("IgnoredMonsters");
@@ -78,15 +101,25 @@ IgnoredMonstersWindow::IgnoredMonstersWindow()
     setMinHeight(150);
 
     mListBox->addSelectionListener(this);
+    mLookDropDown->setSelected(static_cast<int>(config.ignoredMonstersLook));
+    mLookDropDown->setActionEventId("look");
+    mLookDropDown->addActionListener(this);
 
     auto scrollArea = new ScrollArea(mListBox);
     scrollArea->setHorizontalScrollPolicy(gcn::ScrollArea::SHOW_NEVER);
 
-    place(0, 0, scrollArea).setPadding(2);
-    place(0, 1, new Button(_("Stop ignoring"), "remove", this))
+    // The drop down goes on top so that it has space to open
+    auto topRow = getPlacer(0, 0);
+    topRow(0, 0, new Label(_("Show as:")));
+    topRow(1, 0, mLookDropDown).setPadding(2);
+    topRow.getCell().setColWidth(1, Layout::AUTO_SET);
+
+    place(0, 1, scrollArea).setPadding(2);
+    place(0, 2, new Button(_("Stop ignoring"), "remove", this))
         .setHAlign(LayoutCell::LEFT);
 
-    getLayout().setRowHeight(0, Layout::AUTO_SET);
+    getLayout().setRowHeight(0, 0); // Don't stretch the top row
+    getLayout().setRowHeight(1, Layout::AUTO_SET);
     getLayout().setColWidth(0, Layout::AUTO_SET);
 
     listen(Event::ConfigChannel);
@@ -98,8 +131,15 @@ IgnoredMonstersWindow::~IgnoredMonstersWindow() = default;
 
 void IgnoredMonstersWindow::action(const gcn::ActionEvent &event)
 {
-    if (event.getId() == "remove" && !mSelectedName.empty())
+    if (event.getId() == "look")
+    {
+        setConfigValue(&Config::ignoredMonstersLook,
+                       static_cast<SpriteLook>(mLookDropDown->getSelected()));
+    }
+    else if (event.getId() == "remove" && !mSelectedName.empty())
+    {
         setMonsterNameIgnored(mSelectedName, false);
+    }
 }
 
 void IgnoredMonstersWindow::valueChanged(const gcn::SelectionEvent &event)

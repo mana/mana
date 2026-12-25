@@ -314,7 +314,7 @@ class Being : public ActorSprite, public EventListener, public gcn::DeathListene
         bool isIgnored() const { return mIgnored; }
 
         /**
-         * Determines again whether this being is ignored.
+         * Determines again whether this being is ignored and how it looks.
          */
         void updateIgnored();
 

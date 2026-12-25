@@ -244,6 +244,13 @@ Dye::Dye(const std::string &description)
             default:  i = -1; break;
         }
 
+        if (next_pos == pos + 1 && description[pos] == 'D')
+        {
+            mDesaturate = true;
+            ++next_pos;
+            continue;
+        }
+
         if (next_pos <= pos + 3 || description[pos + 1] != ':')
         {
             // A bare channel letter is a placeholder that no palette was
@@ -272,6 +279,18 @@ Dye::Dye(const std::string &description)
 Dye::~Dye() = default;
 
 void Dye::update(SDL_Color &color) const
+{
+    applyPalettes(color);
+
+    if (mDesaturate)
+    {
+        // Perceived brightness, using weights that add up to 256
+        const int gray = (77 * color.r + 150 * color.g + 29 * color.b) / 256;
+        color.r = color.g = color.b = gray;
+    }
+}
+
+void Dye::applyPalettes(SDL_Color &color) const
 {
     // The S and A channels replace exact colors and take precedence over
     // the intensity-based channels.

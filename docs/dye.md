@@ -48,6 +48,16 @@ intensity channels are ignored.
 The S and A channels were added by Andrei Karas in ManaPlus in 2012 and
 are used by existing game data.
 
+## Parts used by the client
+
+The client adds these parts itself, to draw ignored monsters differently.
+They take no palette, are applied after the channels above and are not meant
+for sprite definitions, where a bare letter is a placeholder.
+
+| Part | Effect                                |
+|------|---------------------------------------|
+| D    | turns all colors into shades of gray  |
+
 ## Placeholders
 
 An imageset can declare which channels it supports without providing
