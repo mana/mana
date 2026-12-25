@@ -306,6 +306,13 @@ void serialize(XML::Writer &writer, const Config &config)
         writer.endElement();
     }
 
+    for (const auto &name : config.ignoredMonsters)
+    {
+        writer.startElement("ignoredmonster");
+        writer.addAttribute("name", name);
+        writer.endElement();
+    }
+
     writer.endElement(); // configuration
 }
 
@@ -425,6 +432,11 @@ void deserialize(XML::Node node, Config &config)
             node.attribute("name", name);
             if (!name.empty())
                 node.attribute("relation", config.players[name]);
+        } else if (node.name() == "ignoredmonster") {
+            std::string name;
+            node.attribute("name", name);
+            if (!name.empty())
+                config.ignoredMonsters.insert(name);
         } else if (node.name() == "server") {
             deserialize(node, config.servers.emplace_back());
         }

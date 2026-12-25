@@ -22,6 +22,7 @@
 #pragma once
 
 #include "being.h"
+#include "eventlistener.h"
 #include "guichanfwd.h"
 
 #include "gui/widgets/setuptab.h"
@@ -30,7 +31,7 @@
 #include <guichan/keylistener.hpp>
 
 class Setup_Interface : public SetupTab, public gcn::ActionListener,
-                    public gcn::KeyListener
+                    public gcn::KeyListener, public EventListener
 {
     public:
         Setup_Interface();
@@ -40,6 +41,8 @@ class Setup_Interface : public SetupTab, public gcn::ActionListener,
         void cancel() override;
 
         void action(const gcn::ActionEvent &event) override;
+
+        void event(Event::Channel channel, const Event &event) override;
 
     private:
         bool mShowMonsterDamageEnabled;
@@ -61,6 +64,7 @@ class Setup_Interface : public SetupTab, public gcn::ActionListener,
         gcn::CheckBox *mVisibleNamesCheckBox;
         gcn::CheckBox *mNameCheckBox;
         gcn::CheckBox *mNPCLogCheckBox;
+        gcn::Button *mIgnoredMonstersButton;
 
         gcn::Label *mPickupNotifyLabel;
         gcn::CheckBox *mPickupChatCheckBox;

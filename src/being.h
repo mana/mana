@@ -302,7 +302,21 @@ class Being : public ActorSprite, public EventListener, public gcn::DeathListene
         const BeingInfo &getInfo() const
         { return *mInfo; }
 
+        /**
+         * Returns whether this being can be targeted. Ignored monsters can't.
+         */
         bool isTargetSelection() const;
+
+        /**
+         * Returns whether this is a monster that the player ignores, either
+         * by its name or just this one.
+         */
+        bool isIgnored() const { return mIgnored; }
+
+        /**
+         * Determines again whether this being is ignored.
+         */
+        void updateIgnored();
 
         TargetCursorSize getTargetCursorSize() const override;
 
@@ -553,6 +567,7 @@ class Being : public ActorSprite, public EventListener, public gcn::DeathListene
         void updateMovement();
 
         Type mType = UNKNOWN;
+        bool mIgnored = false;  /**< Whether the player ignores this monster */
 
         std::set<int> mStatusEffects;   /**< set of active status effects */
         std::map<int, ParticleHandle> mStatusParticleEffects;

@@ -31,6 +31,7 @@
 
 #include <map>
 #include <optional>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -154,6 +155,7 @@ struct Config
     std::map<std::string, UserColor> colors;
     std::map<std::string, WindowState> windows;
     std::map<std::string, PlayerRelation> players;
+    std::set<std::string> ignoredMonsters;  /**< Names of ignored monsters */
     ServerInfos servers;
 
     // For compatibility with old configuration files or different clients
