@@ -37,6 +37,22 @@
 #include <charconv>
 #include <iostream>
 
+/**
+ * The most tiles a map or a single layer may have. Map keeps 40 bytes
+ * per tile and each layer 8, so a map's declared size could otherwise make
+ * the client allocate gigabytes. The largest maps in use have under 200 000
+ * tiles; this allows 2048x2048.
+ */
+static constexpr long long MAX_TILES = 1 << 22;
+
+/**
+ * Whether a map or layer of \a w by \a h tiles has a size we can load.
+ */
+static bool isValidSize(int w, int h)
+{
+    return w > 0 && h > 0 && static_cast<long long>(w) * h <= MAX_TILES;
+}
+
 static void readProperties(XML::Node node, Properties* props);
 
 static void readLayer(XML::Node node, Map *map);
@@ -118,11 +134,21 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
     const int tilew = node.getProperty("tilewidth", -1);
     const int tileh = node.getProperty("tileheight", -1);
 
-    if (tilew < 0 || tileh < 0)
+    if (tilew <= 0 || tileh <= 0)
     {
         Log::error("MapReader: "
-                  "Missing tilewidth or tileheight attributes for map: {}",
-                  path);
+                   "Missing or invalid tilewidth or tileheight attributes "
+                   "for map: {}", path);
+        return nullptr;
+    }
+
+    // Map allocates w * h tiles: a negative count throws, a huge one
+    // exhausts memory, and an empty map divides by zero where a random tile
+    // is picked (a missing width or height also reads as 0).
+    if (!isValidSize(w, h))
+    {
+        Log::error("MapReader: Invalid map size {}x{} for map: {}",
+                   w, h, path);
         return nullptr;
     }
 
@@ -285,6 +311,15 @@ static void readLayer(XML::Node node, Map *map)
 
     const bool isFringeLayer = (name.substr(0,6) == "fringe");
     const bool isCollisionLayer = (name.substr(0,9) == "collision");
+
+    // The tile loops below wrap rows at x == w and stop at y == h, so they
+    // would write past the end of the layer if either was not positive.
+    // MapLayer allocates w * h tiles, so the count is capped like the map's.
+    if (!isValidSize(w, h))
+    {
+        Log::error("MapReader: Invalid size {}x{} of layer '{}'", w, h, name);
+        return;
+    }
 
     MapLayer *layer = nullptr;
 

@@ -44,10 +44,10 @@ void Actor::setMap(Map *map)
 
 int Actor::getTileX() const
 {
-    return getPixelX() / mMap->getTileWidth();
+    return mMap ? getPixelX() / mMap->getTileWidth() : 0;
 }
 
 int Actor::getTileY() const
 {
-    return getPixelY() / mMap->getTileHeight();
+    return mMap ? getPixelY() / mMap->getTileHeight() : 0;
 }
