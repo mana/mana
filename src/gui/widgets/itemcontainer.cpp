@@ -61,7 +61,13 @@ ItemContainer::ItemContainer(Inventory *inventory):
     updateVisibleItems();
 }
 
-ItemContainer::~ItemContainer() = default;
+ItemContainer::~ItemContainer()
+{
+    // The drag refers to its source
+    const Drag *drag = gui->getActiveDrag();
+    if (drag && drag->source == this)
+        gui->cancelActiveDrag();
+}
 
 void ItemContainer::logic()
 {

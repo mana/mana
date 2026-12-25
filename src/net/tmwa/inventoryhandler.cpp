@@ -29,6 +29,8 @@
 #include "localplayer.h"
 #include "log.h"
 
+#include "gui/viewport.h"
+
 #include "net/tmwa/messagein.h"
 #include "net/tmwa/messageout.h"
 #include "net/tmwa/protocol.h"
@@ -104,6 +106,10 @@ InventoryHandler::InventoryHandler()
 
 InventoryHandler::~InventoryHandler()
 {
+    // A menu opened on a storage item refers to the storage window
+    if (viewport)
+        viewport->closePopupMenu();
+
     // The storage window can't outlive the inventory it displays
     delete mStorageWindow;
     delete mStorage;
@@ -328,7 +334,9 @@ void InventoryHandler::handleMessage(MessageIn &msg)
             break;
 
         case SMSG_PLAYER_STORAGE_CLOSE:
-            // Storage access has been closed
+            // Storage access has been closed. Also close the popup menu, since
+            // a menu opened on a storage item refers to the storage window.
+            viewport->closePopupMenu();
             delete mStorageWindow;
             mStorageWindow = nullptr;
 

@@ -102,6 +102,8 @@ class InventoryWindow final : public Window,
 
         bool isMainInventory() const { return mInventory->isMainInventory(); }
 
+        Inventory *getInventory() const { return mInventory; }
+
         void event(Event::Channel channel, const Event &event) override;
 
     private:
