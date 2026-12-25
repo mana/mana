@@ -30,6 +30,7 @@
 
 #include "gui/itemamountwindow.h"
 #include "gui/setup.h"
+#include "gui/textpopup.h"
 #include "gui/viewport.h"
 
 #include "gui/widgets/button.h"
@@ -136,6 +137,9 @@ InventoryWindow::InventoryWindow(Inventory *inventory):
         place(7, 3, mOutfitButton);
 
         updateWeight();
+
+        mTextPopup = std::make_unique<TextPopup>();
+        listen(Event::StorageChannel);
     }
     else
     {
@@ -245,6 +249,9 @@ void InventoryWindow::widgetHidden(const gcn::Event &event)
 {
     Window::widgetHidden(event);
     mItems->hidePopup();
+
+    if (mTextPopup)
+        mTextPopup->setVisible(false);
 }
 
 void InventoryWindow::mouseClicked(gcn::MouseEvent &event)
@@ -302,6 +309,35 @@ void InventoryWindow::mouseClicked(gcn::MouseEvent &event)
     }
 }
 
+void InventoryWindow::mouseMoved(gcn::MouseEvent &event)
+{
+    Window::mouseMoved(event);
+
+    if (!mTextPopup)
+        return;
+
+    // The buttons can't show this themselves, since disabled widgets don't
+    // receive mouse events
+    if (PlayerInfo::getStorageCount() > 0 &&
+        (event.getSource() == mUseButton || event.getSource() == mEquipButton))
+    {
+        mTextPopup->show(event.getX() + getX(), event.getY() + getY(),
+                         _("Items can't be used while the storage is open."));
+    }
+    else
+    {
+        mTextPopup->setVisible(false);
+    }
+}
+
+void InventoryWindow::mouseExited(gcn::MouseEvent &event)
+{
+    Window::mouseExited(event);
+
+    if (mTextPopup)
+        mTextPopup->setVisible(false);
+}
+
 void InventoryWindow::moveItem(const Item *item)
 {
     const bool store = isMainInventory();
@@ -340,14 +376,16 @@ void InventoryWindow::updateButtons()
         return;
     }
 
+    const bool canUse = PlayerInfo::getStorageCount() == 0;
+
     mDropButton->setEnabled(true);
 
     mEquipButton->setCaption(item->isEquipped() ? _("Unequip") : _("Equip"));
-    mEquipButton->setEnabled(item->isEquippable());
+    mEquipButton->setEnabled(canUse && item->isEquippable());
     mEquipButton->adjustSize();
 
     auto &itemInfo = item->getInfo();
-    mUseButton->setEnabled(itemInfo.activatable);
+    mUseButton->setEnabled(canUse && itemInfo.activatable);
     mUseButton->setCaption(gettext(
         itemInfo.useText.empty() ? useTexts[0] : itemInfo.useText.c_str()));
 
@@ -376,6 +414,10 @@ void InventoryWindow::event(Event::Channel channel, const Event &event)
         const int id = event.getInt("id");
         if (id == TOTAL_WEIGHT || id == MAX_WEIGHT)
             updateWeight();
+    }
+    else if (event.getType() == Event::StorageCount)
+    {
+        updateButtons();
     }
 }
 

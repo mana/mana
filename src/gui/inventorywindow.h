@@ -31,10 +31,13 @@
 #include <guichan/keylistener.hpp>
 #include <guichan/selectionlistener.hpp>
 
+#include <memory>
+
 class Item;
 class ItemContainer;
 class ProgressBar;
 class TextBox;
+class TextPopup;
 
 /**
  * Inventory dialog.
@@ -72,6 +75,14 @@ class InventoryWindow final : public Window,
          * Handles the mouse clicks.
          */
         void mouseClicked(gcn::MouseEvent &event) override;
+
+        /**
+         * Explains why the use buttons are disabled when hovering them while
+         * the storage is open.
+         */
+        void mouseMoved(gcn::MouseEvent &event) override;
+
+        void mouseExited(gcn::MouseEvent &event) override;
 
         /**
          * Handles the key releases.
@@ -133,6 +144,8 @@ class InventoryWindow final : public Window,
         gcn::Label *mWeightLabel, *mSlotsLabel, *mFilterLabel;
 
         ProgressBar *mWeightBar, *mSlotsBar;
+
+        std::unique_ptr<TextPopup> mTextPopup;  /**< Main inventory only */
 };
 
 extern InventoryWindow *inventoryWindow;
