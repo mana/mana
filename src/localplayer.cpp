@@ -92,6 +92,12 @@ void LocalPlayer::logic()
 
     PlayerInfo::logic();
 
+    // The EXP update follows shortly after the new level. When the level was
+    // increased without spending experience (GM command), don't add it to a
+    // later gain.
+    if (mLevelUpTimer.passed())
+        mLevelUpExp = 0;
+
     if (mTarget)
     {
         ActorSprite::Type targetType = mTarget->getType();
@@ -1024,29 +1030,29 @@ void LocalPlayer::event(Event::Channel channel, const Event &event)
     {
         if (event.getType() == Event::UpdateAttribute)
         {
-            if (event.getInt("id") == EXP)
+            const int id = event.getInt("id");
+            const int change = event.getInt("newValue")
+                               - event.getInt("oldValue");
+
+            if (id == LEVEL)
             {
-                int change = 0;
-                int oldXp = event.getInt("oldValue");
-                int newXp = event.getInt("newValue");
-
-                // When the new XP is lower than the old one,
-                // it means that a new level has been reached.
-                // Thus, the xp difference can only be obtained
-                // with the exp needed for the next level.
-                // The new XP value is then the XP obtained for the new level.
-                if (newXp < oldXp)
+                // On level up, the server subtracts the experience needed to
+                // complete the level. tmwAthena sends the new level first, so
+                // EXP_NEEDED still applies to the level just completed.
+                if (change == 1)
                 {
-                    change = PlayerInfo::getAttribute(EXP_NEEDED)
-                        - oldXp + newXp;
+                    mLevelUpExp += PlayerInfo::getAttribute(EXP_NEEDED);
+                    mLevelUpTimer.set(1000);
                 }
-                else
-                {
-                    change = newXp - oldXp;
-                }
+            }
+            else if (id == EXP)
+            {
+                const int gained = change + mLevelUpExp;
+                mLevelUpExp = 0;
 
-                if (change > 0)
-                    addMessageToQueue(toString(change) + " xp");
+                // Experience can also be lost, for example on death
+                if (gained > 0)
+                    addMessageToQueue(toString(gained) + " xp");
             }
         }
     }

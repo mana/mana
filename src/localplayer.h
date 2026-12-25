@@ -243,6 +243,10 @@ class LocalPlayer final : public Being
         int mWalkingDir = 0;            /**< The direction the player is walking in. */
         bool mPathSetByMouse = false;   /**< Tells if the path was set using mouse */
 
+        /** Experience used up by level ups since the last EXP update. */
+        int mLevelUpExp = 0;
+        Timer mLevelUpTimer;            /**< When to forget mLevelUpExp. */
+
         /** Queued messages */
         std::list<std::pair<std::string, int>> mMessages;
         Timer mMessageTimer;
