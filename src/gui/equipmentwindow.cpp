@@ -326,7 +326,7 @@ void EquipmentWindow::mouseMoved(gcn::MouseEvent &event)
         mItemPopup->setEquipmentText(slotName);
 
         if (Item *item = getItem(x, y))
-            mItemPopup->setItem(item->getInfo());
+            mItemPopup->setItem(item->getInfo(), item->getQuantity());
         else
             mItemPopup->setNoItem();
 

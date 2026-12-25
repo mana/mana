@@ -131,7 +131,8 @@ void OutfitContainer::mouseMoved(gcn::MouseEvent &event)
         return;
     }
 
-    mItemPopup->setItem(getDisplayItem(itemId)->getInfo());
+    const Item *item = getDisplayItem(itemId);
+    mItemPopup->setItem(item->getInfo(), item->getQuantity());
     mItemPopup->position(viewport->getMouseX(), viewport->getMouseY());
 }
 

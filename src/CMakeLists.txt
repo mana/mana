@@ -108,6 +108,8 @@ set(SRCS
     gui/widgets/resizegrip.h
     gui/widgets/scrollarea.cpp
     gui/widgets/scrollarea.h
+    gui/widgets/separator.cpp
+    gui/widgets/separator.h
     gui/widgets/setuptab.cpp
     gui/widgets/setuptab.h
     gui/widgets/shopitems.cpp
