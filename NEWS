@@ -13,6 +13,7 @@ Unreleased
 - Fixed particle density of map particle effects that are resized to fit an object
 - Fixed mouse cursor rendering issue on Linux/X11
 - Fixed default height of the Social window
+- Fixed names of targeted players and NPCs appearing in speech bubbles instead of in bold
 - TMWA: Sell unstackable items to an NPC in a single request, instead of one per item
 
 0.8.0 (27 August 2026)
