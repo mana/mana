@@ -92,6 +92,20 @@ class Image : public Resource
         { return mBounds.h; }
 
         /**
+         * Returns the horizontal position of this image within the image it
+         * is a part of, or 0 when it is not a sub-image.
+         */
+        int getSheetX() const
+        { return mBounds.x; }
+
+        /**
+         * Returns the vertical position of this image within the image it is
+         * a part of, or 0 when it is not a sub-image.
+         */
+        int getSheetY() const
+        { return mBounds.y; }
+
+        /**
          * Tells if the system is using OpenGL or SDL
          * @return true if OpenGL, false if SDL.
          */

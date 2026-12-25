@@ -58,7 +58,7 @@ class IgnoredLookModel : public gcn::ListModel
 public:
     int getNumberOfElements() override
     {
-        return 2;
+        return 3;
     }
 
     std::string getElementAt(int i) override
@@ -67,6 +67,7 @@ public:
         {
             case SpriteLook::Normal:        return _("Normal");
             case SpriteLook::SeeThrough:    return _("Gray and see-through");
+            case SpriteLook::Dithered:      return _("Gray and dithered");
         }
         return std::string();
     }

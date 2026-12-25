@@ -36,6 +36,9 @@ enum class SpriteLook
 {
     Normal = 0,
     SeeThrough = 1, /**< Gray and half transparent */
+    Dithered = 2,   /**< Gray and leaving out every other pixel. Unlike with
+                         SeeThrough, the background stays equally visible when
+                         sprites overlap. */
 };
 
 /**
@@ -151,6 +154,12 @@ class Sprite
     private:
         bool updateCurrentAnimation(int dt);
 
+        /**
+         * Sets the current animation, which needs to be the one of the current
+         * action and direction, and starts it.
+         */
+        void setAnimation(const Animation *animation);
+
         float mAlpha = 1.0f;                /**< The alpha opacity used to draw */
 
         SpriteDirection mDirection = DIRECTION_DOWN;    /**< The sprite direction. */
@@ -166,4 +175,11 @@ class Sprite
         Action *mAction = nullptr;          /**< The currently active action. */
         const Animation *mAnimation = nullptr;    /**< The currently active animation. */
         const Frame *mFrame = nullptr;            /**< The currently active frame. */
+
+        /**
+         * When dithered, mSprite has the even pixels of the images and this
+         * one has the odd pixels.
+         */
+        ResourceRef<SpriteDef> mOddSprite;
+        const Animation *mOddAnimation = nullptr; /**< Matches mAnimation. */
 };

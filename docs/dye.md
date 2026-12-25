@@ -52,11 +52,14 @@ are used by existing game data.
 
 The client adds these parts itself, to draw ignored monsters differently.
 They take no palette, are applied after the channels above and are not meant
-for sprite definitions, where a bare letter is a placeholder.
+for sprite definitions, where a bare letter is a placeholder and `C0` and
+`C1` are reported as invalid.
 
-| Part | Effect                                |
-|------|---------------------------------------|
-| D    | turns all colors into shades of gray  |
+| Part | Effect                                                        |
+|------|---------------------------------------------------------------|
+| D    | turns all colors into shades of gray                          |
+| C0   | makes the pixels transparent where x + y is odd in the image  |
+| C1   | makes the pixels transparent where x + y is even in the image |
 
 ## Placeholders
 

@@ -79,13 +79,23 @@ bool Sprite::play(const std::string &spriteAction)
 
     if (animation && animation != mAnimation && animation->getLength() > 0)
     {
-        mAnimation = animation;
-        reset();
-
+        setAnimation(animation);
         return true;
     }
 
     return false;
+}
+
+void Sprite::setAnimation(const Animation *animation)
+{
+    mAnimation = animation;
+    mOddAnimation = nullptr;
+
+    if (mOddSprite)
+        if (Action *action = mOddSprite->getAction(mActionName))
+            mOddAnimation = action->getAnimation(mDirection);
+
+    reset();
 }
 
 bool Sprite::update(int dt)
@@ -142,14 +152,22 @@ void Sprite::draw(Graphics *graphics, int posX, int posY) const
     if (!mFrame->image)
         return;
 
+    Image *image = mFrame->image;
+    const int x = posX + mFrame->offsetX;
+    const int y = posY + mFrame->offsetY;
+
+    // Line up the checkerboard of the sprite sheet with the screen, so that
+    // all dithered sprites leave out the same pixels
+    if (mOddAnimation &&
+            ((x + y - image->getSheetX() - image->getSheetY()) & 1))
+        image = mOddAnimation->getFrame(mFrameIndex)->image;
+
     const float alpha = mLook == SpriteLook::SeeThrough ? mAlpha * 0.5f
                                                         : mAlpha;
-    if (mFrame->image->getAlpha() != alpha)
-        mFrame->image->setAlpha(alpha);
+    if (image->getAlpha() != alpha)
+        image->setAlpha(alpha);
 
-    graphics->drawImage(mFrame->image,
-                        posX + mFrame->offsetX,
-                        posY + mFrame->offsetY);
+    graphics->drawImage(image, x, y);
 }
 
 bool Sprite::setDirection(SpriteDirection direction)
@@ -165,8 +183,7 @@ bool Sprite::setDirection(SpriteDirection direction)
 
         if (animation && animation != mAnimation && animation->getLength() > 0)
         {
-            mAnimation = animation;
-            reset();
+            setAnimation(animation);
         }
 
         return true;
@@ -182,6 +199,7 @@ void Sprite::setLook(SpriteLook look)
 
     ResourceManager *resman = ResourceManager::getInstance();
     ResourceRef<SpriteDef> spriteDef;
+    ResourceRef<SpriteDef> oddSpriteDef;
 
     switch (look)
     {
@@ -190,6 +208,10 @@ void Sprite::setLook(SpriteLook look)
             break;
         case SpriteLook::SeeThrough:
             spriteDef = resman->getSprite(mFileName, mVariant, "D");
+            break;
+        case SpriteLook::Dithered:
+            spriteDef = resman->getSprite(mFileName, mVariant, "D;C0");
+            oddSpriteDef = resman->getSprite(mFileName, mVariant, "D;C1");
             break;
     }
 
@@ -202,9 +224,11 @@ void Sprite::setLook(SpriteLook look)
     const int frameTime = mFrameTime;
 
     mSprite = spriteDef;
+    mOddSprite = oddSpriteDef;
     mLook = look;
     mAction = nullptr;
     mAnimation = nullptr;
+    mOddAnimation = nullptr;
     mFrame = nullptr;
 
     if (!animating)

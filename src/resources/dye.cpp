@@ -251,6 +251,14 @@ Dye::Dye(const std::string &description)
             continue;
         }
 
+        if (next_pos == pos + 2 && description[pos] == 'C' &&
+            (description[pos + 1] == '0' || description[pos + 1] == '1'))
+        {
+            mDitherParity = description[pos + 1] - '0';
+            ++next_pos;
+            continue;
+        }
+
         if (next_pos <= pos + 3 || description[pos + 1] != ':')
         {
             // A bare channel letter is a placeholder that no palette was
@@ -288,6 +296,16 @@ void Dye::update(SDL_Color &color) const
         const int gray = (77 * color.r + 150 * color.g + 29 * color.b) / 256;
         color.r = color.g = color.b = gray;
     }
+}
+
+void Dye::dither(SDL_Color *pixels, int width, int height) const
+{
+    if (!mDitherParity)
+        return;
+
+    for (int y = 0; y < height; ++y, pixels += width)
+        for (int x = (y + *mDitherParity + 1) & 1; x < width; x += 2)
+            pixels[x].a = 0;
 }
 
 void Dye::applyPalettes(SDL_Color &color) const
