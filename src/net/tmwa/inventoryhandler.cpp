@@ -29,6 +29,8 @@
 #include "localplayer.h"
 #include "log.h"
 
+#include "gui/viewport.h"
+
 #include "net/tmwa/messagein.h"
 #include "net/tmwa/messageout.h"
 #include "net/tmwa/protocol.h"
@@ -104,6 +106,10 @@ InventoryHandler::InventoryHandler()
 
 InventoryHandler::~InventoryHandler()
 {
+    // A menu opened on a storage item refers to the storage window
+    if (viewport)
+        viewport->closePopupMenu();
+
     // The storage window can't outlive the inventory it displays
     delete mStorageWindow;
     delete mStorage;
@@ -235,9 +241,8 @@ void InventoryHandler::handleMessage(MessageIn &msg)
             amount = msg.readInt16();
             if (Item *item = inventory->getItem(index))
             {
-                item->increaseQuantity(-amount);
-                if (item->getQuantity() == 0)
-                    inventory->removeItemAt(index);
+                inventory->setItem(index, item->getId(),
+                                   item->getQuantity() - amount);
                 inventoryWindow->updateButtons();
             }
             break;
@@ -307,12 +312,8 @@ void InventoryHandler::handleMessage(MessageIn &msg)
                 card = msg.readInt16();
 
             if (Item *item = mStorage->getItem(index))
-            {
-                item->setId(itemId);
-                item->increaseQuantity(amount);
-            }
-            else
-                mStorage->setItem(index, itemId, amount);
+                amount += item->getQuantity();
+            mStorage->setItem(index, itemId, amount);
             break;
 
         case SMSG_PLAYER_STORAGE_REMOVE:
@@ -321,14 +322,15 @@ void InventoryHandler::handleMessage(MessageIn &msg)
             amount = msg.readInt16();
             if (Item *item = mStorage->getItem(index))
             {
-                item->increaseQuantity(-amount);
-                if (item->getQuantity() == 0)
-                    mStorage->removeItemAt(index);
+                mStorage->setItem(index, item->getId(),
+                                  item->getQuantity() - amount);
             }
             break;
 
         case SMSG_PLAYER_STORAGE_CLOSE:
-            // Storage access has been closed
+            // Storage access has been closed. Also close the popup menu, since
+            // a menu opened on a storage item refers to the storage window.
+            viewport->closePopupMenu();
             delete mStorageWindow;
             mStorageWindow = nullptr;
 
