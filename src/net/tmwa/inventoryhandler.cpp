@@ -241,9 +241,8 @@ void InventoryHandler::handleMessage(MessageIn &msg)
             amount = msg.readInt16();
             if (Item *item = inventory->getItem(index))
             {
-                item->increaseQuantity(-amount);
-                if (item->getQuantity() == 0)
-                    inventory->removeItemAt(index);
+                inventory->setItem(index, item->getId(),
+                                   item->getQuantity() - amount);
                 inventoryWindow->updateButtons();
             }
             break;
@@ -313,12 +312,8 @@ void InventoryHandler::handleMessage(MessageIn &msg)
                 card = msg.readInt16();
 
             if (Item *item = mStorage->getItem(index))
-            {
-                item->setId(itemId);
-                item->increaseQuantity(amount);
-            }
-            else
-                mStorage->setItem(index, itemId, amount);
+                amount += item->getQuantity();
+            mStorage->setItem(index, itemId, amount);
             break;
 
         case SMSG_PLAYER_STORAGE_REMOVE:
@@ -327,9 +322,8 @@ void InventoryHandler::handleMessage(MessageIn &msg)
             amount = msg.readInt16();
             if (Item *item = mStorage->getItem(index))
             {
-                item->increaseQuantity(-amount);
-                if (item->getQuantity() == 0)
-                    mStorage->removeItemAt(index);
+                mStorage->setItem(index, item->getId(),
+                                  item->getQuantity() - amount);
             }
             break;
 

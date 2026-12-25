@@ -193,7 +193,9 @@ void TradeHandler::handleMessage(MessageIn &msg)
                         }
                         tradeWindow->addItem(item->getId(), true, quantity);
 
-                        item->increaseQuantity(-quantity);
+                        PlayerInfo::getInventory()->setItem(
+                            index, item->getId(),
+                            item->getQuantity() - quantity);
                         break;
                     case 1:
                         // Add item failed - player overweighted
