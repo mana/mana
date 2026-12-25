@@ -169,6 +169,28 @@ Once the dependencies are installed, use CMake:
 This produces an executable in `build/src/mana`. Be sure to run it from the
 repository root so that it can find its data files.
 
+Building with Nix
+-----------------
+
+On Linux, [Nix](https://nixos.org/) 2.27 or later can build and run the client
+with all its dependencies. This needs the `nix-command` and `flakes`
+experimental features to be enabled:
+
+    nix run git+https://github.com/mana/mana
+
+In a checkout of the repository, first fetch the submodules, since Guichan is
+built from there. Then `nix build` produces `result/bin/mana`:
+
+    git submodule update --init
+    nix build
+
+For development, `nix develop` opens a shell with the dependencies available,
+in which CMake can be used as described above:
+
+    nix develop
+    cmake -B build . -DUSE_SYSTEM_GUICHAN=OFF
+    cmake --build build
+
 Installing the Client
 ---------------------
 
