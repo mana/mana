@@ -100,6 +100,7 @@ InventoryHandler::InventoryHandler()
     inventoryHandler = this;
 
     listen(Event::ItemChannel);
+    listen(Event::GameChannel);
 }
 
 InventoryHandler::~InventoryHandler()
@@ -494,6 +495,18 @@ void InventoryHandler::event(Event::Channel channel,
                     }
                 }
             }
+        }
+    }
+    else if (channel == Event::GameChannel)
+    {
+        if (event.getType() == Event::Destructing)
+        {
+            // The server doesn't close the storage when leaving the game
+            delete mStorageWindow;
+            mStorageWindow = nullptr;
+
+            delete mStorage;
+            mStorage = nullptr;
         }
     }
 }
