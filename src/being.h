@@ -285,6 +285,13 @@ class Being : public ActorSprite, public EventListener, public gcn::DeathListene
         unsigned getSpriteCount() const
         { return mSpriteStates.size(); }
 
+        /**
+         * Returns the ID of the item in the given sprite slot, or 0 if there
+         * is none.
+         */
+        int getSpriteID(unsigned slot) const
+        { return slot < mSpriteStates.size() ? mSpriteStates[slot].id : 0; }
+
         bool drawnWhenBehind() const override;
 
         /**

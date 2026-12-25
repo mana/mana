@@ -515,4 +515,35 @@ size_t InventoryHandler::getSize(int type) const
     }
 }
 
+int InventoryHandler::getEquipmentSpriteSlot(unsigned int slotIndex) const
+{
+    // The server uses the same equipment slot for the cape as for the
+    // necklace, and calls the rings "misc"
+    switch (slotIndex)
+    {
+        case EQUIP_TORSO_SLOT:
+            return SPRITE_TOPCLOTHES;
+        case EQUIP_ARMS_SLOT:
+            return SPRITE_GLOVES;
+        case EQUIP_HEAD_SLOT:
+            return SPRITE_HAT;
+        case EQUIP_LEGS_SLOT:
+            return SPRITE_BOTTOMCLOTHES;
+        case EQUIP_FEET_SLOT:
+            return SPRITE_SHOE;
+        case EQUIP_RING1_SLOT:
+            return SPRITE_MISC1;
+        case EQUIP_RING2_SLOT:
+            return SPRITE_MISC2;
+        case EQUIP_NECKLACE_SLOT:
+            return SPRITE_CAPE;
+        case EQUIP_FIGHT1_SLOT:
+            return SPRITE_WEAPON;
+        case EQUIP_FIGHT2_SLOT:
+            return SPRITE_SHIELD;
+        default:
+            return -1;
+    }
+}
+
 } // namespace TmwAthena
