@@ -85,12 +85,12 @@ public:
     { return false; }
 
     /**
-     * Returns the x coordinate in tiles of the actor.
+     * Returns the x coordinate in tiles of the actor, or 0 without a map.
      */
     virtual int getTileX() const;
 
     /**
-     * Returns the y coordinate in tiles of the actor.
+     * Returns the y coordinate in tiles of the actor, or 0 without a map.
      */
     virtual int getTileY() const;
 

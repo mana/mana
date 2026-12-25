@@ -193,6 +193,9 @@ void PlayerHandler::handleMessage(MessageIn &msg)
 
                 /* Scroll if necessary */
                 Map *map = game->getCurrentMap();
+                if (!map)
+                    break;  // Loading the map failed
+
                 int tileX = local_player->getTileX();
                 int tileY = local_player->getTileY();
                 if (!sameMap

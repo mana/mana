@@ -23,18 +23,27 @@
 
 #include "log.h"
 
+#include <algorithm>
 #include <cassert>
 #include <cstdlib>
 #include <zlib.h>
 
 /**
  * Inflates either zlib or gzip deflated memory. The inflated memory is
- * expected to be freed by the caller.
+ * expected to be freed by the caller, also when an error is returned.
+ *
+ * At most \a maxLength bytes are inflated: a stream that would inflate to
+ * more fails with Z_BUF_ERROR, as does a stream that ends early. Bytes after
+ * the end of the stream are ignored.
  */
 int inflateMemory(unsigned char *in, unsigned int inLength,
-                  unsigned char *&out, unsigned int &outLength)
+                  unsigned char *&out, unsigned int &outLength,
+                  unsigned int maxLength)
 {
-    int bufferSize = 256 * 1024;
+    // One byte more than allowed, to tell a stream that fills the buffer
+    // exactly from one that is too long.
+    const size_t bufferLimit = size_t(maxLength) + 1;
+    size_t bufferSize = std::min<size_t>(256 * 1024, bufferLimit);
     int ret;
     z_stream strm;
 
@@ -70,38 +79,53 @@ int inflateMemory(unsigned char *in, unsigned int inLength,
                 ret = Z_DATA_ERROR;
             case Z_DATA_ERROR:
             case Z_MEM_ERROR:
+            case Z_BUF_ERROR: // The input ended before the stream did
                 (void) inflateEnd(&strm);
                 return ret;
         }
 
-        if (ret != Z_STREAM_END)
+        if (ret != Z_STREAM_END && strm.avail_out == 0)
         {
-            out = (unsigned char*) realloc(out, bufferSize * 2);
-
-            if (out == nullptr)
+            if (bufferSize == bufferLimit)
             {
+                // The stream inflates to more than maxLength bytes
+                inflateEnd(&strm);
+                return Z_BUF_ERROR;
+            }
+
+            const size_t newSize = std::min(bufferSize * 2, bufferLimit);
+            auto *newOut = (unsigned char*) realloc(out, newSize);
+
+            if (newOut == nullptr)
+            {
+                // The caller frees the old buffer
                 inflateEnd(&strm);
                 return Z_MEM_ERROR;
             }
 
+            out = newOut;
             strm.next_out = out + bufferSize;
-            strm.avail_out = bufferSize;
-            bufferSize *= 2;
+            strm.avail_out = newSize - bufferSize;
+            bufferSize = newSize;
         }
     }
     while (ret != Z_STREAM_END);
-    assert(strm.avail_in == 0);
 
-    outLength = bufferSize - strm.avail_out;
+    const size_t length = bufferSize - strm.avail_out;
     (void) inflateEnd(&strm);
-    return ret == Z_STREAM_END ? Z_OK : Z_DATA_ERROR;
+
+    if (length > maxLength)
+        return Z_BUF_ERROR;
+
+    outLength = length;
+    return Z_OK;
 }
 
 int inflateMemory(unsigned char *in, unsigned int inLength,
-                  unsigned char *&out)
+                  unsigned char *&out, unsigned int maxLength)
 {
     unsigned int outLength = 0;
-    int ret = inflateMemory(in, inLength, out, outLength);
+    int ret = inflateMemory(in, inLength, out, outLength, maxLength);
 
     if (ret != Z_OK || out == nullptr)
     {
@@ -116,6 +140,10 @@ int inflateMemory(unsigned char *in, unsigned int inLength,
         else if (ret == Z_DATA_ERROR)
         {
             Log::error("Incorrect zlib compressed data!");
+        }
+        else if (ret == Z_BUF_ERROR)
+        {
+            Log::error("Truncated or too long zlib compressed data!");
         }
         else
         {
