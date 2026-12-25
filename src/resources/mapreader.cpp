@@ -409,10 +409,15 @@ static void readLayer(XML::Node node, Map *map)
             {
                 if (compression == "gzip" || compression == "zlib")
                 {
-                    // Inflate the gzipped layer data
+                    // Inflate the gzipped layer data. The layer uses
+                    // w * h * 4 bytes: allow some more, as extra data is
+                    // ignored, but not so much that a small layer from an
+                    // update server can make it exhaust memory.
+                    const size_t maxInflated =
+                        size_t(w) * h * 4 + 1024 * 1024;
                     unsigned char *inflated;
                     unsigned int inflatedSize =
-                        inflateMemory(binData, binLen, inflated);
+                        inflateMemory(binData, binLen, inflated, maxInflated);
 
                     free(binData);
                     binData = inflated;
