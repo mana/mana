@@ -42,11 +42,13 @@ class TextPopup : public Popup
          */
         void show(int x, int y,
                   const std::string &str1,
-                  const std::string &str2 = std::string());
+                  const std::string &str2 = std::string(),
+                  const std::string &str3 = std::string());
 
         void mouseMoved(gcn::MouseEvent &mouseEvent) override;
 
     private:
         gcn::Label *mText1;
         gcn::Label *mText2;
+        gcn::Label *mText3;
 };
