@@ -213,7 +213,7 @@ void ItemShortcutContainer::mouseMoved(gcn::MouseEvent &event)
 {
     if (Item *item = getItemAt(event.getX(), event.getY()))
     {
-        mItemPopup->setItem(item->getInfo());
+        mItemPopup->setItem(item->getInfo(), item->getQuantity());
         mItemPopup->position(viewport->getMouseX(), viewport->getMouseY());
     }
     else

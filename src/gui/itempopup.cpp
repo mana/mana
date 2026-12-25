@@ -29,6 +29,7 @@
 
 #include "gui/widgets/icon.h"
 #include "gui/widgets/label.h"
+#include "gui/widgets/separator.h"
 #include "gui/widgets/textbox.h"
 
 #include "utils/format.h"
@@ -101,12 +102,20 @@ ItemPopup::ItemPopup():
     mItemWeight = new TextBox;
     mItemWeight->setEditable(false);
 
+    // Item Total Weight
+    mItemTotalWeight = new TextBox;
+    mItemTotalWeight->setEditable(false);
+
+    mSeparator = new Separator;
+
     mIcon = new Icon;
 
     add(mItemName);
     add(mItemDesc);
     add(mItemEffect);
     add(mItemWeight);
+    add(mSeparator);
+    add(mItemTotalWeight);
     add(mIcon);
 
     addMouseListener(this);
@@ -143,14 +152,28 @@ void ItemPopup::setNoItem()
     mItemDesc->setText(std::string());
     mItemEffect->setText(std::string());
     mItemWeight->setText(std::string());
+    mItemTotalWeight->setText(std::string());
+    mSeparator->setVisible(false);
+
+    // Forget the last shown item so it can be shown again
+    mLastItemName.clear();
+    mLastItemEquipSlot.clear();
+    mLastItemQuantity = -1;
 
     setContentSize(mItemName->getWidth(), mItemName->getHeight());
 }
 
-void ItemPopup::setItem(const ItemInfo &item, bool showImage)
+void ItemPopup::setItem(const ItemInfo &item, int quantity, bool showImage)
 {
-    if (item.name == mItemName->getCaption())
+    // The equipment slot is part of the caption, so hovering the same item in
+    // another slot (like the second ring) must update the popup too
+    if (item.name == mLastItemName && quantity == mLastItemQuantity &&
+        mItemEquipSlot == mLastItemEquipSlot)
         return;
+
+    mLastItemName = item.name;
+    mLastItemEquipSlot = mItemEquipSlot;
+    mLastItemQuantity = quantity;
 
     int space = 0;
 
@@ -195,6 +218,21 @@ void ItemPopup::setItem(const ItemInfo &item, bool showImage)
                                 Units::formatWeight(item.weight)),
                                 ITEMPOPUP_WRAP_WIDTH);
 
+    if (quantity > 1)
+    {
+        mItemTotalWeight->setTextWrapped(strformat(_("Total weight: {}"),
+                                Units::formatWeight(quantity * item.weight)),
+                                ITEMPOPUP_WRAP_WIDTH);
+        mSeparator->setVisible(true);
+    }
+    else
+    {
+        // The total weight row is only shown for stacks. This also resets the
+        // minimum width, unlike setText.
+        mItemTotalWeight->setTextWrapped(std::string(), ITEMPOPUP_WRAP_WIDTH);
+        mSeparator->setVisible(false);
+    }
+
     int minWidth = mItemName->getWidth() + space;
 
     if (mItemDesc->getMinWidth() > minWidth)
@@ -203,24 +241,34 @@ void ItemPopup::setItem(const ItemInfo &item, bool showImage)
         minWidth = mItemEffect->getMinWidth();
     if (mItemWeight->getMinWidth() > minWidth)
         minWidth = mItemWeight->getMinWidth();
+    if (mItemTotalWeight->getMinWidth() > minWidth)
+        minWidth = mItemTotalWeight->getMinWidth();
+
+    mSeparator->setWidth(minWidth);
 
     const int descHeight = mItemDesc->getHeight();
     const int effectHeight = mItemEffect->getHeight();
     const int weightHeight = mItemWeight->getHeight();
+    const int separatorHeight = quantity > 1 ? mSeparator->getHeight() : 0;
+    const int totalWeightHeight =
+            quantity > 1 ? mItemTotalWeight->getHeight() : 0;
 
     int nameHeight = std::max(mItemName->getHeight(), mIcon->getHeight());
     nameHeight += getPadding();
 
     if (item.effect.empty())
     {
-        setContentSize(minWidth, nameHeight + descHeight + weightHeight + getPadding());
+        setContentSize(minWidth,
+                       nameHeight + descHeight + weightHeight +
+                       separatorHeight + totalWeightHeight + getPadding());
 
         mItemWeight->setPosition(0, nameHeight + descHeight + getPadding());
     }
     else
     {
-        setContentSize(minWidth, nameHeight + descHeight + effectHeight +
-                       weightHeight + getPadding());
+        setContentSize(minWidth,
+                       nameHeight + descHeight + effectHeight + weightHeight +
+                       separatorHeight + totalWeightHeight + getPadding());
 
         mItemWeight->setPosition(0, nameHeight + descHeight + effectHeight +
                                  getPadding());
@@ -228,6 +276,13 @@ void ItemPopup::setItem(const ItemInfo &item, bool showImage)
 
     mItemDesc->setPosition(0, nameHeight);
     mItemEffect->setPosition(0, nameHeight + descHeight + getPadding());
+
+    // The separator and the total weight row go below the weight row
+    const int effectHeightOrZero = item.effect.empty() ? 0 : effectHeight;
+    const int separatorY = nameHeight + descHeight + effectHeightOrZero +
+                           weightHeight + getPadding();
+    mSeparator->setPosition(0, separatorY);
+    mItemTotalWeight->setPosition(0, separatorY + separatorHeight);
 }
 
 void ItemPopup::mouseMoved(gcn::MouseEvent &event)
