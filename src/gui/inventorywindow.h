@@ -106,6 +106,12 @@ class InventoryWindow final : public Window,
 
     private:
         /**
+         * Moves all of an item in this window to the storage, or from the
+         * storage to the inventory.
+         */
+        void moveItem(const Item *item);
+
+        /**
          * Updates the weight bar.
          */
         void updateWeight();

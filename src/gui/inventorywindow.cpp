@@ -49,6 +49,7 @@
 #include <guichan/font.hpp>
 #include <guichan/mouseinput.hpp>
 
+#include <cstdint>
 #include <string>
 
 // These names are here because we want translations for these "use button"
@@ -250,27 +251,47 @@ void InventoryWindow::mouseClicked(gcn::MouseEvent &event)
 {
     Window::mouseClicked(event);
 
+    // Clicks on the other widgets in the window end up here as well
+    if (event.getSource() != mItems)
+        return;
+
     Item *item = mItems->getSelectedItem();
     if (!item)
         return;
 
-    if (event.getSource() == mItems && isDoubleClick(item->getInvIndex())
-        && isMainInventory())
+    if (event.getButton() == gcn::MouseEvent::LEFT)
     {
-        if (item->getInfo().activatable)
-        {
-            action(gcn::ActionEvent(mUseButton,
-                                    mUseButton->getActionEventId()));
-        }
-        else if (item->isEquippable())
-        {
-            action(gcn::ActionEvent(mEquipButton,
-                                    mEquipButton->getActionEventId()));
-        }
-        return;
-    }
+        const bool storageOpen = PlayerInfo::getStorageCount() > 0;
 
-    if (event.getButton() == gcn::MouseEvent::RIGHT)
+        if (storageOpen &&
+            (event.isShiftPressed() ||
+             keyboard.isKeyActive(KeyboardConfig::KEY_EMOTE)))
+        {
+            moveItem(item);
+        }
+        // Not using the slot index, since the inventory and the storage have
+        // the same indexes
+        else if (isDoubleClick((int)(intptr_t)item))
+        {
+            if (storageOpen)
+            {
+                // Whole stacks are only moved with a modifier key
+                if (item->getQuantity() == 1)
+                    moveItem(item);
+            }
+            else if (item->getInfo().activatable)
+            {
+                action(gcn::ActionEvent(mUseButton,
+                                        mUseButton->getActionEventId()));
+            }
+            else if (item->isEquippable())
+            {
+                action(gcn::ActionEvent(mEquipButton,
+                                        mEquipButton->getActionEventId()));
+            }
+        }
+    }
+    else if (event.getButton() == gcn::MouseEvent::RIGHT)
     {
         /* Convert relative to the window coordinates to absolute screen
          * coordinates.
@@ -279,29 +300,18 @@ void InventoryWindow::mouseClicked(gcn::MouseEvent &event)
         const int my = event.getY() + getY();
         viewport->showPopup(this, mx, my, item, isMainInventory());
     }
+}
 
-    if (event.getButton() == gcn::MouseEvent::LEFT)
-    {
-        if (instances.size() > 1 && keyboard.isKeyActive(KeyboardConfig::KEY_EMOTE))
-        {
-            if (mInventory->isMainInventory())
-            {
-                Event event = item->createEvent(Event::DoMove);
-                event.setInt("amount", item->getQuantity());
-                event.setInt("source", Inventory::INVENTORY);
-                event.setInt("destination", Inventory::STORAGE);
-                event.trigger(Event::ItemChannel);
-            }
-            else
-            {
-                Event event = item->createEvent(Event::DoMove);
-                event.setInt("amount", item->getQuantity());
-                event.setInt("source", Inventory::STORAGE);
-                event.setInt("destination", Inventory::INVENTORY);
-                event.trigger(Event::ItemChannel);
-            }
-        }
-    }
+void InventoryWindow::moveItem(const Item *item)
+{
+    const bool store = isMainInventory();
+
+    Event event = item->createEvent(Event::DoMove);
+    event.setInt("amount", item->getQuantity());
+    event.setInt("source", store ? Inventory::INVENTORY : Inventory::STORAGE);
+    event.setInt("destination",
+                 store ? Inventory::STORAGE : Inventory::INVENTORY);
+    event.trigger(Event::ItemChannel);
 }
 
 void InventoryWindow::keyReleased(gcn::KeyEvent &event)
