@@ -348,7 +348,8 @@ static void readLayer(XML::Node node, Map *map)
 
                 // TODO: Consider supporting "Hidden", "Version" and "NotVersion"
 
-                if (pname == "Mask")
+                // Collision layers have no MapLayer to mask
+                if (pname == "Mask" && layer)
                 {
                     layer->setMask(atoi(value.c_str()));
                 }
