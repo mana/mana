@@ -169,10 +169,10 @@ Item *ItemContainer::getSelectedItem() const
 
 Item *ItemContainer::getItemAt(int index) const
 {
-    if (index < 0 || index >= static_cast<int>(mVisibleItems.size()))
+    if (index < 0 || index >= static_cast<int>(mVisibleSlots.size()))
         return nullptr;
 
-    return mVisibleItems[index];
+    return mInventory->getItem(mVisibleSlots[index]);
 }
 
 void ItemContainer::setFilter(const std::string &filter)
@@ -187,36 +187,36 @@ void ItemContainer::setFilter(const std::string &filter)
 
 void ItemContainer::updateVisibleItems()
 {
-    Item *selectedItem = getSelectedItem();
+    const int selectedSlot = mSelectedIndex == NO_SLOT_INDEX
+                             ? NO_SLOT_INDEX : mVisibleSlots[mSelectedIndex];
 
     mInventoryRevision = mInventory->getRevision();
-    mVisibleItems.clear();
+    mVisibleSlots.clear();
 
     for (int i = 0, end = mInventory->getLastUsedSlot() + 1; i < end; i++)
     {
-        Item *item = mInventory->getItem(i);
-        if (item && !item->getId())
-            item = nullptr;
+        const Item *item = mInventory->getItem(i);
 
         // Without a filter, the empty slots in between are shown as well
         if (!mFilter.empty() &&
             (!item || normalize(item->getInfo().name).find(mFilter) == std::string::npos))
             continue;
 
-        mVisibleItems.push_back(item);
+        mVisibleSlots.push_back(i);
     }
 
-    // Keep the selection on the same item, as long as it is still visible
-    if (selectedItem)
+    // Keep the same slot selected, as long as it is still visible
+    if (selectedSlot != NO_SLOT_INDEX)
     {
-        auto it = std::find(mVisibleItems.begin(), mVisibleItems.end(),
-                            selectedItem);
-        setSelectedIndex(it == mVisibleItems.end()
+        auto it = std::find(mVisibleSlots.begin(), mVisibleSlots.end(),
+                            selectedSlot);
+        setSelectedIndex(it == mVisibleSlots.end() ||
+                         !mInventory->getItem(selectedSlot)
                          ? NO_SLOT_INDEX
-                         : static_cast<int>(it - mVisibleItems.begin()));
+                         : static_cast<int>(it - mVisibleSlots.begin()));
     }
 
-    if (mHighlightedIndex >= static_cast<int>(mVisibleItems.size()))
+    if (mHighlightedIndex >= static_cast<int>(mVisibleSlots.size()))
         mHighlightedIndex = NO_SLOT_INDEX;
 
     adjustHeight();
@@ -503,7 +503,7 @@ void ItemContainer::death(const gcn::Event &event)
 void ItemContainer::adjustHeight()
 {
     auto &slotSkin = gui->getTheme()->getSkin(SkinType::ItemSlot);
-    const int slotCount = static_cast<int>(mVisibleItems.size());
+    const int slotCount = static_cast<int>(mVisibleSlots.size());
 
     mGridRows = std::max(1, (slotCount + mGridColumns - 1) / mGridColumns);
 
