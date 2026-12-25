@@ -135,6 +135,10 @@ void PopupMenu::showPopup(int x, int y, Being *being)
                     onBeing(beingId, [](Being *being) {
                         chatWindow->addInputText("/w \"" + being->getName() + "\" ");
                     }));
+            addItem(strformat(_("Inspect {}..."), name),
+                    onBeing(beingId, [](Being *being) {
+                        new EquipmentWindow(being);
+                    }));
 
             addSeparator();
 

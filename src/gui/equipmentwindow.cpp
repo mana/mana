@@ -21,11 +21,13 @@
 
 #include "gui/widgets/button.h"
 
+#include "being.h"
 #include "equipment.h"
 #include "graphics.h"
 #include "inventory.h"
 #include "item.h"
 #include "localplayer.h"
+#include "playerinfo.h"
 
 #include "gui/equipmentwindow.h"
 #include "gui/gui.h"
@@ -76,6 +78,25 @@ EquipmentWindow::EquipmentWindow(Equipment *equipment):
     add(mUnequip);
 }
 
+EquipmentWindow::EquipmentWindow(const Being *player):
+    Window(player->getName()),
+    mEquipment(PlayerInfo::getEquipment()),
+    mPlayer(player)
+{
+    mItemPopup = new ItemPopup;
+
+    auto *playerBox = new PlayerBox(player);
+    playerBox->setDimension(gcn::Rectangle(50, 80, 74, 123));
+    add(playerBox);
+
+    setCloseButton(true);
+    setContentSize(175, 290);
+    center();
+    setVisible(true);
+
+    listen(Event::ActorSpriteChannel);
+}
+
 EquipmentWindow::~EquipmentWindow()
 {
     delete mItemPopup;
@@ -104,7 +125,7 @@ void EquipmentWindow::draw(gcn::Graphics *graphics)
 
         boxSkin.draw(g, boxState);
 
-        Item *item = mEquipment->getEquipment(i);
+        Item *item = getEquipment(i);
         float alpha = 1.0f;
 
         if (item)
@@ -144,8 +165,52 @@ void EquipmentWindow::draw(gcn::Graphics *graphics)
             if (!icon.empty())
                 if (auto image = theme->getIcon(icon))
                     g->drawImage(image, boxPos.x + boxSkin.padding, boxPos.y + boxSkin.padding);
+
+            if (!isSlotKnown(i))
+            {
+                const int fontHeight = getFont()->getHeight();
+
+                g->setFont(getFont());
+                g->setColor(Theme::getThemeColor(Theme::TEXT));
+                g->drawText("?",
+                            boxPos.x + boxSkin.width / 2,
+                            boxPos.y + (boxSkin.height - fontHeight) / 2,
+                            gcn::Graphics::CENTER);
+            }
         }
     }
+}
+
+/**
+ * Returns whether we know what is in the given equipment slot, which is not
+ * the case for all slots of other players.
+ */
+bool EquipmentWindow::isSlotKnown(int slotIndex) const
+{
+    return !mPlayer ||
+           Net::getInventoryHandler()->getEquipmentSpriteSlot(slotIndex) >= 0;
+}
+
+/**
+ * Returns the item in the given equipment slot, if any. For other players, it
+ * is based on the items shown on their character.
+ */
+Item *EquipmentWindow::getEquipment(int slotIndex) const
+{
+    if (!mPlayer)
+        return mEquipment->getEquipment(slotIndex);
+
+    auto *inventoryHandler = Net::getInventoryHandler();
+    const int spriteSlot = inventoryHandler->getEquipmentSpriteSlot(slotIndex);
+    const int itemId = spriteSlot >= 0 ? mPlayer->getSpriteID(spriteSlot) : 0;
+    if (itemId <= 0)
+        return nullptr;
+
+    auto &item = mPlayerItems[slotIndex];
+    if (!item || item->getId() != itemId)
+        item = std::make_unique<Item>(itemId, 1);
+
+    return item.get();
 }
 
 /**
@@ -161,11 +226,30 @@ Item *EquipmentWindow::getTwoHandedWeaponBlocking(int slotIndex) const
     if (slotIndex != TmwAthena::EQUIP_FIGHT2_SLOT)
         return nullptr;
 
-    Item *item = mEquipment->getEquipment(TmwAthena::EQUIP_FIGHT1_SLOT);
+    Item *item = getEquipment(TmwAthena::EQUIP_FIGHT1_SLOT);
     if (item && item->getInfo().type == ITEM_EQUIPMENT_TWO_HANDS_WEAPON)
         return item;
 
     return nullptr;
+}
+
+void EquipmentWindow::close()
+{
+    Window::close();
+
+    if (mPlayer)
+        scheduleDelete();
+}
+
+void EquipmentWindow::event(Event::Channel channel, const Event &event)
+{
+    if (channel == Event::ActorSpriteChannel &&
+        event.getType() == Event::Destroyed &&
+        event.getActor("source") == mPlayer)
+    {
+        // This hides the window, so the player is no longer accessed
+        close();
+    }
 }
 
 void EquipmentWindow::action(const gcn::ActionEvent &event)
@@ -182,6 +266,9 @@ void EquipmentWindow::action(const gcn::ActionEvent &event)
  */
 bool EquipmentWindow::handleDrop(const Drag &drag, int absX, int absY)
 {
+    if (mPlayer)
+        return false;
+
     if (drag.source == this)
     {
         int widgetX = 0;
@@ -242,7 +329,7 @@ Item *EquipmentWindow::getItem(int x, int y) const
     if (index == -1)
         return nullptr;
 
-    if (Item *item = mEquipment->getEquipment(index))
+    if (Item *item = getEquipment(index))
         return item;
 
     return getTwoHandedWeaponBlocking(index);
@@ -257,6 +344,11 @@ std::string EquipmentWindow::getSlotName(int x, int y) const
 void EquipmentWindow::mousePressed(gcn::MouseEvent& mouseEvent)
 {
     Window::mousePressed(mouseEvent);
+
+    // The equipment of other players can only be looked at
+    if (mPlayer)
+        return;
+
     if (mouseEvent.getButton() == gcn::MouseEvent::LEFT)
         mClickedIndex = -1;
 
@@ -321,7 +413,7 @@ void EquipmentWindow::mouseMoved(gcn::MouseEvent &event)
 
     // Show ItemTooltip
     std::string slotName = getSlotName(x, y);
-    if (!slotName.empty())
+    if (!slotName.empty() && isSlotKnown(getBoxIndex(x, y)))
     {
         mItemPopup->setEquipmentText(slotName);
 
