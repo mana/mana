@@ -25,6 +25,7 @@
 #include "playerinfo.h"
 #include "units.h"
 
+#include "gui/chatwindow.h"
 #include "gui/setup.h"
 
 #include "gui/widgets/button.h"
@@ -59,6 +60,11 @@ class AttrDisplay : public Container
 
         virtual std::string update();
         virtual Type getType() { return UNKNOWN; }
+
+        /**
+         * Returns the short name and value of the attribute, for use in chat.
+         */
+        std::string getChatText() const;
 
     protected:
         AttrDisplay(int id, const std::string &name);
@@ -108,7 +114,7 @@ StatusWindow::StatusWindow():
     setDefaultSize((windowContainer->getWidth() - 365) / 2,
                    (windowContainer->getHeight() - 255) / 2, 480, 275);
     setMinWidth(480);
-    setMinHeight(131);
+    setMinHeight(147);
 
     // ----------------------
     // Status Part
@@ -199,6 +205,9 @@ StatusWindow::StatusWindow():
         mCorrectionPointsLabel = new Label("Correction points: 0");
         place(4, attributesFirstRow + 3, mCorrectionPointsLabel, 4);
     }
+
+    auto chatButton = new Button(_("Stats to chat"), "stats to chat", this);
+    place(8, attributesFirstRow + 3, chatButton, 3);
 
     loadWindowState();
 
@@ -298,6 +307,25 @@ void StatusWindow::event(Event::Channel channel,
             }
         }
     }
+}
+
+void StatusWindow::action(const gcn::ActionEvent &event)
+{
+    if (event.getId() == "stats to chat")
+        chatWindow->addInputText(getChatText());
+}
+
+std::string StatusWindow::getChatText() const
+{
+    // Not translated, since other players may use a different language
+    std::string text = fmt::format("Level:{}",
+                                   PlayerInfo::getAttribute(LEVEL));
+
+    for (const auto &[_, attr] : mAttrs)
+        if (attr->getType() == AttrDisplay::CHANGEABLE)
+            text += " " + attr->getChatText();
+
+    return text;
 }
 
 void StatusWindow::updateAttrs()
@@ -449,6 +477,40 @@ std::string AttrDisplay::update()
     mValue->setCaption(value);
 
     return mName;
+}
+
+/**
+ * Returns the usual short name of the attributes that eAthena has. On
+ * manaserv, the attributes and their names are defined by the server.
+ */
+static std::string getShortName(int id, const std::string &name)
+{
+    if (Net::getNetworkType() != ServerType::ManaServ)
+    {
+        switch (id)
+        {
+            case TmwAthena::STRENGTH:       return "str";
+            case TmwAthena::AGILITY:        return "agi";
+            case TmwAthena::VITALITY:       return "vit";
+            case TmwAthena::INTELLIGENCE:   return "int";
+            case TmwAthena::DEXTERITY:      return "dex";
+            case TmwAthena::LUCK:           return "luk";
+        }
+    }
+
+    return name;
+}
+
+std::string AttrDisplay::getChatText() const
+{
+    const std::string name = getShortName(mId, mName);
+    const int base = PlayerInfo::getStatBase(mId);
+    const int bonus = PlayerInfo::getStatMod(mId);
+
+    if (bonus)
+        return fmt::format("{}:{}={}{:+}", name, base + bonus, base, bonus);
+
+    return fmt::format("{}:{}", name, base);
 }
 
 DerDisplay::DerDisplay(int id, const std::string &name):
