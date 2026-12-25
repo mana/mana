@@ -131,6 +131,7 @@ void EquipmentWindow::draw(gcn::Graphics *graphics)
 
             if (i == TmwAthena::EQUIP_PROJECTILE_SLOT)
             {
+                graphics->setFont(getFont());
                 g->setColor(Theme::getThemeColor(Theme::TEXT));
                 graphics->drawText(toString(item->getQuantity()),
                                    boxPos.x + boxSkin.width / 2,

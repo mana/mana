@@ -220,6 +220,7 @@ void Viewport::draw(gcn::Graphics *gcnGraphics)
 
     if (mDebugFlags & Map::DEBUG_BEING_IDS)
     {
+        graphics->setFont(getFont());
         graphics->setColor(gcn::Color(255, 0, 255, 255));
         for (auto actor : actorSpriteManager->getAll())
         {
@@ -392,6 +393,7 @@ void Viewport::_drawDebugPath(Graphics *graphics)
 void Viewport::_drawPath(Graphics *graphics, const Path &path,
                          gcn::Color color)
 {
+    graphics->setFont(getFont());
     graphics->setColor(color);
 
     for (auto pos : path)
