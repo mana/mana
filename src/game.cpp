@@ -42,6 +42,7 @@
 #include "sound.h"
 
 #include "gui/abilitieswindow.h"
+#include "gui/buydialog.h"
 #include "gui/chatwindow.h"
 #include "gui/debugwindow.h"
 #include "gui/equipmentwindow.h"
@@ -56,6 +57,7 @@
 #include "gui/outfitwindow.h"
 #include "gui/questswindow.h"
 #include "gui/quitdialog.h"
+#include "gui/selldialog.h"
 #include "gui/setup.h"
 #include "gui/shortcutwindow.h"
 #include "gui/skilldialog.h"
@@ -405,6 +407,18 @@ bool Game::keyDownEvent(SDL_KeyboardEvent &event)
     if (quitDialog || TextDialog::isActive() ||
         PlayerInfo::getNPCPostCount() > 0 || Menu::isAnyOpen())
     {
+        return false;
+    }
+
+    // Typing in a shop amount field must not trigger shortcuts. The quit key
+    // releases the field instead.
+    if (BuyDialog::isAnyInputFocused() || SellDialog::isAnyInputFocused())
+    {
+        if (keyboard.isKeyActive(KeyboardConfig::KEY_QUIT))
+        {
+            gui->getFocusHandler()->focusNone();
+            return true;
+        }
         return false;
     }
 

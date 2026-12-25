@@ -31,6 +31,7 @@
 class ShopItems;
 class ShopListBox;
 class ListBox;
+class IntTextField;
 
 /**
  * The buy dialog.
@@ -44,6 +45,11 @@ class BuyDialog : public Window, public gcn::ActionListener,
         BuyDialog(int npcId);
 
         ~BuyDialog() override;
+
+        /**
+         * Checks whether the amount field of any buy dialog has focus.
+         */
+        static bool isAnyInputFocused();
 
         /**
          * Resets the dialog, clearing shop inventory.
@@ -114,7 +120,8 @@ class BuyDialog : public Window, public gcn::ActionListener,
         ShopListBox *mShopItemList;
         gcn::ScrollArea *mScrollArea;
         gcn::Label *mMoneyLabel;
-        gcn::Label *mQuantityLabel;
+        IntTextField *mAmountTextField;
+        gcn::Label *mMaxLabel;
         gcn::Slider *mSlider;
 
         ShopItems *mShopItems;
