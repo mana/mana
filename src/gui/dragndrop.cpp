@@ -22,6 +22,8 @@
 
 #include "graphics.h"
 
+#include "gui/gui.h"
+
 #include "resources/emotedb.h"
 #include "resources/image.h"
 #include "resources/theme.h"
@@ -51,6 +53,7 @@ void Drag::draw(Graphics *graphics, int mouseX, int mouseY) const
 
     if (dragItem && dragItem->getQuantity() > 1)
     {
+        graphics->setFont(gui->getFont());
         graphics->setColor(Theme::getThemeColor(Theme::TEXT));
         graphics->drawText(toString(dragItem->getQuantity()),
                            x + image->getWidth() / 2,

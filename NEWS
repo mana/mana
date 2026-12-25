@@ -7,6 +7,7 @@ Unreleased
 - Added support for the sellProtected item attribute, which asks for confirmation before selling
 - Added a start-delay property to particle emitters, controlling the pause before the first spawn
 - Particle effects are now loaded once and cached instead of being parsed from XML on every spawn
+- Fixed a crash when drawing text after skipping the login screen
 - Fixed double-click in empty area of the server list triggering connect
 - Fixed sitting players staying seated when attacked
 - Fixed typed amounts being ignored when dropping, trading or storing items and in NPC number input
