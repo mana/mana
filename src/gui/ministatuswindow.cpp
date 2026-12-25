@@ -215,13 +215,16 @@ void MiniStatusWindow::mouseMoved(gcn::MouseEvent &event)
 
     std::string tooltip1;
     std::string tooltip2;
+    std::string tooltip3;
 
     if (event.getSource() == mXpBar)
     {
         const int xp = PlayerInfo::getAttribute(EXP);
         const int xpNeeded = PlayerInfo::getAttribute(EXP_NEEDED);
-        tooltip1 = fmt::format("{}/{}", xp, xpNeeded);
-        tooltip2 = fmt::format("{}: {}", _("Need"), xpNeeded - xp);
+        const int level = PlayerInfo::getAttribute(LEVEL);
+        tooltip1 = strformat(_("Level: {}"), level);
+        tooltip2 = fmt::format("{}/{}", xp, xpNeeded);
+        tooltip3 = fmt::format("{}: {}", _("Need"), xpNeeded - xp);
     }
     else if (event.getSource() == mHpBar)
     {
@@ -274,7 +277,8 @@ void MiniStatusWindow::mouseMoved(gcn::MouseEvent &event)
         mTextPopup->show(event.getX() + getX(),
                          event.getY() + getY(),
                          tooltip1,
-                         tooltip2);
+                         tooltip2,
+                         tooltip3);
     }
 }
 

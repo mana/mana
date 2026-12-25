@@ -46,24 +46,34 @@ TextPopup::TextPopup():
     mText2 = new Label;
     mText2->setPosition(0, fontHeight);
 
+    mText3 = new Label;
+    mText3->setPosition(0, fontHeight * 2);
+
     add(mText1);
     add(mText2);
+    add(mText3);
     addMouseListener(this);
 }
 
 void TextPopup::show(int x, int y,
                      const std::string &str1,
-                     const std::string &str2)
+                     const std::string &str2,
+                     const std::string &str3)
 {
     mText1->setCaption(str1);
     mText1->adjustSize();
     mText2->setCaption(str2);
     mText2->adjustSize();
+    mText3->setCaption(str3);
+    mText3->adjustSize();
 
-    int width = std::max(mText1->getWidth(), mText2->getWidth());
+    int width = std::max(mText1->getWidth(),
+                         std::max(mText2->getWidth(), mText3->getWidth()));
     int height = mText1->getHeight();
     if (!str2.empty())
         height += mText2->getHeight();
+    if (!str3.empty())
+        height += mText3->getHeight();
 
     setContentSize(width, height);
 
