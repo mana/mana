@@ -12,6 +12,7 @@ Unreleased
 - Fixed typed amounts being ignored when dropping, trading or storing items and in NPC number input
 - Fixed particle density of map particle effects that are resized to fit an object
 - Fixed mouse cursor rendering issue on Linux/X11
+- Fixed missing whisper, party and guild colors in the Jewelry and Golden Delicious themes
 - Fixed default height of the Social window
 - TMWA: Sell unstackable items to an NPC in a single request, instead of one per item
 
