@@ -60,6 +60,9 @@
     <color id="PLAYER" color="#bcdff4" outlineColor="#052f47" />
     <!-- <color id="PLAYER_ADVANCED" color="#f9eabc" outlineColor="#3b2b04" /> -->
     <color id="IS" color="#77deff" outlineColor="#02232e" />
+    <color id="WHISPER" color="#8080ff" outlineColor="#060646" />
+    <color id="PARTY" color="#ff90ee" outlineColor="#44033a" />
+    <color id="GUILD" color="#ff90ee" outlineColor="#44033a" />
     <color id="SERVER" color="#a7ff2a" outlineColor="#142200" />
     <!-- <color id="BROWSERBOX" color="#999999" outlineColor="#000000" /> -->
     <color id="BUBBLE_TEXT" color="#ffffff" />
@@ -141,6 +144,9 @@
     <color id="PLAYER" color="#bcdff4" outlineColor="#052f47" />
     <!-- <color id="PLAYER_ADVANCED" color="#f9eabc" outlineColor="#3b2b04" /> -->
     <color id="IS" color="#77deff" outlineColor="#02232e" />
+    <color id="WHISPER" color="#8080ff" outlineColor="#060646" />
+    <color id="PARTY" color="#ff90ee" outlineColor="#44033a" />
+    <color id="GUILD" color="#ff90ee" outlineColor="#44033a" />
     <color id="SERVER" color="#a7ff2a" outlineColor="#142200" />
     <!-- <color id="BROWSERBOX" color="#999999" outlineColor="#000000" /> -->
     <color id="BUBBLE_TEXT" color="#ffffff" />
