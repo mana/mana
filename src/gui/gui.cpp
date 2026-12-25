@@ -358,6 +358,15 @@ bool Gui::cancelActiveDrag()
     return true;
 }
 
+void Gui::dragSourceDeleted(const DragSource *source)
+{
+    if (!mActiveDrag || mActiveDrag->source != source)
+        return;
+
+    mActiveDrag.reset();
+    mDragTargetUnderMouse = nullptr;
+}
+
 void Gui::updateDragTargetFromPosition(int x, int y)
 {
     mDragTargetUnderMouse = nullptr;

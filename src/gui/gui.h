@@ -154,6 +154,12 @@ class Gui final : public gcn::Gui,
         void startDrag(Drag drag);
         bool cancelActiveDrag();
 
+        /**
+         * Ends the active drag if it came from the given source, without
+         * notifying the source.
+         */
+        void dragSourceDeleted(const DragSource *source);
+
         DragTarget *getDragTargetUnderMouse() const
         { return mDragTargetUnderMouse; }
 

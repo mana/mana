@@ -22,12 +22,19 @@
 
 #include "graphics.h"
 
+#include "gui/gui.h"
+
 #include "resources/emotedb.h"
 #include "resources/image.h"
 #include "resources/theme.h"
 #include "utils/stringutils.h"
 
 #include <guichan/color.hpp>
+
+DragSource::~DragSource()
+{
+    gui->dragSourceDeleted(this);
+}
 
 void Drag::draw(Graphics *graphics, int mouseX, int mouseY) const
 {

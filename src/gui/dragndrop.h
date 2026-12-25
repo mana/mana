@@ -39,7 +39,9 @@ enum class DragResult : std::uint8_t
 class DragSource
 {
     public:
-        virtual ~DragSource() = default;
+        /** Ends the active drag, if it came from this source. */
+        virtual ~DragSource();
+
         virtual void dragFinished(const Drag &drag, DragResult result) = 0;
 };
 
