@@ -251,6 +251,7 @@ void TextField::textInput(const TextInput &textInput)
 {
     mText.insert(mCaretPosition, textInput.getText());
     mCaretPosition += textInput.getText().length();
+    fixScroll();
 }
 
 void TextField::autoComplete()

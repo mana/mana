@@ -33,6 +33,7 @@ IntTextField::IntTextField(int value):
     TextField(toString(value)),
     mValue(value)
 {
+    addFocusListener(this);
 }
 
 void IntTextField::keyPressed(gcn::KeyEvent &event)
@@ -59,6 +60,11 @@ void IntTextField::textInput(const TextInput &textInput)
     textChanged();
 }
 
+void IntTextField::focusLost(const gcn::Event &event)
+{
+    setValue(getValue());
+}
+
 void IntTextField::textChanged()
 {
     // Leave an emptied field empty so that a new value can be typed. In that
@@ -66,7 +72,11 @@ void IntTextField::textChanged()
     if (!getText().empty())
     {
         const long value = std::strtol(getText().c_str(), nullptr, 10);
-        setValue(static_cast<int>(std::clamp<long>(value, mMin, mMax)));
+        mValue = static_cast<int>(std::clamp<long>(value, mMin, mMax));
+
+        // Only change the text when needed, since that moves the caret
+        if (getText() != toString(mValue))
+            setValue(mValue);
     }
 
     distributeActionEvent();
@@ -99,5 +109,6 @@ void IntTextField::setValue(int i)
 
     const std::string valStr = toString(mValue);
     setText(valStr);
+    mXScroll = 0;   // Only adjusted by setCaretPosition while focused
     setCaretPosition(valStr.length() + 1);
 }
