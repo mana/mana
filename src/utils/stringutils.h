@@ -238,7 +238,12 @@ struct FromString<T, std::enable_if_t<std::is_enum_v<T>>>
 {
     bool operator() (const char *str, T &value)
     {
-        return fromString(str, reinterpret_cast<std::underlying_type_t<T>&>(value));
+        std::underlying_type_t<T> tmp{};
+        if (!fromString(str, tmp))
+            return false;
+
+        value = static_cast<T>(tmp);
+        return true;
     }
 };
 
