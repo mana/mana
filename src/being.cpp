@@ -1070,7 +1070,7 @@ void Being::updateName()
     }
 
     mDispName = new FlashText(mDisplayName, getPixelX(), getPixelY(),
-                              gcn::Graphics::CENTER, mNameColor, font);
+                              gcn::Graphics::CENTER, mNameColor, false, font);
 
     updateNamePosition();
 }
