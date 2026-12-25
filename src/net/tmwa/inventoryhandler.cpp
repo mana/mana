@@ -499,9 +499,11 @@ void InventoryHandler::event(Event::Channel channel,
     }
     else if (channel == Event::GameChannel)
     {
-        if (event.getType() == Event::Destructing)
+        if (event.getType() == Event::Destructing ||
+            event.getType() == Event::MapLoaded)
         {
-            // The server doesn't close the storage when leaving the game
+            // The server doesn't tell when the storage gets closed because
+            // the player left the game or was warped
             delete mStorageWindow;
             mStorageWindow = nullptr;
 
