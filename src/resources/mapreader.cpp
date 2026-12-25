@@ -508,7 +508,9 @@ static void readLayer(XML::Node node, Map *map)
                 if (childNode2.name() != "tile")
                     continue;
 
-                unsigned gid = childNode2.getProperty("gid", 0);
+                // Read as unsigned: gids with flip flags are above INT_MAX
+                unsigned gid = 0;
+                childNode2.attribute("gid", gid);
                 setTile(map, layer, x, y, gid);
 
                 x++;
