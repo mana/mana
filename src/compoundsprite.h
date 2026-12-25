@@ -26,6 +26,7 @@
 
 class Graphics;
 class Sprite;
+enum class SpriteLook;
 
 class CompoundSprite
 {
@@ -56,6 +57,11 @@ public:
 
     float getAlpha() const { return mAlpha; }
     void setAlpha(float alpha) { mAlpha = alpha; }
+
+    /**
+     * Sets the way in which the sprites are drawn.
+     */
+    void setLook(SpriteLook look);
 
     bool setDirection(SpriteDirection direction);
 

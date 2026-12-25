@@ -125,6 +125,15 @@ bool CompoundSprite::setDirection(SpriteDirection direction)
     return ret;
 }
 
+void CompoundSprite::setLook(SpriteLook look)
+{
+    for (auto sprite : mSprites)
+        if (sprite)
+            sprite->setLook(look);
+
+    mNeedsRedraw = true;
+}
+
 int CompoundSprite::getNumberOfLayers() const
 {
     if (mImage || mAlphaImage)

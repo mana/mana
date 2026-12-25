@@ -47,6 +47,7 @@
 #include "gui/equipmentwindow.h"
 #include "gui/gui.h"
 #include "gui/helpwindow.h"
+#include "gui/ignoredmonsterswindow.h"
 #include "gui/inventorywindow.h"
 #include "gui/itemamountwindow.h"
 #include "gui/minimap.h"
@@ -109,6 +110,7 @@ ShortcutWindow *emoteShortcutWindow;
 OutfitWindow *outfitWindow;
 AbilitiesWindow *abilitiesWindow;
 SocialWindow *socialWindow;
+IgnoredMonstersWindow *ignoredMonstersWindow;
 
 ActorSpriteManager *actorSpriteManager;
 ChannelManager *channelManager;
@@ -163,6 +165,7 @@ static void createGuiWindows()
     outfitWindow = new OutfitWindow();
     abilitiesWindow = new AbilitiesWindow();
     socialWindow = new SocialWindow();
+    ignoredMonstersWindow = new IgnoredMonstersWindow();
 
     localChatTab = new ChatTab(_("General"));
 
@@ -197,6 +200,7 @@ static void destroyGuiWindows()
     del_0(outfitWindow)
     del_0(abilitiesWindow)
     del_0(socialWindow)
+    del_0(ignoredMonstersWindow)
 
     // Cleanup any remaining dialogs from this session
     ItemAmountWindow::closeAll();
@@ -637,6 +641,7 @@ bool Game::keyDownEvent(SDL_KeyboardEvent &event)
             helpWindow->setVisible(false);
             debugWindow->setVisible(false);
             socialWindow->setVisible(false);
+            ignoredMonstersWindow->setVisible(false);
             break;
 
         case KeyboardConfig::KEY_WINDOW_STATUS:
@@ -677,6 +682,9 @@ bool Game::keyDownEvent(SDL_KeyboardEvent &event)
             break;
         case KeyboardConfig::KEY_WINDOW_OUTFIT:
             requestedWindow = outfitWindow;
+            break;
+        case KeyboardConfig::KEY_WINDOW_IGNORED_MONSTERS:
+            requestedWindow = ignoredMonstersWindow;
             break;
         case KeyboardConfig::KEY_SCREENSHOT:
             saveScreenshot();

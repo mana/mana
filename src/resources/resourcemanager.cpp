@@ -264,12 +264,16 @@ ResourceRef<ImageSet> ResourceManager::getImageSet(const std::string &imagePath,
     }));
 }
 
-ResourceRef<SpriteDef> ResourceManager::getSprite(const std::string &path, int variant)
+ResourceRef<SpriteDef> ResourceManager::getSprite(const std::string &path,
+                                                  int variant,
+                                                  const std::string &extraDye)
 {
-    const std::string idPath = path + "[" + std::to_string(variant) + "]";
+    std::string idPath = path + "[" + std::to_string(variant) + "]";
+    if (!extraDye.empty())
+        idPath += "[" + extraDye + "]";
 
     return static_cast<SpriteDef*>(get(idPath, [&] () -> Resource * {
-        return SpriteDef::load(path, variant);
+        return SpriteDef::load(path, variant, extraDye);
     }));
 }
 

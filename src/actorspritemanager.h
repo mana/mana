@@ -28,6 +28,7 @@
 
 #include "gui/widgets/textfield.h"
 
+#include <map>
 #include <memory>
 
 class LocalPlayer;
@@ -92,8 +93,11 @@ class ActorSpriteManager : public EventListener
 
         /**
          * Returns a being at the specific pixel.
+         *
+         * @param includeIgnored whether to also consider ignored monsters
          */
-        Being *findBeingByPixel(int x, int y) const;
+        Being *findBeingByPixel(int x, int y,
+                                bool includeIgnored = false) const;
 
         /**
          * Returns a specific FloorItem, by id.
@@ -158,6 +162,21 @@ class ActorSpriteManager : public EventListener
 
         void updatePlayerNames();
 
+        /**
+         * Sets whether to ignore the given monster, regardless of its name.
+         * Being::updateIgnored needs to be called for this to take effect.
+         *
+         * This is not saved, since the server gives out new IDs when it
+         * restarts.
+         */
+        void setIgnored(const Being *monster, bool ignored);
+
+        /**
+         * Returns whether the given monster itself is ignored, as opposed to
+         * all monsters with its name.
+         */
+        bool isIgnored(const Being *monster) const;
+
         void event(Event::Channel channel, const Event &event) override;
 
     protected:
@@ -169,6 +188,12 @@ class ActorSpriteManager : public EventListener
         ActorSprites mActors;
         ActorSprites mDeleteActors;
         Map *mMap;
+
+        /**
+         * The IDs of the monsters that are ignored individually, along with
+         * their type to recognize an ID that is used for something else.
+         */
+        std::map<int, int> mIgnoredMonsters;
 };
 
 extern ActorSpriteManager *actorSpriteManager;

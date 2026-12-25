@@ -447,6 +447,15 @@ void Viewport::mousePressed(gcn::MouseEvent &event)
             mPopupMenu->showPopup(event.getX(), event.getY(), mHoverItem);
             return;
         }
+
+        // Ignored monsters don't get in the way of anything else, but there
+        // needs to be a way to stop ignoring them
+        if (Being *being = actorSpriteManager->findBeingByPixel(pixelX, pixelY,
+                                                                true))
+        {
+            mPopupMenu->showPopup(event.getX(), event.getY(), being);
+            return;
+        }
     }
 
     // Left click can cause different actions

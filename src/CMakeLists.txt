@@ -178,6 +178,8 @@ set(SRCS
     gui/gui.h
     gui/helpwindow.cpp
     gui/helpwindow.h
+    gui/ignoredmonsterswindow.cpp
+    gui/ignoredmonsterswindow.h
     gui/inventorywindow.cpp
     gui/inventorywindow.h
     gui/itempopup.cpp

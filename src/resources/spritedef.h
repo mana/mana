@@ -132,9 +132,11 @@ class SpriteDef : public Resource
 {
     public:
         /**
-         * Loads a sprite definition file.
+         * Loads a sprite definition file, optionally with an extra dye that
+         * is applied to all of its images, after their own.
          */
-        static SpriteDef *load(const std::string &file, int variant);
+        static SpriteDef *load(const std::string &file, int variant,
+                               const std::string &extraDye = {});
 
         /**
          * Returns the specified action.
@@ -200,4 +202,5 @@ class SpriteDef : public Resource
         std::map<std::string, ResourceRef<ImageSet>> mImageSets;
         std::map<std::string, Action *> mActions;
         int mMinOffsetY = 0;
+        std::string mExtraDye;
 };

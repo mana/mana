@@ -98,9 +98,12 @@ class ResourceManager
         ResourceRef<ImageSet> getImageSet(const std::string &imagePath, int w, int h);
 
         /**
-         * Loads a SpriteDef based on a given path and the supplied variant.
+         * Loads a SpriteDef based on a given path and the supplied variant,
+         * optionally with an extra dye applied to all of its images.
          */
-        ResourceRef<SpriteDef> getSprite(const std::string &path, int variant = 0);
+        ResourceRef<SpriteDef> getSprite(const std::string &path,
+                                         int variant = 0,
+                                         const std::string &extraDye = {});
 
         /**
          * Loads a particle effect definition. The file name may be followed

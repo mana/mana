@@ -23,8 +23,10 @@
 
 #include "configuration.h"
 
+#include "gui/ignoredmonsterswindow.h"
 #include "gui/okdialog.h"
 #include "gui/truetypefont.h"
+#include "gui/widgets/button.h"
 #include "gui/widgets/checkbox.h"
 #include "gui/widgets/dropdown.h"
 #include "gui/widgets/label.h"
@@ -177,6 +179,8 @@ Setup_Interface::Setup_Interface():
                                        mVisibleNamesEnabled)),
     mNameCheckBox(new CheckBox(_("Show own name"), mNameEnabled)),
     mNPCLogCheckBox(new CheckBox(_("Log NPC dialogue"), mNPCLogEnabled)),
+    mIgnoredMonstersButton(new Button(_("Ignored monsters..."),
+                                      "ignoredmonsters", this)),
     mPickupNotifyLabel(new Label(_("Show pickup notification:"))),
     // TRANSLATORS: Refers to "Show pickup notification"
     mPickupChatCheckBox(new CheckBox(_("in chat"), mPickupChatEnabled)),
@@ -194,7 +198,7 @@ Setup_Interface::Setup_Interface():
     setName(_("Interface"));
 
     // Create widgets
-    auto *space = new Spacer(0,10);
+    auto *space = new Spacer(0, 4);
 
     mShowMonsterDamageCheckBox = new CheckBox(_("Show damage"),
                                               mShowMonsterDamageEnabled);
@@ -266,6 +270,10 @@ Setup_Interface::Setup_Interface():
     mFontSizeDropDown->setSelected(config.fontSize - 10);
     mFontSizeDropDown->adjustHeight();
 
+    // The window only exists while in the game
+    mIgnoredMonstersButton->setEnabled(ignoredMonstersWindow != nullptr);
+    listen(Event::GameChannel);
+
     // Do the layout
     place(0, 0, mVisibleNamesCheckBox, 3);
     place(3, 0, mNameCheckBox, 3);
@@ -273,7 +281,7 @@ Setup_Interface::Setup_Interface():
     place(0, 1, mShowMonsterDamageCheckBox, 3);
     place(3, 1, mNPCLogCheckBox, 3);
 
-    place(0, 2, space, 1, 1);
+    place(0, 2, mIgnoredMonstersButton, 4);
 
     place(0, 3, mPickupNotifyLabel, 6);
 
@@ -304,9 +312,6 @@ Setup_Interface::Setup_Interface():
     ++row;
 
     place(0, row, mSubpixelHintingCheckBox, 4);
-    ++row;
-
-    place(0, row, space, 1, 1);
     ++row;
 
     place(0, row, mAlphaSlider, 2);
@@ -434,9 +439,25 @@ void Setup_Interface::action(const gcn::ActionEvent &event)
     {
         config.logNpcInGui = mNPCLogCheckBox->isSelected();
     }
+    else if (id == "ignoredmonsters")
+    {
+        ignoredMonstersWindow->setVisible(true);
+        ignoredMonstersWindow->requestMoveToTop();
+    }
     else if (id == "subpixelhinting")
     {
         config.fontSubpixelHinting = mSubpixelHintingCheckBox->isSelected();
         TrueTypeFont::updateFontHinting();
     }
+}
+
+void Setup_Interface::event(Event::Channel channel, const Event &event)
+{
+    if (channel != Event::GameChannel)
+        return;
+
+    if (event.getType() == Event::GuiWindowsLoaded)
+        mIgnoredMonstersButton->setEnabled(true);
+    else if (event.getType() == Event::GuiWindowsUnloading)
+        mIgnoredMonstersButton->setEnabled(false);
 }

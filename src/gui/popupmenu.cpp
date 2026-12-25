@@ -23,6 +23,7 @@
 
 #include "actorspritemanager.h"
 #include "being.h"
+#include "configuration.h"
 #include "flooritem.h"
 #include "item.h"
 #include "localplayer.h"
@@ -31,6 +32,7 @@
 
 #include "gui/chatwindow.h"
 #include "gui/equipmentwindow.h"
+#include "gui/ignoredmonsterswindow.h"
 #include "gui/inventorywindow.h"
 #include "gui/itemamountwindow.h"
 
@@ -108,6 +110,42 @@ void addPlayerRelationItems(Menu &menu, const std::string &name)
     }
 }
 
+/**
+ * Adds the items for ignoring a monster, or all monsters with its name, and
+ * for no longer doing so.
+ */
+static void addIgnoreMonsterItems(Menu &menu, const Being *monster)
+{
+    const std::string &name = monster->getName();
+    const bool ignored = actorSpriteManager->isIgnored(monster);
+    const bool nameIgnored = config.ignoredMonsters.count(name);
+
+    // Ignoring just this one makes no difference when its name is ignored
+    if (ignored || !nameIgnored)
+    {
+        menu.addItem(ignored ? _("Stop ignoring this one")
+                             : _("Ignore only this one"),
+                     onBeing(monster->getId(), [ignored](Being *being) {
+                         actorSpriteManager->setIgnored(being, !ignored);
+                         being->updateIgnored();
+                     }));
+    }
+
+    if (!name.empty())
+    {
+        menu.addItem(strformat(nameIgnored ? _("Stop ignoring all \"{}\"")
+                                           : _("Ignore all \"{}\""), name),
+                     [name, nameIgnored] {
+                         setMonsterNameIgnored(name, !nameIgnored);
+                     });
+    }
+
+    menu.addItem(_("Ignored monsters..."), [] {
+        ignoredMonstersWindow->setVisible(true);
+        ignoredMonstersWindow->requestMoveToTop();
+    });
+}
+
 void PopupMenu::showPopup(int x, int y, Being *being)
 {
     clear();
@@ -178,11 +216,17 @@ void PopupMenu::showPopup(int x, int y, Being *being)
             break;
 
         case ActorSprite::MONSTER:
-            // Monsters can be attacked
-            addItem(strformat(_("Attack {}"), name),
-                    onBeing(beingId, [](Being *being) {
-                        local_player->attack(being, true);
-                    }));
+            // Monsters can be attacked, unless they are ignored
+            if (!being->isIgnored())
+            {
+                addItem(strformat(_("Attack {}"), name),
+                        onBeing(beingId, [](Being *being) {
+                            local_player->attack(being, true);
+                        }));
+                addSeparator();
+            }
+            addIgnoreMonsterItems(*this, being);
+            addSeparator();
             break;
 
         default:
