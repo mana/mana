@@ -30,25 +30,17 @@
 class TextBox;
 
 /**
- * A popup that displays information about an item.
+ * A popup that displays one or more lines of text.
  */
 class TextPopup : public Popup
 {
     public:
         TextPopup();
 
-        /**
-         * Sets the text to be displayed.
-         */
-        void show(int x, int y,
-                  const std::string &str1,
-                  const std::string &str2 = std::string(),
-                  const std::string &str3 = std::string());
+        void show(int x, int y, const std::string &text);
 
         void mouseMoved(gcn::MouseEvent &mouseEvent) override;
 
     private:
-        gcn::Label *mText1;
-        gcn::Label *mText2;
-        gcn::Label *mText3;
+        TextBox *mText;
 };

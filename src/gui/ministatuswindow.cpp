@@ -213,30 +213,28 @@ void MiniStatusWindow::mouseMoved(gcn::MouseEvent &event)
 {
     Popup::mouseMoved(event);
 
-    std::string tooltip1;
-    std::string tooltip2;
-    std::string tooltip3;
+    std::string tooltip;
 
     if (event.getSource() == mXpBar)
     {
         const int xp = PlayerInfo::getAttribute(EXP);
         const int xpNeeded = PlayerInfo::getAttribute(EXP_NEEDED);
         const int level = PlayerInfo::getAttribute(LEVEL);
-        tooltip1 = strformat(_("Level: {}"), level);
-        tooltip2 = fmt::format("{}/{}", xp, xpNeeded);
-        tooltip3 = fmt::format("{}: {}", _("Need"), xpNeeded - xp);
+        tooltip = fmt::format("{}\n{}/{}\n{}: {}",
+                              strformat(_("Level: {}"), level),
+                              xp, xpNeeded, _("Need"), xpNeeded - xp);
     }
     else if (event.getSource() == mHpBar)
     {
         const int hp = PlayerInfo::getAttribute(HP);
         const int maxHp = PlayerInfo::getAttribute(MAX_HP);
-        tooltip1 = fmt::format("{}/{}", hp, maxHp);
+        tooltip = fmt::format("{}/{}", hp, maxHp);
     }
     else if (event.getSource() == mMpBar)
     {
         const int mp = PlayerInfo::getAttribute(MP);
         const int maxMp = PlayerInfo::getAttribute(MAX_MP);
-        tooltip1 = fmt::format("{}/{}", mp, maxMp);
+        tooltip = fmt::format("{}/{}", mp, maxMp);
     }
     else
     {
@@ -260,7 +258,7 @@ void MiniStatusWindow::mouseMoved(gcn::MouseEvent &event)
             {
                 auto effect = StatusEffectDB::getStatusEffect(icon.effectId);
                 if (effect)
-                    tooltip1 = effect->name;
+                    tooltip = effect->name;
                 break;
             }
 
@@ -268,7 +266,7 @@ void MiniStatusWindow::mouseMoved(gcn::MouseEvent &event)
         }
     }
 
-    if (tooltip1.empty())
+    if (tooltip.empty())
     {
         mTextPopup->setVisible(false);
     }
@@ -276,9 +274,7 @@ void MiniStatusWindow::mouseMoved(gcn::MouseEvent &event)
     {
         mTextPopup->show(event.getX() + getX(),
                          event.getY() + getY(),
-                         tooltip1,
-                         tooltip2,
-                         tooltip3);
+                         tooltip);
     }
 }
 

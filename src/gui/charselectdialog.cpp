@@ -429,7 +429,7 @@ void CharacterDisplay::mouseMoved(gcn::MouseEvent &event)
         const auto money = Units::formatCurrency(
                                      mCharacter->data.getAttribute(MONEY));
 
-        mTextPopup->show(x + absX, y + absY, level, money);
+        mTextPopup->show(x + absX, y + absY, level + "\n" + money);
     }
     else
     {
