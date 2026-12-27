@@ -136,6 +136,9 @@ Gui::Gui(Graphics *graphics, std::vector<ThemeInfo> themes,
 
 Gui::~Gui()
 {
+    if (mDragSourceWidget)
+        mDragSourceWidget->removeDeathListener(this);
+
     removeGlobalKeyListener(this);
 
     for (auto cursor : mSystemMouseCursors)
@@ -297,8 +300,6 @@ void Gui::handleMouseMoved(const gcn::MouseInput &mouseInput)
     mMouseY = mouseInput.getY();
 
     gcn::Gui::handleMouseMoved(mouseInput);
-    if (mActiveDrag)
-        updateDragTargetFromPosition(mouseInput.getX(), mouseInput.getY());
     mMouseActivityTimer.set(15000);
 
     // Make sure the cursor is visible
@@ -322,16 +323,17 @@ void Gui::handleMouseReleased(const gcn::MouseInput &mouseInput)
                     result = DragResult::Accepted;
                     break;
                 }
+
+                // A drop handler may have closed the source window.
+                if (!mActiveDrag)
+                    break;
             }
 
-            widget = dynamic_cast<gcn::Widget*>(widget->getParent());
+            widget = widget->getParent();
         }
 
-        if (auto *source = mActiveDrag->source)
-            source->dragFinished(*mActiveDrag, result);
-
-        mActiveDrag.reset();
-        mDragTargetUnderMouse = nullptr;
+        if (mActiveDrag)
+            finishDrag(result);
     }
 
     gcn::Gui::handleMouseReleased(mouseInput);
@@ -342,6 +344,10 @@ void Gui::startDrag(Drag drag)
     if (mActiveDrag)
         return;
 
+    mDragSourceWidget = dynamic_cast<gcn::Widget *>(drag.source);
+    if (mDragSourceWidget)
+        mDragSourceWidget->addDeathListener(this);
+
     mActiveDrag = std::move(drag);
 }
 
@@ -350,38 +356,45 @@ bool Gui::cancelActiveDrag()
     if (!mActiveDrag)
         return false;
 
-    if (auto *source = mActiveDrag->source)
-        source->dragFinished(*mActiveDrag, DragResult::Canceled);
-
-    mActiveDrag.reset();
-    mDragTargetUnderMouse = nullptr;
+    finishDrag(DragResult::Canceled);
     return true;
 }
 
-void Gui::dragSourceDeleted(const DragSource *source)
+void Gui::finishDrag(DragResult result)
 {
-    if (!mActiveDrag || mActiveDrag->source != source)
-        return;
+    if (mDragSourceWidget)
+        mDragSourceWidget->removeDeathListener(this);
+    mDragSourceWidget = nullptr;
 
+    Drag drag = std::move(*mActiveDrag);
     mActiveDrag.reset();
-    mDragTargetUnderMouse = nullptr;
+
+    if (drag.source)
+        drag.source->dragFinished(drag, result);
 }
 
-void Gui::updateDragTargetFromPosition(int x, int y)
+void Gui::death(const gcn::Event &event)
 {
-    mDragTargetUnderMouse = nullptr;
-
-    gcn::Widget *widget = getWidgetAt(x, y);
-    while (widget)
+    if (event.getSource() == mDragSourceWidget)
     {
-        if (auto *dropHandler = dynamic_cast<DragTarget*>(widget))
-        {
-            mDragTargetUnderMouse = dropHandler;
-            return;
-        }
-
-        widget = dynamic_cast<gcn::Widget*>(widget->getParent());
+        // The DragSource has already been destroyed. Don't call dragFinished.
+        mDragSourceWidget = nullptr;
+        mActiveDrag.reset();
     }
+}
+
+gcn::Widget *Gui::getDragTargetUnderMouse()
+{
+    if (!mActiveDrag)
+        return nullptr;
+
+    for (auto *widget = getWidgetAt(mMouseX, mMouseY); widget;
+         widget = widget->getParent())
+    {
+        if (dynamic_cast<DragTarget *>(widget))
+            return widget;
+    }
+    return nullptr;
 }
 
 void Gui::handleTextInput(const TextInput &textInput)
