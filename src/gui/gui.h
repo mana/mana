@@ -30,6 +30,7 @@
 
 #include "utils/time.h"
 
+#include <guichan/deathlistener.hpp>
 #include <guichan/gui.hpp>
 #include <guichan/keylistener.hpp>
 
@@ -82,7 +83,8 @@ enum class Cursor
  */
 class Gui final : public gcn::Gui,
                   public EventListener,
-                  public gcn::KeyListener
+                  public gcn::KeyListener,
+                  private gcn::DeathListener
 {
     public:
         Gui(Graphics *screen, std::vector<ThemeInfo> themes,
@@ -154,8 +156,7 @@ class Gui final : public gcn::Gui,
         void startDrag(Drag drag);
         bool cancelActiveDrag();
 
-        DragTarget *getDragTargetUnderMouse() const
-        { return mDragTargetUnderMouse; }
+        gcn::Widget *getDragTargetUnderMouse();
 
         static bool debugDraw;
 
@@ -169,7 +170,8 @@ class Gui final : public gcn::Gui,
 
     private:
         void updateCursor();
-        void updateDragTargetFromPosition(int x, int y);
+        void death(const gcn::Event &event) override;
+        void finishDrag(DragResult result);
 
         void loadCustomCursors();
         void loadSystemCursors();
@@ -177,7 +179,7 @@ class Gui final : public gcn::Gui,
         std::vector<ThemeInfo> mAvailableThemes;
         std::unique_ptr<Theme> mTheme;        /**< The global GUI theme */
         std::optional<Drag> mActiveDrag;      /**< Shared active drag state */
-        DragTarget *mDragTargetUnderMouse = nullptr;
+        gcn::Widget *mDragSourceWidget = nullptr;
         gcn::Font *mGuiFont;                  /**< The global GUI font */
         gcn::Font *mInfoParticleFont;         /**< Font for Info Particles*/
         bool mCustomCursor = false;           /**< Show custom cursor */

@@ -10,6 +10,7 @@ Unreleased
 - Fixed a crash when drawing text after skipping the login screen
 - Fixed double-click in empty area of the server list triggering connect
 - Fixed sitting players staying seated when attacked
+- Fixed a crash if a window closed while dragging an item from it
 - Fixed typed amounts being ignored when dropping, trading or storing items and in NPC number input
 - Fixed particle density of map particle effects that are resized to fit an object
 - Fixed mouse cursor rendering issue on Linux/X11

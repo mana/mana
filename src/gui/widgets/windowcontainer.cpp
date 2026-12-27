@@ -66,7 +66,7 @@ void WindowContainer::debugDraw(gcn::Graphics *graphics)
     auto modalMouseFocused = focusHandler->getModalMouseInputFocused();
     gcn::Widget *dragTargetWidget = nullptr;
     if (gui)
-        dragTargetWidget = dynamic_cast<gcn::Widget*>(gui->getDragTargetUnderMouse());
+        dragTargetWidget = gui->getDragTargetUnderMouse();
 
     for (auto widget : gcn::Widget::mWidgets)
     {
