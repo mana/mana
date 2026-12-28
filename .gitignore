@@ -22,6 +22,10 @@ build/*
 deps/
 deps-build/
 
+# build results of Nix
+result
+result-*
+
 # files created during Windows build
 *.dll
 *.exe
