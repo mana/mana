@@ -21,12 +21,6 @@
 
 #pragma once
 
-/**
- * Inflates either zlib or gzip deflated memory. The inflated memory is
- * expected to be freed by the caller.
- */
-int inflateMemory(unsigned char *in, unsigned int inLength,
-                  unsigned char *&out, unsigned int &outLength);
-
-int inflateMemory(unsigned char *in, unsigned int inLength,
-                  unsigned char *&out);
+/** Decompress a zlib or gzip stream, expecting exactly outLength bytes. */
+bool inflateMemory(unsigned char *in, unsigned int inLength,
+                   unsigned char *out, unsigned int outLength);
