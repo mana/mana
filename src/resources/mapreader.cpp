@@ -34,28 +34,21 @@
 #include "utils/stringutils.h"
 #include "utils/zlib.h"
 
+#include <algorithm>
 #include <charconv>
-#include <iostream>
+#include <cstdlib>
+#include <memory>
 
-/**
- * The most tiles a map or a single layer may have. Map keeps 40 bytes
- * per tile and each layer 8, so a map's declared size could otherwise make
- * the client allocate gigabytes. The largest maps in use have under 200 000
- * tiles; this allows 2048x2048.
- */
-static constexpr long long MAX_TILES = 1 << 22;
-
-/**
- * Whether a map or layer of \a w by \a h tiles has a size we can load.
- */
+// Limit each map and layer to the tile count of a 2048 x 2048 map.
 static bool isValidSize(int w, int h)
 {
-    return w > 0 && h > 0 && static_cast<long long>(w) * h <= MAX_TILES;
+    constexpr int maxTiles = 1 << 22;
+    return w > 0 && h > 0 && w <= maxTiles / h;
 }
 
 static void readProperties(XML::Node node, Properties* props);
 
-static void readLayer(XML::Node node, Map *map);
+static bool readLayer(XML::Node node, Map *map, const std::string &path);
 
 static Tileset *readTileset(XML::Node node,
                             const std::string &path,
@@ -142,9 +135,6 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
         return nullptr;
     }
 
-    // Map allocates w * h tiles: a negative count throws, a huge one
-    // exhausts memory, and an empty map divides by zero where a random tile
-    // is picked (a missing width or height also reads as 0).
     if (!isValidSize(w, h))
     {
         Log::error("MapReader: Invalid map size {}x{} for map: {}",
@@ -152,13 +142,13 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
         return nullptr;
     }
 
-    Map *map = new Map(w, h, tilew, tileh);
+    auto map = std::make_unique<Map>(w, h, tilew, tileh);
 
     for (auto childNode : node.children())
     {
         if (childNode.name() == "tileset")
         {
-            Tileset *tileset = readTileset(childNode, pathDir, map);
+            Tileset *tileset = readTileset(childNode, pathDir, map.get());
             if (tileset)
             {
                 map->addTileset(tileset);
@@ -166,11 +156,12 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
         }
         else if (childNode.name() == "layer")
         {
-            readLayer(childNode, map);
+            if (!readLayer(childNode, map.get(), path))
+                return nullptr;
         }
         else if (childNode.name() == "properties")
         {
-            readProperties(childNode, map);
+            readProperties(childNode, map.get());
         }
         else if (childNode.name() == "objectgroup")
         {
@@ -239,7 +230,7 @@ Map *MapReader::readMap(XML::Node node, const std::string &path)
 
     map->initializeAmbientLayers();
 
-    return map;
+    return map.release();
 }
 
 /**
@@ -265,12 +256,12 @@ static void readProperties(XML::Node node, Properties *props)
     }
 }
 
-static void setTile(Map *map, MapLayer *layer, int x, int y, unsigned gid)
+static void setTile(Map *map, MapLayer *layer, int width, int index, unsigned gid)
 {
     // Bits on the far end of the 32-bit global tile ID are used for tile flags
-    const int FlippedHorizontallyFlag   = 0x80000000;
-    const int FlippedVerticallyFlag     = 0x40000000;
-    const int FlippedAntiDiagonallyFlag = 0x20000000;
+    const unsigned FlippedHorizontallyFlag   = 0x80000000;
+    const unsigned FlippedVerticallyFlag     = 0x40000000;
+    const unsigned FlippedAntiDiagonallyFlag = 0x20000000;
 
     // Clear the flags
     // TODO: It would be nice to properly support these flags later
@@ -283,259 +274,183 @@ static void setTile(Map *map, MapLayer *layer, int x, int y, unsigned gid)
     {
         // Set regular tile on a layer
         Image * const img = set ? set->get(gid - set->getFirstGid()) : nullptr;
-        layer->setTile(x, y, img);
+        layer->setTile(index, img);
 
         if (TileAnimation *ani = map->getAnimationForGid(gid))
-            ani->addAffectedTile(layer, x + y * layer->getWidth());
+            ani->addAffectedTile(layer, index);
     }
     else
     {
         // Set collision tile
         if (set && (gid - set->getFirstGid() == 1))
-            map->blockTile(x, y, Map::BLOCKTYPE_WALL);
+            map->blockTile(index % width, index / width, Map::BLOCKTYPE_WALL);
     }
 }
 
-/**
- * Reads a map layer and adds it to the given map.
- */
-static void readLayer(XML::Node node, Map *map)
+static bool readLayerData(XML::Node data, Map *map, MapLayer *layer, int w, int h)
 {
-    // Layers are not necessarily the same size as the map
-    const int w = node.getProperty("width", map->getWidth());
-    const int h = node.getProperty("height", map->getHeight());
-    const int offsetX = node.getProperty("x", 0);
-    const int offsetY = node.getProperty("y", 0);
-    std::string name = node.getProperty("name", "");
-    name = toLower(name);
+    const auto encoding = data.getProperty("encoding", "");
+    const auto compression = data.getProperty("compression", "");
+    const int count = w * h;
 
-    const bool isFringeLayer = (name.substr(0,6) == "fringe");
-    const bool isCollisionLayer = (name.substr(0,9) == "collision");
-
-    // The tile loops below wrap rows at x == w and stop at y == h, so they
-    // would write past the end of the layer if either was not positive.
-    // MapLayer allocates w * h tiles, so the count is capped like the map's.
-    if (!isValidSize(w, h))
+    if (encoding == "base64")
     {
-        Log::error("MapReader: Invalid size {}x{} of layer '{}'", w, h, name);
-        return;
+        if (!compression.empty() && compression != "gzip" && compression != "zlib")
+            return false;
+
+        // The base64 decoder treats spaces as plus signs.
+        std::string text(data.textContent());
+        text.erase(std::remove_if(text.begin(), text.end(),
+                                  [](char c) { return c <= ' '; }), text.end());
+
+        int length = 0;
+        auto *encoded = reinterpret_cast<const unsigned char *>(text.c_str());
+        std::unique_ptr<unsigned char[], decltype(&std::free)> decoded(
+            php3_base64_decode(encoded, text.size(), &length), std::free);
+        if (!decoded)
+            return false;
+
+        // Each tile is one little-endian 32-bit global ID.
+        const int bytes = count * 4;
+        std::unique_ptr<unsigned char[]> inflated;
+        const unsigned char *tiles = decoded.get();
+        if (!compression.empty())
+        {
+            inflated = std::make_unique<unsigned char[]>(bytes);
+            if (!inflateMemory(decoded.get(), length, inflated.get(), bytes))
+                return false;
+            tiles = inflated.get();
+        }
+        else if (length != bytes)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < count; ++i, tiles += 4)
+        {
+            const unsigned gid = tiles[0] | tiles[1] << 8 |
+                                 tiles[2] << 16 | unsigned(tiles[3]) << 24;
+            setTile(map, layer, w, i, gid);
+        }
+        return true;
     }
 
-    MapLayer *layer = nullptr;
+    if (!compression.empty())
+        return false;
 
-    if (!isCollisionLayer)
+    if (encoding == "csv")
     {
-        layer = new MapLayer(offsetX, offsetY, w, h, isFringeLayer, map);
-        map->addLayer(layer);
+        const auto text = data.textContent();
+        if (text.empty())
+            return false;
+
+        auto *pos = text.data();
+        const auto *end = pos + text.size();
+        for (int i = 0; i < count; ++i)
+        {
+            while (pos != end && *pos <= ' ')
+                ++pos;
+
+            unsigned gid;
+            const auto result = std::from_chars(pos, end, gid);
+            if (result.ec != std::errc())
+                return false;
+
+            setTile(map, layer, w, i, gid);
+
+            pos = result.ptr;
+            while (pos != end && *pos <= ' ')
+                ++pos;
+            if (pos == end)
+                return i + 1 == count;
+            if (*pos++ != ',')
+                return false;
+        }
+
+        // Allow a trailing comma, but no additional tiles.
+        while (pos != end && *pos <= ' ')
+            ++pos;
+        return pos == end;
+    }
+
+    if (!encoding.empty())
+        return false;
+
+    int i = 0;
+    for (auto tile : data.children())
+    {
+        if (tile.name() != "tile")
+            continue;
+
+        // Read as unsigned since the flip flags occupy the high bits.
+        unsigned gid = 0;
+        if (i == count)
+            return false;
+        if (tile.hasAttribute("gid") && !tile.attribute("gid", gid))
+            return false;
+
+        setTile(map, layer, w, i, gid);
+        ++i;
+    }
+    return i == count;
+}
+
+static bool readLayer(XML::Node node, Map *map, const std::string &path)
+{
+    // Layers are not necessarily the same size as the map.
+    const int w = node.hasAttribute("width") ? node.getProperty("width", 0)
+                                             : map->getWidth();
+    const int h = node.hasAttribute("height") ? node.getProperty("height", 0)
+                                              : map->getHeight();
+    auto name = node.getProperty("name", "");
+    toLower(name);
+
+    if (!isValidSize(w, h))
+    {
+        Log::error("MapReader: Invalid size {}x{} of layer '{}' in {}",
+                   w, h, name, path);
+        return false;
     }
 
     Log::info("- Loading layer \"{}\"", name);
-    int x = 0;
-    int y = 0;
+    MapLayer *layer = nullptr;
 
-    // Load the tile data
-    for (auto childNode : node.children())
+    // Collision tiles go directly into the map and have no layer to mask.
+    if (name.substr(0, 9) != "collision")
     {
-        if (childNode.name() == "properties")
+        const int offsetX = node.getProperty("x", 0);
+        const int offsetY = node.getProperty("y", 0);
+        const bool isFringeLayer = name.substr(0, 6) == "fringe";
+        layer = new MapLayer(offsetX, offsetY, w, h, isFringeLayer, map);
+        map->addLayer(layer);
+
+        if (auto properties = node.findFirstChildByName("properties"))
         {
-            for (auto prop : childNode.children())
+            for (auto prop : properties.children())
             {
-                if (prop.name() != "property")
-                    continue;
-
-                const std::string pname = prop.getProperty("name", "");
-                const std::string value = prop.getProperty("value", "");
-
-                // TODO: Consider supporting "Hidden", "Version" and "NotVersion"
-
-                // Collision layers have no MapLayer to mask
-                if (pname == "Mask" && layer)
-                {
-                    layer->setMask(atoi(value.c_str()));
-                }
-            }
-            continue;
-        }
-
-        if (childNode.name() != "data")
-            continue;
-
-        const std::string encoding =
-            childNode.getProperty("encoding", "");
-        const std::string compression =
-            childNode.getProperty("compression", "");
-
-        if (encoding == "base64")
-        {
-            if (!compression.empty() && compression != "gzip"
-                && compression != "zlib")
-            {
-                Log::error("Only gzip or zlib layer "
-                          "compression supported!");
-                return;
-            }
-
-            // Read base64 encoded map file
-            const auto data = childNode.textContent();
-            if (data.empty())
-                continue;
-
-            auto *charStart = data.data();
-            auto *charData = new unsigned char[data.length() + 1];
-            unsigned char *charIndex = charData;
-
-            while (*charStart)
-            {
-                if (*charStart != ' ' &&
-                    *charStart != '\t' &&
-                    *charStart != '\n')
-                {
-                    *charIndex = *charStart;
-                    charIndex++;
-                }
-                charStart++;
-            }
-            *charIndex = '\0';
-
-            int binLen;
-            unsigned char *binData =
-                php3_base64_decode(charData,
-                                   charIndex - charData,
-                                   &binLen);
-
-            delete[] charData;
-
-            if (binData)
-            {
-                if (compression == "gzip" || compression == "zlib")
-                {
-                    // Inflate the gzipped layer data. The layer uses
-                    // w * h * 4 bytes: allow some more, as extra data is
-                    // ignored, but not so much that a small layer from an
-                    // update server can make it exhaust memory.
-                    const size_t maxInflated =
-                        size_t(w) * h * 4 + 1024 * 1024;
-                    unsigned char *inflated;
-                    unsigned int inflatedSize =
-                        inflateMemory(binData, binLen, inflated, maxInflated);
-
-                    free(binData);
-                    binData = inflated;
-                    binLen = inflatedSize;
-
-                    if (!inflated)
-                    {
-                        Log::error("Could not decompress layer!");
-                        return;
-                    }
-                }
-
-                for (int i = 0; i < binLen - 3; i += 4)
-                {
-                    const unsigned gid = binData[i] |
-                        binData[i + 1] << 8 |
-                        binData[i + 2] << 16 |
-                        binData[i + 3] << 24;
-
-                    setTile(map, layer, x, y, gid);
-
-                    x++;
-                    if (x == w)
-                    {
-                        x = 0; y++;
-
-                        // When we're done, don't crash on too much data
-                        if (y == h)
-                            break;
-                    }
-                }
-                free(binData);
+                if (prop.name() == "property" &&
+                    prop.getProperty("name", "") == "Mask")
+                    layer->setMask(prop.getProperty("value", 0));
             }
         }
-        else if (encoding == "csv")
-        {
-            const auto data = childNode.textContent();
-            if (data.empty())
-            {
-                Log::error("CSV layer data is empty");
-                continue;
-            }
-
-            auto *pos = data.data();
-            const auto *end = pos + data.size();
-
-            for (;;)
-            {
-                while (pos != end && *pos <= ' ')
-                    ++pos;
-
-                unsigned gid;
-                const auto result = std::from_chars(pos, end, gid);
-                if (result.ec == std::errc::result_out_of_range)
-                {
-                    Log::error("Range error in tile layer data");
-                    break;
-                }
-                if (result.ec != std::errc())
-                {
-                    Log::error("Expected a tile ID in CSV layer data");
-                    break;
-                }
-
-                setTile(map, layer, x, y, gid);
-
-                x++;
-                if (x == w)
-                {
-                    x = 0; y++;
-
-                    // When we're done, don't crash on too much data
-                    if (y == h)
-                        break;
-                }
-
-                pos = result.ptr;
-                while (pos != end && *pos <= ' ')
-                    ++pos;
-                if (pos == end || *pos != ',')
-                {
-                    Log::error("Expected a comma in CSV layer data");
-                    break;
-                }
-                ++pos;
-            }
-        }
-        else
-        {
-            // Read plain XML map file
-            for (auto childNode2 : childNode.children())
-            {
-                if (childNode2.name() != "tile")
-                    continue;
-
-                // Read as unsigned: gids with flip flags are above INT_MAX
-                unsigned gid = 0;
-                childNode2.attribute("gid", gid);
-                setTile(map, layer, x, y, gid);
-
-                x++;
-                if (x == w)
-                {
-                    x = 0; y++;
-                    if (y >= h)
-                        break;
-                }
-            }
-        }
-
-        if (y < h)
-            std::cerr << "TOO SMALL!\n";
-        if (x)
-            std::cerr << "TOO SMALL!\n";
-
-        // There can be only one data element
-        break;
     }
+
+    auto data = node.findFirstChildByName("data");
+    if (!data)
+    {
+        Log::error("MapReader: Missing data for layer '{}' in {}", name, path);
+        return false;
+    }
+
+    if (!readLayerData(data, map, layer, w, h))
+    {
+        Log::error("MapReader: Invalid data for layer '{}' in {} "
+                   "({}x{}, encoding '{}', compression '{}')",
+                   name, path, w, h, data.getProperty("encoding", "xml"),
+                   data.getProperty("compression", "none"));
+        return false;
+    }
+    return true;
 }
 
 /**

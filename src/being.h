@@ -142,18 +142,6 @@ class Being : public ActorSprite, public EventListener, public gcn::DeathListene
         { return mDest; }
 
         /**
-         * Returns the tile x coord
-         */
-        int getTileX() const override
-        { return mMap ? mPos.x / mMap->getTileWidth() : 0; }
-
-        /**
-         * Returns the tile y coord
-         */
-        int getTileY() const override
-        { return mMap ? mPos.y / mMap->getTileHeight() : 0; }
-
-        /**
          * Puts a "speech balloon" above this being for the specified amount
          * of time.
          *

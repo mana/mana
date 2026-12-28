@@ -189,15 +189,8 @@ void CharServerHandler::handleMessage(MessageIn &msg)
 
             mNetwork->disconnect();
             Client::setState(State::ChangeMap);
-            // There is no map when loading it failed
             if (Map *map = local_player->getMap())
-            {
-                const int tileWidth = map->getTileWidth();
-                const int tileHeight = map->getTileHeight();
-                local_player->setPosition(
-                    Vector(x * tileWidth + tileWidth / 2,
-                           y * tileHeight + tileHeight / 2));
-            }
+                local_player->setPosition(map->getTileCenter(x, y));
             local_player->setMap(nullptr);
         }
         break;
