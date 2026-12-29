@@ -31,10 +31,13 @@
 #include <guichan/keylistener.hpp>
 #include <guichan/selectionlistener.hpp>
 
+#include <memory>
+
 class Item;
 class ItemContainer;
 class ProgressBar;
 class TextBox;
+class TextPopup;
 
 /**
  * Inventory dialog.
@@ -72,6 +75,13 @@ class InventoryWindow final : public Window,
          * Handles the mouse clicks.
          */
         void mouseClicked(gcn::MouseEvent &event) override;
+
+        /**
+         * Shows the player's money while hovering the weight bar.
+         */
+        void mouseMoved(gcn::MouseEvent &event) override;
+
+        void mouseExited(gcn::MouseEvent &event) override;
 
         /**
          * Handles the key releases.
@@ -127,6 +137,9 @@ class InventoryWindow final : public Window,
         gcn::Label *mWeightLabel, *mSlotsLabel, *mFilterLabel;
 
         ProgressBar *mWeightBar, *mSlotsBar;
+
+        /** Only exists for the main inventory, as does the weight bar. */
+        std::unique_ptr<TextPopup> mMoneyPopup;
 };
 
 extern InventoryWindow *inventoryWindow;

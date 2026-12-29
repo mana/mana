@@ -30,6 +30,7 @@
 
 #include "gui/itemamountwindow.h"
 #include "gui/setup.h"
+#include "gui/textpopup.h"
 #include "gui/viewport.h"
 
 #include "gui/widgets/button.h"
@@ -135,6 +136,8 @@ InventoryWindow::InventoryWindow(Inventory *inventory):
         place(7, 3, mOutfitButton);
 
         updateWeight();
+
+        mMoneyPopup = std::make_unique<TextPopup>();
     }
     else
     {
@@ -244,6 +247,9 @@ void InventoryWindow::widgetHidden(const gcn::Event &event)
 {
     Window::widgetHidden(event);
     mItems->hidePopup();
+
+    if (mMoneyPopup)
+        mMoneyPopup->setVisible(false);
 }
 
 void InventoryWindow::mouseClicked(gcn::MouseEvent &event)
@@ -302,6 +308,35 @@ void InventoryWindow::mouseClicked(gcn::MouseEvent &event)
             }
         }
     }
+}
+
+void InventoryWindow::mouseMoved(gcn::MouseEvent &event)
+{
+    Window::mouseMoved(event);
+
+    if (!mMoneyPopup)
+        return;
+
+    if (event.getSource() == mWeightBar)
+    {
+        const int money = PlayerInfo::getAttribute(MONEY);
+        mMoneyPopup->show(event.getX() + getX(),
+                          event.getY() + getY(),
+                          strformat(_("Money: {}"),
+                                    Units::formatCurrency(money)));
+    }
+    else
+    {
+        mMoneyPopup->setVisible(false);
+    }
+}
+
+void InventoryWindow::mouseExited(gcn::MouseEvent &event)
+{
+    Window::mouseExited(event);
+
+    if (mMoneyPopup)
+        mMoneyPopup->setVisible(false);
 }
 
 void InventoryWindow::keyReleased(gcn::KeyEvent &event)
