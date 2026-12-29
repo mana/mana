@@ -44,7 +44,11 @@ Sprite *Sprite::load(const std::string &filename, int variant)
     auto spriteDef = resman->getSprite(filename, variant);
     if (!spriteDef)
         return nullptr;
-    return new Sprite(spriteDef);
+
+    auto *sprite = new Sprite(spriteDef);
+    sprite->mFileName = filename;
+    sprite->mVariant = variant;
+    return sprite;
 }
 
 Sprite::~Sprite() = default;
@@ -70,17 +74,28 @@ bool Sprite::play(const std::string &spriteAction)
         return false;
 
     mAction = action;
+    mActionName = spriteAction;
     auto animation = mAction->getAnimation(mDirection);
 
     if (animation && animation != mAnimation && animation->getLength() > 0)
     {
-        mAnimation = animation;
-        reset();
-
+        setAnimation(animation);
         return true;
     }
 
     return false;
+}
+
+void Sprite::setAnimation(const Animation *animation)
+{
+    mAnimation = animation;
+    mOddAnimation = nullptr;
+
+    if (mOddSprite)
+        if (Action *action = mOddSprite->getAction(mActionName))
+            mOddAnimation = action->getAnimation(mDirection);
+
+    reset();
 }
 
 bool Sprite::update(int dt)
@@ -137,12 +152,22 @@ void Sprite::draw(Graphics *graphics, int posX, int posY) const
     if (!mFrame->image)
         return;
 
-    if (mFrame->image->getAlpha() != mAlpha)
-        mFrame->image->setAlpha(mAlpha);
+    Image *image = mFrame->image;
+    const int x = posX + mFrame->offsetX;
+    const int y = posY + mFrame->offsetY;
 
-    graphics->drawImage(mFrame->image,
-                        posX + mFrame->offsetX,
-                        posY + mFrame->offsetY);
+    // Line up the checkerboard of the sprite sheet with the screen, so that
+    // all dithered sprites leave out the same pixels
+    if (mOddAnimation &&
+            ((x + y - image->getSheetX() - image->getSheetY()) & 1))
+        image = mOddAnimation->getFrame(mFrameIndex)->image;
+
+    const float alpha = mLook == SpriteLook::SeeThrough ? mAlpha * 0.5f
+                                                        : mAlpha;
+    if (image->getAlpha() != alpha)
+        image->setAlpha(alpha);
+
+    graphics->drawImage(image, x, y);
 }
 
 bool Sprite::setDirection(SpriteDirection direction)
@@ -158,14 +183,69 @@ bool Sprite::setDirection(SpriteDirection direction)
 
         if (animation && animation != mAnimation && animation->getLength() > 0)
         {
-            mAnimation = animation;
-            reset();
+            setAnimation(animation);
         }
 
         return true;
     }
 
     return false;
+}
+
+void Sprite::setLook(SpriteLook look)
+{
+    if (mLook == look || mFileName.empty())
+        return;
+
+    ResourceManager *resman = ResourceManager::getInstance();
+    ResourceRef<SpriteDef> spriteDef;
+    ResourceRef<SpriteDef> oddSpriteDef;
+
+    switch (look)
+    {
+        case SpriteLook::Normal:
+            spriteDef = resman->getSprite(mFileName, mVariant);
+            break;
+        case SpriteLook::SeeThrough:
+            spriteDef = resman->getSprite(mFileName, mVariant, "D");
+            break;
+        case SpriteLook::Dithered:
+            spriteDef = resman->getSprite(mFileName, mVariant, "D;C0");
+            oddSpriteDef = resman->getSprite(mFileName, mVariant, "D;C1");
+            break;
+    }
+
+    if (!spriteDef)
+        return;
+
+    // The current action, animation and frame are part of the old definition
+    const bool animating = mAnimation != nullptr;
+    const int frameIndex = mFrameIndex;
+    const int frameTime = mFrameTime;
+
+    mSprite = spriteDef;
+    mOddSprite = oddSpriteDef;
+    mLook = look;
+    mAction = nullptr;
+    mAnimation = nullptr;
+    mOddAnimation = nullptr;
+    mFrame = nullptr;
+
+    if (!animating)
+        return;
+
+    play(mActionName);
+
+    // The action may have no animation, in which case the last one was kept
+    if (!mAnimation)
+        play(SpriteAction::STAND);
+
+    if (mAnimation && frameIndex < mAnimation->getLength())
+    {
+        mFrameIndex = frameIndex;
+        mFrameTime = frameTime;
+        mFrame = mAnimation->getFrame(frameIndex);
+    }
 }
 
 int Sprite::getDuration() const

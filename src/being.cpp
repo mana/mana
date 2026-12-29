@@ -82,6 +82,10 @@ Being::Being(int id, Type type, int subtype, Map *map)
 
 Being::~Being()
 {
+    // The server can give the ID of a dead monster to another one
+    if (!isAlive() && actorSpriteManager)
+        actorSpriteManager->setIgnored(this, false);
+
     delete mSpeechBubble;
     delete mDispName;
     delete mText;
@@ -145,11 +149,26 @@ void Being::setType(Type type, int subtype)
     updateName();
     updateNamePosition();
     updateColors();
+    updateIgnored();
 }
 
 bool Being::isTargetSelection() const
 {
-    return mInfo->targetSelection;
+    return mInfo->targetSelection && !mIgnored;
+}
+
+void Being::updateIgnored()
+{
+    // The local player can be changed into a monster
+    mIgnored = getType() == MONSTER && this != local_player &&
+            (config.ignoredMonsters.count(mName) ||
+             (actorSpriteManager && actorSpriteManager->isIgnored(this)));
+
+    mSprites.setLook(mIgnored ? config.ignoredMonstersLook
+                              : SpriteLook::Normal);
+
+    if (mIgnored && local_player && local_player->getTarget() == this)
+        local_player->stopAttack();
 }
 
 ActorSprite::TargetCursorSize Being::getTargetCursorSize() const
@@ -474,6 +493,7 @@ void Being::setName(const std::string &name)
         mName = name;
 
     updateName();
+    updateIgnored();
 }
 
 void Being::setShowName(bool doShowName)
@@ -1391,6 +1411,12 @@ void Being::event(Event::Channel channel, const Event &event)
         if (getType() == PLAYER && event.hasValue(&Config::visibleNames))
         {
             setShowName(config.visibleNames);
+        }
+
+        if (event.hasValue(&Config::ignoredMonsters) ||
+            event.hasValue(&Config::ignoredMonstersLook))
+        {
+            updateIgnored();
         }
     }
 }

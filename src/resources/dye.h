@@ -25,6 +25,7 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -86,6 +87,14 @@ class Dye
          *
          * The parts of string are separated by semi-colons. Each part starts
          * by an uppercase letter, followed by a colon and then a palette name.
+         *
+         * Some parts take no palette. The client adds them after calling
+         * instantiate(), which takes a single letter for a placeholder:
+         *
+         * "D" desaturates the image, after the palettes have been applied.
+         *
+         * "C0" and "C1" keep only the even or the odd pixels of a
+         * checkerboard, see dither(). They are unrelated to the cyan channel.
          */
         Dye(const std::string &dye);
 
@@ -100,12 +109,23 @@ class Dye
         void update(SDL_Color &color) const;
 
         /**
+         * Makes every other pixel transparent when the dye has a "C0" or "C1"
+         * part. The pixels where x + y is even remain with "C0", those where
+         * it is odd remain with "C1".
+         */
+        void dither(SDL_Color *pixels, int width, int height) const;
+
+        /**
          * Fills the blank in a dye placeholder with some palette names.
          */
         static void instantiate(std::string &target,
                                 const std::string &palettes);
 
     private:
+        /**
+         * Applies the palettes to a pixel color.
+         */
+        void applyPalettes(SDL_Color &color) const;
 
         /**
          * The order of the palettes, as well as their uppercase letter, is:
@@ -115,4 +135,7 @@ class Dye
          * Simple but including alpha).
          */
         std::array<std::unique_ptr<DyePalette>, 9> mDyePalettes;
+
+        bool mDesaturate = false;
+        std::optional<int> mDitherParity;
 };

@@ -155,6 +155,8 @@ Resource *Image::load(SDL_RWops *rw, const Dye &dye)
         if (pixels[i].a)
             dye.update(pixels[i]);
 
+    dye.dither(static_cast<SDL_Color *>(surf->pixels), surf->w, surf->h);
+
     Image *image = load(surf);
     SDL_FreeSurface(surf);
     return image;

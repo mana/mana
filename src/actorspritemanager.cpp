@@ -179,7 +179,8 @@ Being *ActorSpriteManager::findBeing(int x, int y, ActorSprite::Type type) const
     return it == mActors.end() ? nullptr : static_cast<Being*>(*it);
 }
 
-Being *ActorSpriteManager::findBeingByPixel(int x, int y) const
+Being *ActorSpriteManager::findBeingByPixel(int x, int y,
+                                            bool includeIgnored) const
 {
     Map *map = Game::instance() ? Game::instance()->getCurrentMap() : nullptr;
     if (!map)
@@ -197,7 +198,8 @@ Being *ActorSpriteManager::findBeingByPixel(int x, int y) const
 
         auto *being = static_cast<Being *>(actor);
 
-        if (!being->isTargetSelection())
+        if (!being->isTargetSelection() &&
+                !(includeIgnored && being->isIgnored()))
             continue;
 
         const int halfWidth = std::max(16, being->getWidth() / 2);
@@ -372,6 +374,20 @@ void ActorSpriteManager::updatePlayerNames()
         if (!being->getName().empty())
             being->updateName();
     }
+}
+
+void ActorSpriteManager::setIgnored(const Being *monster, bool ignored)
+{
+    if (ignored)
+        mIgnoredMonsters[monster->getId()] = monster->getSubType();
+    else
+        mIgnoredMonsters.erase(monster->getId());
+}
+
+bool ActorSpriteManager::isIgnored(const Being *monster) const
+{
+    auto it = mIgnoredMonsters.find(monster->getId());
+    return it != mIgnoredMonsters.end() && it->second == monster->getSubType();
 }
 
 void ActorSpriteManager::event(Event::Channel channel, const Event &event)

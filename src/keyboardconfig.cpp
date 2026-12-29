@@ -81,6 +81,8 @@ static KeyData const keyData[KeyboardConfig::KEY_TOTAL] = {
     { "WindowSocial",       SDLK_F11,           _("Social Window") },
     { "WindowEmoteBar",     SDLK_F12,           _("Emote Shortcut Window") },
     { "WindowOutfit",       SDLK_o,             _("Outfits Window") },
+    { "WindowIgnoredMonsters", KeyboardConfig::KEY_NO_VALUE,
+                                                _("Ignored Monsters Window") },
     { "WearOutfit",         SDLK_RCTRL,         _("Wear Outfit") },
     { "CopyOutfit",         SDLK_RALT,          _("Copy Outfit") },
     { "EmoteShortcut1",     SDLK_1,             strformat(_("Emote Shortcut {}"), 1) },

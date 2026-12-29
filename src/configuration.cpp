@@ -218,6 +218,7 @@ void serdeOptions(T option)
     option("ChatLogLength",                 &Config::chatLogLength);
     option("enableChatLog",                 &Config::enableChatLog);
     option("whispertab",                    &Config::whisperTab);
+    option("ignoredMonstersLook",           &Config::ignoredMonstersLook);
     option("customcursor",                  &Config::customCursor);
     option("showownname",                   &Config::showOwnName);
     option("showpickupparticle",            &Config::showPickupParticle);
@@ -303,6 +304,13 @@ void serialize(XML::Writer &writer, const Config &config)
         writer.startElement("player");
         writer.addAttribute("name", name);
         writer.addAttribute("relation", static_cast<int>(relation));
+        writer.endElement();
+    }
+
+    for (const auto &name : config.ignoredMonsters)
+    {
+        writer.startElement("ignoredmonster");
+        writer.addAttribute("name", name);
         writer.endElement();
     }
 
@@ -425,6 +433,11 @@ void deserialize(XML::Node node, Config &config)
             node.attribute("name", name);
             if (!name.empty())
                 node.attribute("relation", config.players[name]);
+        } else if (node.name() == "ignoredmonster") {
+            std::string name;
+            node.attribute("name", name);
+            if (!name.empty())
+                config.ignoredMonsters.insert(name);
         } else if (node.name() == "server") {
             deserialize(node, config.servers.emplace_back());
         }
