@@ -165,7 +165,7 @@ void ShopListBox::mouseMoved(gcn::MouseEvent &event)
     {
         if (Item *item = mShopItems->at(index))
         {
-            mItemPopup->setItem(item->getInfo());
+            mItemPopup->setItem(item->getInfo(), item->getQuantity());
             mItemPopup->position(viewport->getMouseX(), viewport->getMouseY());
         }
         else

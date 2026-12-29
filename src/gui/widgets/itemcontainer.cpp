@@ -470,7 +470,7 @@ void ItemContainer::mouseMoved(gcn::MouseEvent &event)
 {
     if (Item *item = getItemAt(getSlotIndex(event.getX(), event.getY())))
     {
-        mItemPopup->setItem(item->getInfo());
+        mItemPopup->setItem(item->getInfo(), item->getQuantity());
         mItemPopup->position(viewport->getMouseX(), viewport->getMouseY());
     }
     else

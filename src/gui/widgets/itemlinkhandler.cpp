@@ -131,7 +131,7 @@ void ItemLinkHandler::handleLink(const std::string &link)
     if (id > 0)
     {
         const ItemInfo &itemInfo = itemDb->get(id);
-        mItemPopup->setItem(itemInfo, true);
+        mItemPopup->setItem(itemInfo, 1, true);
 
         if (mItemPopup->isVisible())
             mItemPopup->setVisible(false);

@@ -28,6 +28,7 @@
 
 class Icon;
 class Label;
+class Separator;
 class TextBox;
 
 /**
@@ -63,8 +64,12 @@ class ItemPopup : public Popup
 
         /**
          * Sets the info to be displayed given a particular item.
+         * @param item The item info to display.
+         * @param quantity The number of items in the stack.
+         * @param showImage Whether the item image should be shown.
          */
-        void setItem(const ItemInfo &item, bool showImage = false);
+        void setItem(const ItemInfo &item, int quantity,
+                     bool showImage = false);
 
         void mouseMoved(gcn::MouseEvent &mouseEvent) override;
 
@@ -73,7 +78,12 @@ class ItemPopup : public Popup
         TextBox *mItemDesc;
         TextBox *mItemEffect;
         TextBox *mItemWeight;
+        Separator *mSeparator;
+        TextBox *mItemTotalWeight;
         std::string mItemEquipSlot;
         ItemType mItemType;
         Icon *mIcon;
+        std::string mLastItemName;
+        std::string mLastItemEquipSlot;
+        int mLastItemQuantity = -1;
 };

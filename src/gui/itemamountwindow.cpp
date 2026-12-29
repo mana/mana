@@ -187,7 +187,7 @@ void ItemAmountWindow::mouseMoved(gcn::MouseEvent &event)
 {
     if (event.getSource() == mItemIcon)
     {
-        mItemPopup->setItem(itemDb->get(mItemId));
+        mItemPopup->setItem(itemDb->get(mItemId), 1);
         mItemPopup->position(viewport->getMouseX(), viewport->getMouseY());
     }
 }
