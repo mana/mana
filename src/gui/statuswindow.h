@@ -39,12 +39,16 @@ class VertContainer;
  *
  * \ingroup Interface
  */
-class StatusWindow : public Window, public EventListener
+class StatusWindow : public Window,
+                     public gcn::ActionListener,
+                     public EventListener
 {
     public:
         StatusWindow();
 
         void event(Event::Channel channel, const Event &event) override;
+
+        void action(const gcn::ActionEvent &event) override;
 
         void updateAttrs();
 
@@ -62,6 +66,12 @@ class StatusWindow : public Window, public EventListener
                                bool percent = true);
 
     private:
+        /**
+         * Returns the level and the attributes that can be raised, as a line
+         * of text for use in chat.
+         */
+        std::string getChatText() const;
+
         /**
          * Status Part
          */
