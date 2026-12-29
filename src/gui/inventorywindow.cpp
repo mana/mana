@@ -30,6 +30,7 @@
 
 #include "gui/itemamountwindow.h"
 #include "gui/setup.h"
+#include "gui/textpopup.h"
 #include "gui/viewport.h"
 
 #include "gui/widgets/button.h"
@@ -49,6 +50,7 @@
 #include <guichan/font.hpp>
 #include <guichan/mouseinput.hpp>
 
+#include <cstdint>
 #include <string>
 
 // These names are here because we want translations for these "use button"
@@ -135,6 +137,9 @@ InventoryWindow::InventoryWindow(Inventory *inventory):
         place(7, 3, mOutfitButton);
 
         updateWeight();
+
+        mTextPopup = std::make_unique<TextPopup>();
+        listen(Event::StorageChannel);
     }
     else
     {
@@ -244,33 +249,56 @@ void InventoryWindow::widgetHidden(const gcn::Event &event)
 {
     Window::widgetHidden(event);
     mItems->hidePopup();
+
+    if (mTextPopup)
+        mTextPopup->setVisible(false);
 }
 
 void InventoryWindow::mouseClicked(gcn::MouseEvent &event)
 {
     Window::mouseClicked(event);
 
+    // Clicks on the other widgets in the window end up here as well
+    if (event.getSource() != mItems)
+        return;
+
     Item *item = mItems->getSelectedItem();
     if (!item)
         return;
 
-    if (event.getSource() == mItems && isDoubleClick(item->getInvIndex())
-        && isMainInventory())
+    if (event.getButton() == gcn::MouseEvent::LEFT)
     {
-        if (item->getInfo().activatable)
-        {
-            action(gcn::ActionEvent(mUseButton,
-                                    mUseButton->getActionEventId()));
-        }
-        else if (item->isEquippable())
-        {
-            action(gcn::ActionEvent(mEquipButton,
-                                    mEquipButton->getActionEventId()));
-        }
-        return;
-    }
+        const bool storageOpen = PlayerInfo::getStorageCount() > 0;
 
-    if (event.getButton() == gcn::MouseEvent::RIGHT)
+        if (storageOpen &&
+            (event.isShiftPressed() ||
+             keyboard.isKeyActive(KeyboardConfig::KEY_EMOTE)))
+        {
+            moveItem(item);
+        }
+        // Not using the slot index, since the inventory and the storage have
+        // the same indexes
+        else if (isDoubleClick((int)(intptr_t)item))
+        {
+            if (storageOpen)
+            {
+                // Whole stacks are only moved with a modifier key
+                if (item->getQuantity() == 1)
+                    moveItem(item);
+            }
+            else if (item->getInfo().activatable)
+            {
+                action(gcn::ActionEvent(mUseButton,
+                                        mUseButton->getActionEventId()));
+            }
+            else if (item->isEquippable())
+            {
+                action(gcn::ActionEvent(mEquipButton,
+                                        mEquipButton->getActionEventId()));
+            }
+        }
+    }
+    else if (event.getButton() == gcn::MouseEvent::RIGHT)
     {
         /* Convert relative to the window coordinates to absolute screen
          * coordinates.
@@ -279,29 +307,47 @@ void InventoryWindow::mouseClicked(gcn::MouseEvent &event)
         const int my = event.getY() + getY();
         viewport->showPopup(this, mx, my, item, isMainInventory());
     }
+}
 
-    if (event.getButton() == gcn::MouseEvent::LEFT)
+void InventoryWindow::mouseMoved(gcn::MouseEvent &event)
+{
+    Window::mouseMoved(event);
+
+    if (!mTextPopup)
+        return;
+
+    // The buttons can't show this themselves, since disabled widgets don't
+    // receive mouse events
+    if (PlayerInfo::getStorageCount() > 0 &&
+        (event.getSource() == mUseButton || event.getSource() == mEquipButton))
     {
-        if (instances.size() > 1 && keyboard.isKeyActive(KeyboardConfig::KEY_EMOTE))
-        {
-            if (mInventory->isMainInventory())
-            {
-                Event event = item->createEvent(Event::DoMove);
-                event.setInt("amount", item->getQuantity());
-                event.setInt("source", Inventory::INVENTORY);
-                event.setInt("destination", Inventory::STORAGE);
-                event.trigger(Event::ItemChannel);
-            }
-            else
-            {
-                Event event = item->createEvent(Event::DoMove);
-                event.setInt("amount", item->getQuantity());
-                event.setInt("source", Inventory::STORAGE);
-                event.setInt("destination", Inventory::INVENTORY);
-                event.trigger(Event::ItemChannel);
-            }
-        }
+        mTextPopup->show(event.getX() + getX(), event.getY() + getY(),
+                         _("Items can't be used while the storage is open."));
     }
+    else
+    {
+        mTextPopup->setVisible(false);
+    }
+}
+
+void InventoryWindow::mouseExited(gcn::MouseEvent &event)
+{
+    Window::mouseExited(event);
+
+    if (mTextPopup)
+        mTextPopup->setVisible(false);
+}
+
+void InventoryWindow::moveItem(const Item *item)
+{
+    const bool store = isMainInventory();
+
+    Event event = item->createEvent(Event::DoMove);
+    event.setInt("amount", item->getQuantity());
+    event.setInt("source", store ? Inventory::INVENTORY : Inventory::STORAGE);
+    event.setInt("destination",
+                 store ? Inventory::STORAGE : Inventory::INVENTORY);
+    event.trigger(Event::ItemChannel);
 }
 
 void InventoryWindow::keyReleased(gcn::KeyEvent &event)
@@ -330,14 +376,16 @@ void InventoryWindow::updateButtons()
         return;
     }
 
+    const bool canUse = PlayerInfo::getStorageCount() == 0;
+
     mDropButton->setEnabled(true);
 
     mEquipButton->setCaption(item->isEquipped() ? _("Unequip") : _("Equip"));
-    mEquipButton->setEnabled(item->isEquippable());
+    mEquipButton->setEnabled(canUse && item->isEquippable());
     mEquipButton->adjustSize();
 
     auto &itemInfo = item->getInfo();
-    mUseButton->setEnabled(itemInfo.activatable);
+    mUseButton->setEnabled(canUse && itemInfo.activatable);
     mUseButton->setCaption(gettext(
         itemInfo.useText.empty() ? useTexts[0] : itemInfo.useText.c_str()));
 
@@ -366,6 +414,10 @@ void InventoryWindow::event(Event::Channel channel, const Event &event)
         const int id = event.getInt("id");
         if (id == TOTAL_WEIGHT || id == MAX_WEIGHT)
             updateWeight();
+    }
+    else if (event.getType() == Event::StorageCount)
+    {
+        updateButtons();
     }
 }
 

@@ -100,6 +100,7 @@ InventoryHandler::InventoryHandler()
     inventoryHandler = this;
 
     listen(Event::ItemChannel);
+    listen(Event::GameChannel);
 }
 
 InventoryHandler::~InventoryHandler()
@@ -494,6 +495,20 @@ void InventoryHandler::event(Event::Channel channel,
                     }
                 }
             }
+        }
+    }
+    else if (channel == Event::GameChannel)
+    {
+        if (event.getType() == Event::Destructing ||
+            event.getType() == Event::MapLoaded)
+        {
+            // The server doesn't tell when the storage gets closed because
+            // the player left the game or was warped
+            delete mStorageWindow;
+            mStorageWindow = nullptr;
+
+            delete mStorage;
+            mStorage = nullptr;
         }
     }
 }

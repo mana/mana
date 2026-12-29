@@ -257,10 +257,13 @@ void PopupMenu::showPopup(Window *parent, int x, int y, Item *item,
             }
         };
 
-        if (itemInfo.equippable)
+        // Items can't be used while the storage is open
+        const bool canUse = PlayerInfo::getStorageCount() == 0;
+
+        if (canUse && itemInfo.equippable)
             addItem(item->isEquipped() ? _("Unequip") : _("Equip"), useItem);
 
-        if (itemInfo.activatable)
+        if (canUse && itemInfo.activatable)
         {
             addItem(itemInfo.useText.empty()
                         ? _("Activate")
