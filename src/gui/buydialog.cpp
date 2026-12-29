@@ -27,6 +27,7 @@
 #include "units.h"
 
 #include "gui/widgets/button.h"
+#include "gui/widgets/inttextfield.h"
 #include "gui/widgets/label.h"
 #include "gui/widgets/layout.h"
 #include "gui/widgets/scrollarea.h"
@@ -43,6 +44,8 @@
 #include "utils/gettext.h"
 #include "utils/stringutils.h"
 
+#include <algorithm>
+
 BuyDialog::DialogList BuyDialog::instances;
 
 BuyDialog::BuyDialog(int npcId):
@@ -53,9 +56,9 @@ BuyDialog::BuyDialog(int npcId):
     //setupWindow->registerWindowForReset(this);
     setResizable(true);
     setCloseButton(true);
-    setMinWidth(260);
+    setMinWidth(300);
     setMinHeight(230);
-    setDefaultSize(260, 230, WindowAlignment::Center);
+    setDefaultSize(300, 230, WindowAlignment::Center);
 
     mShopItems = new ShopItems;
 
@@ -64,8 +67,8 @@ BuyDialog::BuyDialog(int npcId):
     mScrollArea->setHorizontalScrollPolicy(gcn::ScrollArea::SHOW_NEVER);
 
     mSlider = new Slider(1.0);
-    mQuantityLabel = new Label(fmt::format("{} / {}", mAmountItems, mMaxItems));
-    mQuantityLabel->setAlignment(gcn::Graphics::CENTER);
+    mAmountTextField = new IntTextField(99999); // Determines the width
+    mMaxLabel = new Label(fmt::format(" / {}", mMaxItems));
     mMoneyLabel = new Label(strformat(_("Price: {} / Total: {}"),
                                             "", ""));
 
@@ -86,19 +89,27 @@ BuyDialog::BuyDialog(int npcId):
     mDecreaseButton->setEnabled(false);
     mBuyButton->setEnabled(false);
     mSlider->setEnabled(false);
+    mAmountTextField->setEnabled(false);
 
     mSlider->setActionEventId("slider");
     mSlider->addActionListener(this);
     mShopItemList->addSelectionListener(this);
+
+    mAmountTextField->setRange(0, 0);
+    mAmountTextField->setValue(0);
+    mAmountTextField->setHeight(mIncreaseButton->getHeight());
+    mAmountTextField->setActionEventId("amount");
+    mAmountTextField->addActionListener(this);
 
     ContainerPlacer place;
     place = getPlacer(0, 0);
 
     place(0, 0, mScrollArea, 8, 5).setPadding(3);
     place(0, 5, mDecreaseButton);
-    place(1, 5, mSlider, 3);
-    place(4, 5, mIncreaseButton);
-    place(5, 5, mQuantityLabel, 2);
+    place(1, 5, mSlider, 2);
+    place(3, 5, mIncreaseButton);
+    place(4, 5, mAmountTextField);
+    place(5, 5, mMaxLabel, 2);
     place(7, 5, mAddMaxButton);
     place(0, 6, mMoneyLabel, 8);
     place(6, 7, mBuyButton);
@@ -132,6 +143,16 @@ void BuyDialog::setMoney(int amount)
     mShopItemList->setPlayersMoney(amount);
 
     updateButtonsAndLabels();
+    mAmountTextField->setValue(mAmountItems);
+}
+
+bool BuyDialog::isAnyInputFocused()
+{
+    return std::any_of(instances.begin(), instances.end(),
+                       [](BuyDialog *dialog) {
+                           return dialog->mAmountTextField->isFocused()
+                               && dialog->mAmountTextField->isEnabled();
+                       });
 }
 
 void BuyDialog::reset()
@@ -169,28 +190,44 @@ void BuyDialog::action(const gcn::ActionEvent &event)
         return;
     }
 
+    if (event.getId() == "amount")
+    {
+        const int typedAmount = mAmountTextField->getValue();
+        mAmountItems = typedAmount;
+        updateButtonsAndLabels();
+        mSlider->setValue(mAmountItems);
+
+        // Don't touch the text while typing, unless the maximum went down
+        if (mAmountItems != typedAmount)
+            mAmountTextField->setValue(mAmountItems);
+        return;
+    }
     if (event.getId() == "slider")
     {
         mAmountItems = (int) mSlider->getValue();
         updateButtonsAndLabels();
+        mAmountTextField->setValue(mAmountItems);
     }
     else if (event.getId() == "inc" && mAmountItems < mMaxItems)
     {
         mAmountItems++;
         mSlider->setValue(mAmountItems);
         updateButtonsAndLabels();
+        mAmountTextField->setValue(mAmountItems);
     }
-    else if (event.getId() == "dec" && mAmountItems > 1)
+    else if (event.getId() == "dec" && mAmountItems > 0)
     {
         mAmountItems--;
         mSlider->setValue(mAmountItems);
         updateButtonsAndLabels();
+        mAmountTextField->setValue(mAmountItems);
     }
     else if (event.getId() == "max")
     {
         mAmountItems = mMaxItems;
         mSlider->setValue(mAmountItems);
         updateButtonsAndLabels();
+        mAmountTextField->setValue(mAmountItems);
     }
     // TODO: Actually we'd have a bug elsewhere if this check for the number
     // of items to be bought ever fails, Bertram removed the assertions, is
@@ -216,10 +253,11 @@ void BuyDialog::valueChanged(const gcn::SelectionEvent &event)
 {
     // Reset amount of items and update labels
     mAmountItems = 1;
-    mSlider->setValue(1);
 
     updateButtonsAndLabels();
-    mSlider->gcn::Slider::setScale(1, mMaxItems);
+    mSlider->gcn::Slider::setScale(0, mMaxItems);
+    mSlider->setValue(mAmountItems);
+    mAmountTextField->setValue(mAmountItems);
 }
 
 void BuyDialog::mouseClicked(gcn::MouseEvent &mouseEvent)
@@ -261,7 +299,7 @@ void BuyDialog::updateButtonsAndLabels()
             const int myMaxWeight = PlayerInfo::getAttribute(MAX_WEIGHT);
             const int myFreeWeight = myMaxWeight - myTotalWeight;
             const int canCarry = myFreeWeight / itemWeight;
-            mMaxItems = std::min(mMaxItems, canCarry);
+            mMaxItems = std::max(0, std::min(mMaxItems, canCarry));
         }
 
         if (mAmountItems > mMaxItems)
@@ -276,14 +314,18 @@ void BuyDialog::updateButtonsAndLabels()
         mAmountItems = 0;
     }
 
-    // Enable or disable buttons and slider
+    // Enable or disable buttons, slider and amount text field
     mIncreaseButton->setEnabled(mAmountItems < mMaxItems);
-    mDecreaseButton->setEnabled(mAmountItems > 1);
+    mDecreaseButton->setEnabled(mAmountItems > 0);
     mBuyButton->setEnabled(mAmountItems > 0);
     mSlider->setEnabled(mMaxItems > 1);
+    mAmountTextField->setEnabled(mMaxItems > 0);
 
-    // Update quantity and money labels
-    mQuantityLabel->setCaption(fmt::format("{} / {}", mAmountItems, mMaxItems));
+    // Update the range of the amount text field and the max label
+    mAmountTextField->setRange(0, mMaxItems);
+    mMaxLabel->setCaption(fmt::format(" / {}", mMaxItems));
+
+    // Update the money label
     mMoneyLabel->setCaption
         (strformat(_("Price: {} / Total: {}"),
                     Units::formatCurrency(price),

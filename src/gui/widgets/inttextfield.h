@@ -23,12 +23,14 @@
 
 #include "textfield.h"
 
+#include <guichan/focuslistener.hpp>
+
 #include <limits>
 
 /**
- * TextBox which only accepts numbers as input.
+ * TextField which only accepts numbers as input.
  */
-class IntTextField : public TextField
+class IntTextField : public TextField, public gcn::FocusListener
 {
     public:
         /**
@@ -60,6 +62,11 @@ class IntTextField : public TextField
          * Accepts text input, ignoring anything that is not a digit.
          */
         void textInput(const TextInput &textInput) override;
+
+        /**
+         * Fills in the minimum value if the field was left empty.
+         */
+        void focusLost(const gcn::Event &event) override;
 
     private:
         /**

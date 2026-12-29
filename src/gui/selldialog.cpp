@@ -30,6 +30,7 @@
 #include "gui/setup.h"
 
 #include "gui/widgets/button.h"
+#include "gui/widgets/inttextfield.h"
 #include "gui/widgets/label.h"
 #include "gui/widgets/layout.h"
 #include "gui/widgets/scrollarea.h"
@@ -46,6 +47,8 @@
 #include "utils/gettext.h"
 #include "utils/stringutils.h"
 
+#include <algorithm>
+
 SellDialog::DialogList SellDialog::instances;
 
 SellDialog::SellDialog(int npcId):
@@ -56,9 +59,9 @@ SellDialog::SellDialog(int npcId):
     //setupWindow->registerWindowForReset(this);
     setResizable(true);
     setCloseButton(true);
-    setMinWidth(260);
+    setMinWidth(300);
     setMinHeight(230);
-    setDefaultSize(260, 230, WindowAlignment::Center);
+    setDefaultSize(300, 230, WindowAlignment::Center);
 
     // Create a ShopItems instance, that is aware of duplicate entries.
     mShopItems = new ShopItems(true);
@@ -69,8 +72,8 @@ SellDialog::SellDialog(int npcId):
 
     mSlider = new Slider(1.0);
 
-    mQuantityLabel = new Label(fmt::format("{} / {}", mAmountItems, mMaxItems));
-    mQuantityLabel->setAlignment(gcn::Graphics::CENTER);
+    mAmountTextField = new IntTextField(99999); // Determines the width
+    mMaxLabel = new Label(fmt::format(" / {}", mMaxItems));
     mMoneyLabel = new Label(strformat(_("Price: {} / Total: {}"),
                                       "", ""));
 
@@ -87,20 +90,28 @@ SellDialog::SellDialog(int npcId):
     mDecreaseButton->setEnabled(false);
     mSellButton->setEnabled(false);
     mSlider->setEnabled(false);
+    mAmountTextField->setEnabled(false);
 
     mShopItemList->setPriceCheck(false);
     mShopItemList->addSelectionListener(this);
     mSlider->setActionEventId("slider");
     mSlider->addActionListener(this);
 
+    mAmountTextField->setRange(0, 0);
+    mAmountTextField->setValue(0);
+    mAmountTextField->setHeight(mIncreaseButton->getHeight());
+    mAmountTextField->setActionEventId("amount");
+    mAmountTextField->addActionListener(this);
+
     ContainerPlacer place;
     place = getPlacer(0, 0);
 
     place(0, 0, mScrollArea, 8, 5).setPadding(3);
     place(0, 5, mDecreaseButton);
-    place(1, 5, mSlider, 3);
-    place(4, 5, mIncreaseButton);
-    place(5, 5, mQuantityLabel, 2);
+    place(1, 5, mSlider, 2);
+    place(3, 5, mIncreaseButton);
+    place(4, 5, mAmountTextField);
+    place(5, 5, mMaxLabel, 2);
     place(7, 5, mAddMaxButton);
     place(0, 6, mMoneyLabel, 8);
     place(6, 7, mSellButton);
@@ -135,6 +146,15 @@ SellDialog::~SellDialog()
         PlayerInfo::setBuySellState(BUYSELL_NONE);
 }
 
+bool SellDialog::isAnyInputFocused()
+{
+    return std::any_of(instances.begin(), instances.end(),
+                       [](SellDialog *dialog) {
+                           return dialog->mAmountTextField->isFocused()
+                               && dialog->mAmountTextField->isEnabled();
+                       });
+}
+
 void SellDialog::reset()
 {
     mShopItems->clear();
@@ -144,6 +164,7 @@ void SellDialog::reset()
     mShopItemList->setSelected(-1);
 
     updateButtonsAndLabels();
+    mAmountTextField->setValue(mAmountItems);
 }
 
 void SellDialog::addItem(const Item *item, int price)
@@ -182,28 +203,44 @@ void SellDialog::action(const gcn::ActionEvent &event)
         return;
     }
 
+    if (event.getId() == "amount")
+    {
+        const int typedAmount = mAmountTextField->getValue();
+        mAmountItems = typedAmount;
+        updateButtonsAndLabels();
+        mSlider->setValue(mAmountItems);
+
+        // Don't touch the text while typing, unless the maximum went down
+        if (mAmountItems != typedAmount)
+            mAmountTextField->setValue(mAmountItems);
+        return;
+    }
     if (event.getId() == "slider")
     {
         mAmountItems = (int) mSlider->getValue();
         updateButtonsAndLabels();
+        mAmountTextField->setValue(mAmountItems);
     }
     else if (event.getId() == "inc" && mAmountItems < mMaxItems)
     {
         mAmountItems++;
         mSlider->setValue(mAmountItems);
         updateButtonsAndLabels();
+        mAmountTextField->setValue(mAmountItems);
     }
-    else if (event.getId() == "dec" && mAmountItems > 1)
+    else if (event.getId() == "dec" && mAmountItems > 0)
     {
         mAmountItems--;
         mSlider->setValue(mAmountItems);
         updateButtonsAndLabels();
+        mAmountTextField->setValue(mAmountItems);
     }
     else if (event.getId() == "max")
     {
         mAmountItems = mMaxItems;
         mSlider->setValue(mAmountItems);
         updateButtonsAndLabels();
+        mAmountTextField->setValue(mAmountItems);
     }
     else if (event.getId() == "sell" && mAmountItems > 0
             && mAmountItems <= mMaxItems)
@@ -258,7 +295,6 @@ void SellDialog::sellSelectedItems()
     Net::getNpcHandler()->sellItems(mNpcId, items);
 
     mAmountItems = 1;
-    mSlider->setValue(0);
 
     if (!mMaxItems)
     {
@@ -274,21 +310,25 @@ void SellDialog::sellSelectedItems()
     }
     else
     {
-        mSlider->gcn::Slider::setScale(1, mMaxItems);
+        mSlider->gcn::Slider::setScale(0, mMaxItems);
+        mSlider->setValue(mAmountItems);
         // Update only when there are items left, the entry doesn't exist
         // otherwise and can't be updated
         updateButtonsAndLabels();
     }
+
+    mAmountTextField->setValue(mAmountItems);
 }
 
 void SellDialog::valueChanged(const gcn::SelectionEvent &event)
 {
     // Reset amount of items and update labels
     mAmountItems = 1;
-    mSlider->setValue(0);
 
     updateButtonsAndLabels();
-    mSlider->gcn::Slider::setScale(1, mMaxItems);
+    mSlider->gcn::Slider::setScale(0, mMaxItems);
+    mSlider->setValue(mAmountItems);
+    mAmountTextField->setValue(mAmountItems);
 }
 
 void SellDialog::mouseClicked(gcn::MouseEvent &mouseEvent)
@@ -306,6 +346,7 @@ void SellDialog::setMoney(int amount)
     mShopItemList->setPlayersMoney(amount);
 
     updateButtonsAndLabels();
+    mAmountTextField->setValue(mAmountItems);
 }
 
 void SellDialog::updateButtonsAndLabels()
@@ -329,14 +370,18 @@ void SellDialog::updateButtonsAndLabels()
         mAmountItems = 0;
     }
 
-    // Update Buttons and slider
+    // Update buttons, slider and amount text field
     mSellButton->setEnabled(mAmountItems > 0);
-    mDecreaseButton->setEnabled(mAmountItems > 1);
+    mDecreaseButton->setEnabled(mAmountItems > 0);
     mIncreaseButton->setEnabled(mAmountItems < mMaxItems);
     mSlider->setEnabled(mMaxItems > 1);
+    mAmountTextField->setEnabled(mMaxItems > 0);
 
-    // Update the quantity and money labels
-    mQuantityLabel->setCaption(fmt::format("{} / {}", mAmountItems, mMaxItems));
+    // Update the range of the amount text field and the max label
+    mAmountTextField->setRange(0, mMaxItems);
+    mMaxLabel->setCaption(fmt::format(" / {}", mMaxItems));
+
+    // Update the money label
     mMoneyLabel->setCaption(strformat(_("Price: {} / Total: {}"),
                     Units::formatCurrency(income),
                     Units::formatCurrency(mPlayerMoney + income)));

@@ -30,6 +30,7 @@ class ConfirmDialog;
 class Item;
 class ShopItems;
 class ShopListBox;
+class IntTextField;
 
 /**
  * The sell dialog.
@@ -42,6 +43,11 @@ class SellDialog : public Window, gcn::ActionListener, gcn::SelectionListener
         SellDialog(int npcId);
 
         ~SellDialog() override;
+
+        /**
+         * Checks whether the amount field of any sell dialog has focus.
+         */
+        static bool isAnyInputFocused();
 
         /**
          * Resets the dialog, clearing inventory.
@@ -109,7 +115,8 @@ class SellDialog : public Window, gcn::ActionListener, gcn::SelectionListener
         ShopListBox *mShopItemList;
         gcn::ScrollArea *mScrollArea;
         gcn::Label *mMoneyLabel;
-        gcn::Label *mQuantityLabel;
+        IntTextField *mAmountTextField;
+        gcn::Label *mMaxLabel;
         gcn::Slider *mSlider;
 
         ShopItems *mShopItems;
