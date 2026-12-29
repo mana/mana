@@ -226,36 +226,47 @@ void PopupMenu::showPopup(Window *parent, int x, int y, Item *item,
 
     if (isInventory)
     {
+        // The item can disappear while the menu is open, so the actions look
+        // it up again instead of keeping a pointer to it.
+        auto withLiveItem = [slot = item->getInvIndex(),
+                             id = item->getId()](auto action) {
+            return [slot, id, action] {
+                Item *live = PlayerInfo::getInventory()->getItem(slot);
+                if (live && live->getId() == id)
+                    action(live);
+            };
+        };
+
         if (PlayerInfo::getStorageCount() > 0)
         {
-            addItem(_("Store"), [item] {
+            addItem(_("Store"), withLiveItem([](Item *live) {
                 ItemAmountWindow::showWindow(ItemAmountWindow::StoreAdd,
-                                             inventoryWindow, item);
-            });
+                                             inventoryWindow, live);
+            }));
         }
 
         auto &itemInfo = item->getInfo();
 
         // Equipping, unequipping and activating all end up here, since
         // whether an item is used or (un)equipped depends on the item.
-        auto useItem = [item] {
-            if (item->isEquippable())
+        auto useItem = withLiveItem([](Item *live) {
+            if (live->isEquippable())
             {
-                if (item->isEquipped())
+                if (live->isEquipped())
                 {
                     PlayerInfo::getEquipment()->triggerUnequip(
                                                 equipmentWindow->getSelected());
                 }
                 else
                 {
-                    item->doEvent(Event::DoEquip);
+                    live->doEvent(Event::DoEquip);
                 }
             }
             else
             {
-                item->doEvent(Event::DoUse);
+                live->doEvent(Event::DoUse);
             }
-        };
+        });
 
         if (itemInfo.equippable)
             addItem(item->isEquipped() ? _("Unequip") : _("Equip"), useItem);
@@ -269,24 +280,33 @@ void PopupMenu::showPopup(Window *parent, int x, int y, Item *item,
 
         if (canDrop)
         {
-            addItem(item->getQuantity() > 1 ? _("Drop...") : _("Drop"), [item] {
+            addItem(item->getQuantity() > 1 ? _("Drop...") : _("Drop"),
+                    withLiveItem([](Item *live) {
                 ItemAmountWindow::showWindow(ItemAmountWindow::ItemDrop,
-                                             inventoryWindow, item);
-            });
+                                             inventoryWindow, live);
+            }));
         }
     }
     // Assume in storage for now
     // TODO: make this whole system more flexible, if needed
     else
     {
-        addItem(_("Retrieve"), [parent, item] {
-            ItemAmountWindow::showWindow(ItemAmountWindow::StoreRemove,
-                                         parent, item);
+        // The menu is closed before the storage window is deleted
+        addItem(_("Retrieve"), [parent, slot = item->getInvIndex(),
+                                id = item->getId()] {
+            auto *storage = dynamic_cast<InventoryWindow *>(parent);
+            if (!storage)
+                return;
+
+            Item *live = storage->getInventory()->getItem(slot);
+            if (live && live->getId() == id)
+                ItemAmountWindow::showWindow(ItemAmountWindow::StoreRemove,
+                                             storage, live);
         });
     }
 
-    addItem(_("Add to chat"), [item] {
-        chatWindow->addItemText(item->getInfo().name);
+    addItem(_("Add to chat"), [name = item->getInfo().name] {
+        chatWindow->addItemText(name);
     });
 
     showAt(x, y);

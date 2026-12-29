@@ -207,11 +207,14 @@ class ItemContainer : public gcn::Widget,
         bool mDragEnabled = true;
 
         /**
-         * The items to display, indexed by display slot. Without a filter,
-         * these are all slots up to the last used one, including the empty
-         * ones in between. With a filter, only the matching items.
+         * The inventory slots to display, indexed by display slot. Without a
+         * filter, these are all slots up to the last used one, including the
+         * empty ones in between. With a filter, only the matching items.
+         *
+         * The items are looked up when needed, since they can be deleted
+         * before the slots to display are updated.
          */
-        std::vector<Item*> mVisibleItems;
+        std::vector<int> mVisibleSlots;
 
         std::string mFilter;
 

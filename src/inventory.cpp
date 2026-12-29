@@ -84,28 +84,26 @@ void Inventory::setItem(int index, int id, int quantity)
         return;
     }
 
-    if (id > 0)
-    {
-        if (!mItems[index])
-        {
-            auto item = std::make_unique<Item>(id, quantity);
-            item->setInvIndex(index);
-            mItems[index] = std::move(item);
-            mUsed++;
-            distributeSlotsChangedEvent();
-        }
-        else
-        {
-            if (mItems[index]->getId() != id)
-                mRevision++;
-
-            mItems[index]->setId(id);
-            mItems[index]->setQuantity(quantity);
-        }
-    }
-    else if (mItems[index])
+    if (id <= 0 || quantity <= 0)
     {
         removeItemAt(index);
+        return;
+    }
+
+    if (!mItems[index])
+    {
+        auto item = std::make_unique<Item>(id, quantity);
+        item->setInvIndex(index);
+        mItems[index] = std::move(item);
+        mUsed++;
+        distributeSlotsChangedEvent();
+    }
+    else if (mItems[index]->getId() != id ||
+             mItems[index]->getQuantity() != quantity)
+    {
+        mItems[index]->setId(id);
+        mItems[index]->setQuantity(quantity);
+        distributeSlotsChangedEvent();
     }
 }
 
@@ -122,11 +120,12 @@ void Inventory::clear()
 
 void Inventory::removeItemAt(int index)
 {
+    if (index < 0 || index >= getSize() || !mItems[index])
+        return;
+
     mItems[index] = nullptr;
-    if (mUsed > 0) {
-        mUsed--;
-        distributeSlotsChangedEvent();
-    }
+    mUsed--;
+    distributeSlotsChangedEvent();
 }
 
 bool Inventory::contains(Item *item) const

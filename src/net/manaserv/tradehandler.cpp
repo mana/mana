@@ -23,6 +23,7 @@
 
 #include "actorspritemanager.h"
 #include "event.h"
+#include "inventory.h"
 #include "item.h"
 #include "localplayer.h"
 #include "playerinfo.h"
@@ -188,7 +189,8 @@ void TradeHandler::addItem(Item *item, int amount)
     gameServerConnection->send(msg);
 
     tradeWindow->addItem(item->getId(), true, amount);
-    item->increaseQuantity(-amount);
+    PlayerInfo::getInventory()->setItem(item->getInvIndex(), item->getId(),
+                                        item->getQuantity() - amount);
 }
 
 void TradeHandler::removeItem(int slotNum, int amount)
