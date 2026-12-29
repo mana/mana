@@ -41,6 +41,7 @@ struct UnitDescription {
     std::vector<UnitLevel> levels;
     double conversion;
     bool mix;
+    std::string separator = " ";    /**< Between groups of three digits */
 };
 
 enum UnitType {
@@ -101,6 +102,7 @@ void Units::readUnitNode(XML::Node node, const std::string &filename)
     const std::string type = node.getProperty("type", "");
     ud.conversion = node.getProperty("conversion", 1);
     ud.mix = node.getProperty("mix", "no") == "yes";
+    ud.separator = node.getProperty("separator", ud.separator);
 
     UnitLevel bu;
     bu.symbol = node.getProperty("base", "¤");
@@ -149,6 +151,26 @@ void Units::checkStatus()
 {
 }
 
+/**
+ * Inserts \a separator between groups of three digits in the integer part of
+ * the formatted \a number, for example "1234567.89" becomes "1 234 567.89".
+ */
+static std::string groupDigits(std::string number,
+                               const std::string &separator)
+{
+    if (separator.empty())
+        return number;
+
+    size_t end = number.find('.');
+    if (end == std::string::npos)
+        end = number.size();
+
+    for (size_t i = end; i > 3; i -= 3)
+        number.insert(i - 3, separator);
+
+    return number;
+}
+
 std::string formatUnit(int value, int type)
 {
     UnitDescription ud = units[type];
@@ -178,8 +200,8 @@ std::string formatUnit(int value, int type)
 
         if (amount > 0)
         {
-            output = fmt::format("{:.{}f}{}", amount, pl.round,
-                                 pl.symbol);
+            output = groupDigits(fmt::format("{:.{}f}", amount, pl.round),
+                                 ud.separator) + pl.symbol;
         }
 
         for (unsigned int i = 2; i < ud.levels.size(); i++)
@@ -190,8 +212,9 @@ std::string formatUnit(int value, int type)
             nextAmount = levelAmount / ul.count;
             levelAmount %= ul.count;
 
-            if (levelAmount > 0) output = fmt::format("{}{}",
-                levelAmount, pl.symbol) + output;
+            if (levelAmount > 0)
+                output = groupDigits(std::to_string(levelAmount),
+                                     ud.separator) + pl.symbol + output;
 
             if (!nextAmount)
                 break;
@@ -212,7 +235,8 @@ std::string formatUnit(int value, int type)
         amount /= ul.count;
     }
 
-    return fmt::format("{:.{}f}{}", amount, ul.round, ul.symbol);
+    return groupDigits(fmt::format("{:.{}f}", amount, ul.round),
+                       ud.separator) + ul.symbol;
 }
 
 std::string Units::formatCurrency(int value)
