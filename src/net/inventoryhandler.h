@@ -74,6 +74,14 @@ class InventoryHandler
         virtual unsigned int getVisibleSlotsNumber() const
         { return 0; }
 
+        /**
+         * Returns the sprite slot holding the item that other players have
+         * equipped in the given equipment slot, or -1 when the server does
+         * not tell.
+         */
+        virtual int getEquipmentSpriteSlot(unsigned int slotIndex) const
+        { return -1; }
+
         virtual Equipment::Backend *getEquipmentBackend() = 0;
 
         virtual Position getBoxPosition(unsigned int slotIndex) const

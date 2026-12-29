@@ -22,12 +22,17 @@
 #pragma once
 
 #include "equipment.h"
+#include "eventlistener.h"
 
 #include "gui/dragndrop.h"
 #include "gui/widgets/window.h"
 
 #include <guichan/actionlistener.hpp>
 
+#include <map>
+#include <memory>
+
+class Being;
 class Inventory;
 class Item;
 class ItemPopup;
@@ -40,10 +45,18 @@ class ItemPopup;
 class EquipmentWindow : public Window,
                         public DragTarget,
                         public DragSource,
-                        public gcn::ActionListener
+                        public gcn::ActionListener,
+                        public EventListener
 {
     public:
         EquipmentWindow(Equipment *equipment);
+
+        /**
+         * Shows the equipment of another player, without allowing any changes
+         * to it. The window deletes itself once closed, which also happens
+         * when the player goes out of sight.
+         */
+        explicit EquipmentWindow(const Being *player);
 
         ~EquipmentWindow() override;
 
@@ -53,6 +66,10 @@ class EquipmentWindow : public Window,
         void draw(gcn::Graphics *graphics) override;
 
         bool handleDrop(const Drag &drag, int absX, int absY) override;
+
+        void close() override;
+
+        void event(Event::Channel channel, const Event &event) override;
 
         void action(const gcn::ActionEvent &event) override;
 
@@ -73,6 +90,8 @@ class EquipmentWindow : public Window,
         Equipment *mEquipment;
 
     private:
+        bool isSlotKnown(int slotIndex) const;
+        Item *getEquipment(int slotIndex) const;
         int getBoxIndex(int x, int y) const;
         Item *getItem(int x, int y) const;
         Item *getTwoHandedWeaponBlocking(int slotIndex) const;
@@ -81,8 +100,12 @@ class EquipmentWindow : public Window,
         void setSelected(int index);
 
         ItemPopup *mItemPopup;
-        gcn::Button *mUnequip;
+        gcn::Button *mUnequip = nullptr;
         int mClickedIndex = -1;
+
+        /** The other player, when not showing our own equipment. */
+        const Being *mPlayer = nullptr;
+        mutable std::map<int, std::unique_ptr<Item>> mPlayerItems;
 };
 
 extern EquipmentWindow *equipmentWindow;

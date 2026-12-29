@@ -30,6 +30,7 @@
 #include "gui/equipmentwindow.h"
 #include "gui/inventorywindow.h"
 
+#include "net/manaserv/beinghandler.h"
 #include "net/manaserv/connection.h"
 #include "net/manaserv/messagein.h"
 #include "net/manaserv/messageout.h"
@@ -153,7 +154,14 @@ void EquipBackend::readEquipFile()
         slot.ammoSlot =  slotNode.getBoolProperty("ammo", false);
 
         if (slotNode.getBoolProperty("visible", false))
+        {
             ++mVisibleSlots;
+
+            // With a higher capacity, the server does not tell which of the
+            // boxes the item is in
+            if (capacity == 1)
+                slot.spriteSlot = FIXED_SPRITE_LAYER_SIZE + slot.slotTypeId;
+        }
 
         if (slot.slotTypeId > 0 && capacity > 0)
         {
@@ -199,6 +207,12 @@ void EquipBackend::readBoxNode(XML::Node slotNode)
         const auto icon = boxNode.getProperty("icon", std::string());
         mBoxIcons.push_back(icon);
     }
+}
+
+int EquipBackend::getSpriteSlot(unsigned int slotIndex) const
+{
+    auto it = mSlots.find(slotIndex);
+    return it == mSlots.end() ? -1 : it->second.spriteSlot;
 }
 
 bool EquipBackend::isWeaponSlot(int slotTypeId) const

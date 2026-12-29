@@ -184,6 +184,8 @@ class InventoryHandler final : public MessageHandler, public Net::InventoryHandl
             return slotTypeId == EQUIP_PROJECTILE_SLOT;
         }
 
+        int getEquipmentSpriteSlot(unsigned int slotIndex) const override;
+
         Equipment::Backend *getEquipmentBackend() override
         {
             return &mEquips;

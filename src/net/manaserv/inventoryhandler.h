@@ -56,6 +56,8 @@ class EquipBackend final : public Equipment::Backend, public EventListener
 
         void triggerUnequip(int slotIndex) const override;
 
+        int getSpriteSlot(unsigned int slotIndex) const;
+
         bool isWeaponSlot(int slotTypeId) const;
         bool isAmmoSlot(int slotTypeId) const;
 
@@ -91,6 +93,9 @@ class EquipBackend final : public Equipment::Backend, public EventListener
 
             // Tell whether the slot is an ammo slot
             bool ammoSlot = false;
+
+            // The sprite slot showing the equipped item, or -1 if unknown
+            int spriteSlot = -1;
          };
 
         unsigned int mVisibleSlots;
@@ -121,6 +126,9 @@ class InventoryHandler final : public MessageHandler, Net::InventoryHandler,
 
         unsigned int getVisibleSlotsNumber() const override
         { return mEquipBackend.getVisibleSlotsNumber(); }
+
+        int getEquipmentSpriteSlot(unsigned int slotIndex) const override
+        { return mEquipBackend.getSpriteSlot(slotIndex); }
 
         Equipment::Backend *getEquipmentBackend() override
         { return &mEquipBackend; }
